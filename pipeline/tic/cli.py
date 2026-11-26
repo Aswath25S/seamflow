@@ -176,6 +176,20 @@ def check() -> None:
         raise typer.Exit(code=1)
 
 
+@app.command()
+def verify() -> None:
+    """M6: recompute every hero and stat number from the exported files and print the table."""
+    from .verify import verify as run
+
+    rows = run()
+    w = max(len(r[0]) for r in rows)
+    typer.echo(f"{'Item':<{w}}  {'Shown':<42}  {'Recomputed':<28}  OK")
+    for item, shown, again, ok in rows:
+        typer.echo(f"{item:<{w}}  {shown[:42]:<42}  {again[:28]:<28}  {'✓' if ok else '✗'}")
+    if not all(r[3] for r in rows):
+        raise typer.Exit(code=1)
+
+
 @app.command("all")
 def run_all() -> None:
     """Everything above, in order. Each step reuses cached/clean inputs, so it is resumable."""

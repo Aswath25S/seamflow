@@ -68,3 +68,12 @@ def test_writes_parity_fixture_for_vitest(rows, seeds) -> None:
                        ("assumptions.json", ds.assumptions)):
         (PARITY / name).write_text(json.dumps({"data": data}, indent=1) + "\n", encoding="utf-8")
     write_market_reference(ds, PARITY / "market_python.json")
+
+
+def test_verify_table_all_ok(rows, seeds, tmp_path) -> None:
+    from tic.verify import verify
+
+    ds = build(rows, seeds)
+    write_web(ds, tmp_path)
+    out = verify(tmp_path)
+    assert out and all(ok for *_, ok in out), [r for r in out if not r[3]]

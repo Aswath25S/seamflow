@@ -48,6 +48,8 @@ class ProductTypeSeed:
     legal_basis: str
     codes: list[str]
     prefixes: list[str]
+    patterns: list[str] = field(default_factory=list)  # case-insensitive regexes on the scope text
+    legislations: list[str] = field(default_factory=list)  # if set, only lines from these laws
 
 
 @dataclass(frozen=True)
@@ -69,6 +71,7 @@ class SizeOverride:
 class Seeds:
     industries: list[IndustrySeed]
     product_types: list[ProductTypeSeed]
+    ignore_scope: list[dict[str, Any]]
     group_rules: list[GroupRule]
     size_overrides: list[SizeOverride]
     assumptions: dict[str, Any]
@@ -129,6 +132,23 @@ def load_industries(path: Path) -> list[IndustrySeed]:
     return out
 
 
+def load_ignore_scope(path: Path) -> list[dict[str, Any]]:
+    """Scope lines that are not product families (skills, processes, headings). Excluded on purpose."""
+    out = []
+    for raw in _yaml(path).get("ignore") or []:
+        out.append({"legislations": list(raw.get("legislations") or []),
+                    "prefixes": [normalize_code(p) for p in raw.get("prefixes") or []],
+                    "patterns": list(raw.get("patterns") or []), "why": raw.get("why", "")})
+    return out
+
+
+def _valid_regex(p: str) -> str:
+    import re
+
+    re.compile(p)  # fail loudly on a typo in the seed file
+    return p
+
+
 def load_product_types(path: Path, industries: list[IndustrySeed]) -> list[ProductTypeSeed]:
     ids = {i.id for i in industries}
     out: list[ProductTypeSeed] = []
@@ -146,6 +166,8 @@ def load_product_types(path: Path, industries: list[IndustrySeed]) -> list[Produ
                 id=raw["id"], industry_id=raw["industry_id"], name=raw["name"], legal_basis=raw["legal_basis"],
                 codes=[normalize_code(c) for c in raw.get("codes") or []],
                 prefixes=[normalize_code(c) for c in raw.get("prefixes") or []],
+                patterns=[_valid_regex(p) for p in raw.get("patterns") or []],
+                legislations=list(raw.get("legislations") or []),
             )
         )
     too_many = {k: v for k, v in per_industry.items() if v > 12}
@@ -196,6 +218,7 @@ def load_seeds(seed_dir: Path = SEED_DIR) -> Seeds:
     return Seeds(
         industries=industries,
         product_types=load_product_types(seed_dir / "product_type_map.yaml", industries),
+        ignore_scope=load_ignore_scope(seed_dir / "product_type_map.yaml"),
         group_rules=load_group_rules(seed_dir / "parent_groups.csv"),
         size_overrides=load_size_overrides(seed_dir / "size_overrides.csv"),
         assumptions=assumptions,

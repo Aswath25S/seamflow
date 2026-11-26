@@ -1,1 +1,29 @@
 name_pattern,parent_group,checker_type
+TÜV SÜD,TÜV SÜD,global_group
+TÜV Rheinland,TÜV Rheinland,global_group
+TÜV NORD,TÜV NORD,global_group
+TÜV AUSTRIA,TÜV AUSTRIA,global_group
+TÜV Thüringen,TÜV Thüringen,
+SGS,SGS,global_group
+DEKRA,DEKRA,global_group
+Bureau Veritas,Bureau Veritas,global_group
+Intertek,Intertek,global_group
+BSI,BSI,global_group
+Kiwa,Kiwa,global_group
+Eurofins,Eurofins,global_group
+UL International,UL Solutions,global_group
+UL Verification Services,UL Solutions,global_group
+Applus,Applus+,global_group
+LGAI Technological Center,Applus+,global_group
+DNV,DNV,global_group
+LRQA,LRQA,global_group
+Element Materials Technology,Element,global_group
+Nemko,Nemko,global_group
+CSA Group,CSA Group,global_group
+RINA,RINA,global_group
+APAVE,Apave,global_group
+SOCOTEC,SOCOTEC,global_group
+Szutest,Szutest,
+UDEM,UDEM,
+OCA Global,OCA Global,
+OCA Instituto de Certificacion,OCA Global,

@@ -224,8 +224,8 @@
    "upcomingRules": [],
    "sources": [],
    "nextStep": {
-    "dataNeeded": "An official list of bodies approved to assess AI systems. No counts until one exists.",
-    "whereItLives": "Narrative only for now: the UK AI assurance consortium and EU rules on conformity assessment for AI systems.",
+    "dataNeeded": "Bodies approved to assess AI systems. NANDO already lists the EU AI Act (Regulation (EU) 2024/1689), with no notified bodies yet (checked 26 Nov 2026).",
+    "whereItLives": "NANDO's AI Act list, once bodies are notified; and the UK AI assurance consortium Seamflow joined.",
     "url": "https://www.seamflow.com/blog/seamflow-joins-uk-ai-assurance-consortium"
    }
   }

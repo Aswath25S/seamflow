@@ -69,6 +69,7 @@ export function Hero({ core }: { core: CoreData }) {
             </ol>
           </div>
         </div>
+        <h2 className="sr-only">Four findings</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line list-none m-0 p-0 mb-0">
           {core.findings.map((f, i) => (
             <li key={i} className={cx("flex flex-col border-line", i > 0 && "border-t sm:border-t-0", i % 2 === 1 && "sm:border-l", i >= 2 && "sm:border-t lg:border-t-0", i === 2 && "lg:border-l")}>

@@ -1,18 +1,102 @@
-# NANDO scope/product codes -> plain-English product types. SPEC 6.3.2.
-# At most 12 product types per industry. A row matches if its scope code equals one of `codes`
-# or starts with one of `prefixes` (spacing and punctuation ignored), within the same industry.
-# Codes that match nothing are counted and listed in data/clean/review.md, never guessed.
+# NANDO scope lines -> plain-English product types (SPEC 6.3.2). At most 12 per industry.
 #
-# DRAFT (2026-11-26): the MDR families below follow the code structure of Commission Implementing
-# Regulation (EU) 2017/2185 (MDA / MDN / MDS / MDT). They have NOT yet been checked against the
-# codes NANDO actually displays (DECISIONS R-01): confirm or adjust once real rows exist.
-# IVDR and the other 17 legislations are left empty until their displayed codes are seen.
-source: https://eur-lex.europa.eu/eli/reg_impl/2017/2185/oj
+# A scope line matches a product type by, in order: exact `codes`, the longest code `prefixes`
+# (spacing/punctuation ignored), then the first product type (in file order) whose `patterns`
+# (case-insensitive regex) match the scope text. Product types only match lines from their own
+# industry (and, if `legislations` is set, only lines from those laws). Lines that match nothing are listed in data/clean/review.md and counted, never guessed.
+#
+# `patterns: ["."]` = every remaining line of that law (used for single-type laws and as the last,
+# catch-all type of a law).
+#
+# Medical codes follow Commission Implementing Regulations (EU) 2017/2185 (MDR/IVDR scope codes),
+# as NANDO displays them (observed 2026-11-26). Other laws use the scope lines NANDO shows
+# (annex categories, articles or product names).
+sources:
+  - https://eur-lex.europa.eu/eli/reg_impl/2017/2185/oj
+  - https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies
+
+# Scope lines that describe a body's skills or manufacturing processes rather than a product family.
+# They are excluded on purpose (not "unmapped").
+ignore:
+  - {legislations: ["2017/745"], prefixes: ["MDT", "MDS"], why: "MDR horizontal codes: manufacturing technologies (MDT) and device characteristics such as sterile or with medicinal substances (MDS); almost every body holds them, so they don't separate product families."}
+  - {legislations: ["2017/746"], prefixes: ["IVT", "IVP", "IVD"], why: "IVDR horizontal codes: manufacturing technologies (IVT) and scientific know-how (IVP, IVD)."}
+  - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(category|components|protective systems)"], why: "ATEX sub-lines under each group heading."}
+  - {patterns: ["^(EU )?type[- ]examination$", "^all$", "^-$"], why: "Procedure names or placeholders, not products."}
+
 product_types:
+  # ---------- medical (MDR + IVDR): 11 ----------
   - {id: med_active_implants, industry_id: medical, name: Active implants, legal_basis: MDR, prefixes: ["MDA 01"]}
-  - {id: med_active_diagnostic, industry_id: medical, name: "Imaging, monitoring & diagnosis equipment", legal_basis: MDR, prefixes: ["MDA 02"]}
-  - {id: med_active_therapeutic, industry_id: medical, name: Active therapeutic & other active devices, legal_basis: MDR, prefixes: ["MDA 03"]}
+  - {id: med_imaging_monitoring, industry_id: medical, name: "Imaging, monitoring & diagnosis equipment", legal_basis: MDR, prefixes: ["MDA 02"]}
+  - {id: med_software, industry_id: medical, name: Medical software, legal_basis: "MDR / IVDR", codes: ["MDA 0315", "IVS 1009"]}
+  - {id: med_active_therapeutic, industry_id: medical, name: "Therapy, surgery & other active devices", legal_basis: MDR, prefixes: ["MDA 03"]}
   - {id: med_nonactive_implants, industry_id: medical, name: Non-active implants, legal_basis: MDR, prefixes: ["MDN 11"]}
-  - {id: med_nonactive_other, industry_id: medical, name: Other non-active devices, legal_basis: MDR, prefixes: ["MDN 12"]}
-  - {id: med_special_characteristics, industry_id: medical, name: "Devices with medicinal substances, tissues or other special features", legal_basis: MDR, prefixes: ["MDS"]}
-  - {id: med_special_technologies, industry_id: medical, name: Devices needing specific technologies or processes, legal_basis: MDR, prefixes: ["MDT"]}
+  - {id: med_nonactive_other, industry_id: medical, name: "Instruments, wound care & other non-active devices", legal_basis: MDR, prefixes: ["MDN 12"]}
+  - {id: ivd_blood_transplant, industry_id: medical, name: Blood grouping & transplant tests, legal_basis: IVDR, prefixes: ["IVR 01", "IVR 02"]}
+  - {id: ivd_cancer_genetic, industry_id: medical, name: Cancer & genetic tests, legal_basis: IVDR, prefixes: ["IVR 03", "IVR 04"]}
+  - {id: ivd_infectious, industry_id: medical, name: Infectious-disease tests, legal_basis: IVDR, prefixes: ["IVR 05"]}
+  - {id: ivd_physiological, industry_id: medical, name: "Physiological, pregnancy & other lab tests", legal_basis: IVDR, prefixes: ["IVR 06", "IVR 07", "IVR 08"]}
+  - {id: ivd_self_near_patient, industry_id: medical, name: "Self-tests, near-patient tests & lab instruments", legal_basis: IVDR, prefixes: ["IVS"]}
+
+  # ---------- machinery: 10 ----------
+  - {id: mach_ai_safety, industry_id: machinery, name: Machines and safety components with self-learning behaviour, legal_basis: Machinery Reg, legislations: ["2023/1230"],
+     patterns: ["self-evolving", "machine learning", "fully or partially self"]}
+  - {id: mach_woodworking, industry_id: machinery, name: Woodworking & cutting machines, legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
+     patterns: ["\\bsaws?\\b", "sawing", "planing", "thickness", "tenoning", "spindle moulding", "chainsaw", "woodworking"]}
+  - {id: mach_presses_moulding, industry_id: machinery, name: "Presses & moulding machines", legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
+     patterns: ["\\bpress", "moulding machinery", "injection or compression"]}
+  - {id: mach_vehicle_person_lifts, industry_id: machinery, name: "Vehicle lifts & person-lifting machines", legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
+     patterns: ["vehicle servicing lifts", "lifting of persons"]}
+  - {id: mach_safety_components, industry_id: machinery, name: "Machine safety components (guards, sensors, safety logic)", legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
+     patterns: ["protective devices", "interlocking", "logic units", "roll-over", "falling-object", "rops", "fops", "safety components? (for|of) machinery"]}
+  - {id: mach_other_high_risk, industry_id: machinery, name: Other high-risk machines, legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
+     patterns: ["."]}
+  - {id: mach_lifts, industry_id: machinery, name: Lifts, legal_basis: Lifts, legislations: ["2014/33/EU"], patterns: ["^lifts?\\b(?!.*safety component)"]}
+  - {id: mach_lift_components, industry_id: machinery, name: Lift safety components, legal_basis: Lifts, legislations: ["2014/33/EU"], patterns: ["safety components? for lifts"]}
+  - {id: mach_cableways, industry_id: machinery, name: Cableway subsystems & components, legal_basis: Cableways, legislations: ["2016/424"],
+     patterns: ["."]}
+  - {id: mach_outdoor_noise, industry_id: machinery, name: Outdoor equipment noise, legal_basis: Outdoor noise, legislations: ["2000/14/EC"],
+     patterns: ["."]}
+
+  # ---------- electrical: 7 ----------
+  - {id: elec_radio_cyber, industry_id: electrical, name: "Radio devices: cybersecurity, privacy & fraud protection", legal_basis: RED, legislations: ["2014/53/EU"],
+     patterns: ["3\\.3\\s*\\.?\\s*\\(?[def]\\)?"]}
+  - {id: elec_radio_core, industry_id: electrical, name: "Radio devices: safety, EMC & spectrum use", legal_basis: RED, legislations: ["2014/53/EU"],
+     patterns: ["article 3\\.1", "article 3\\.2", "3\\.1\\.?\\s*\\(?[ab]\\)?", "^3\\.2"]}
+  - {id: elec_radio_other, industry_id: electrical, name: "Radio devices: other essential requirements", legal_basis: RED, legislations: ["2014/53/EU"],
+     patterns: ["."]}
+  - {id: elec_emc, industry_id: electrical, name: Electromagnetic compatibility, legal_basis: EMC, legislations: ["2014/30/EU"],
+     patterns: ["."]}
+  - {id: elec_atex_mining, industry_id: electrical, name: "Explosion-proof equipment: mining (Group I)", legal_basis: ATEX, legislations: ["2014/34/EU"],
+     patterns: ["group i\\b(?!i)", "group i (electrical|non-electrical)", "mining"]}
+  - {id: elec_atex_gas, industry_id: electrical, name: "Explosion-proof equipment: gas atmospheres", legal_basis: ATEX, legislations: ["2014/34/EU"],
+     patterns: ["group ii gas", "\\bgas\\b"]}
+  - {id: elec_atex_dust, industry_id: electrical, name: "Explosion-proof equipment: dust atmospheres", legal_basis: ATEX, legislations: ["2014/34/EU"],
+     patterns: ["group ii dust", "\\bdust\\b"]}
+
+  # ---------- energy: 7 ----------
+  - {id: en_pressure_equipment, industry_id: energy, name: Pressure equipment & assemblies, legal_basis: PED, legislations: ["2014/68/EU"],
+     patterns: ["."]}
+  - {id: en_simple_vessels, industry_id: energy, name: Simple pressure vessels, legal_basis: SPVD, legislations: ["2014/29/EU"], patterns: ["."]}
+  - {id: en_gas_fittings, industry_id: energy, name: Gas safety & control devices, legal_basis: GAR, legislations: ["2016/426"],
+     patterns: ["controlling devices", "regulating devices", "safety devices", "sub-assemblies", "fittings"]}
+  - {id: en_gas_appliances, industry_id: energy, name: Gas appliances, legal_basis: GAR, legislations: ["2016/426"],
+     patterns: ["."]}
+  - {id: en_cylinders, industry_id: energy, name: Gas cylinders & cartridges, legal_basis: TPED, legislations: ["2010/35/EU"], patterns: ["pressure receptacles", "cylinders?", "cartridges?", "tubes?"]}
+  - {id: en_tanks, industry_id: energy, name: "Tanks & multi-element gas containers", legal_basis: TPED, legislations: ["2010/35/EU"], patterns: ["tanks?", "battery (vehicles|wagons)", "megc"]}
+
+  # ---------- other regulated (upside): 10 ----------
+  - {id: oth_ppe_respiratory, industry_id: other_regulated, name: Respiratory protection, legal_basis: PPE, legislations: ["2016/425"], patterns: ["respiratory", "breathing"]}
+  - {id: oth_ppe_falls, industry_id: other_regulated, name: Fall-protection equipment, legal_basis: PPE, legislations: ["2016/425"], patterns: ["falls? from height", "fall arrest"]}
+  - {id: oth_ppe_head_eye_hearing, industry_id: other_regulated, name: "Head, eye, face & hearing protection", legal_basis: PPE, legislations: ["2016/425"],
+     patterns: ["head protection", "eye protection", "face protection", "hearing", "harmful noise"]}
+  - {id: oth_ppe_clothing, industry_id: other_regulated, name: "Protective clothing, gloves, footwear & other PPE", legal_basis: PPE, legislations: ["2016/425"],
+     patterns: ["."]}
+  - {id: oth_toys, industry_id: other_regulated, name: Toys, legal_basis: Toys, legislations: ["2009/48/EC"], patterns: ["."]}
+  - {id: oth_utility_meters, industry_id: other_regulated, name: "Utility meters (water, gas, heat, electricity)", legal_basis: MID, legislations: ["2014/32/EU"],
+     patterns: ["water meters?", "gas meters?", "volume conversion", "energy meters?", "thermal energy", "heat meter", "flow sensor", "temperature sensor", "calculator", "mi-001", "mi-002", "mi-003", "mi-004"]}
+  - {id: oth_measuring_other, industry_id: other_regulated, name: "Weighing, fuel-dispensing & dimensional instruments", legal_basis: MID, legislations: ["2014/32/EU"],
+     patterns: ["."]}
+  - {id: oth_marine, industry_id: other_regulated, name: Marine equipment, legal_basis: MED, legislations: ["2014/90/EU"],
+     patterns: ["."]}
+  - {id: oth_craft, industry_id: other_regulated, name: "Recreational craft & personal watercraft", legal_basis: RCD, legislations: ["2013/53/EU"],
+     patterns: ["."]}

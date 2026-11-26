@@ -1,0 +1,218 @@
+// NANDO collection with a headless browser (DECISIONS D-01, option C, approved by the builder
+// on 2026-11-26). It loads the same public pages a visitor sees and reads what they display.
+//
+// Politeness: one tab, ≥ 2 s between page loads, identifying User-Agent, stop on 403/429,
+// every result cached in data/raw/nando/ so a rerun never reloads a page it already read.
+// Privacy: only organisation fields (NB number, name, country, NANDO reference) and scope lines
+// are saved. Address, phone, fax and email shown on body pages are never read.
+//
+// Usage (from the repo root):
+//   node pipeline/browser/nando_crawl.mjs targets.json [--limit N]
+// targets.json = [{ "code": "2017/745" }, …] (written by `tic fetch nando --source browser`).
+import { chromium } from "../../web/node_modules/playwright/index.mjs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const OUT = join(ROOT, "data", "raw", "nando");
+const BASE = "https://webgate.ec.europa.eu/single-market-compliance-space/";
+const GAP_MS = 2000;
+const UA = process.env.SCRAPER_USER_AGENT || "Mozilla/5.0 (compatible; TICMarketMapBot/1.0; +https://aswath.app)";
+
+const [targetsFile, ...rest] = process.argv.slice(2);
+const limit = rest.includes("--limit") ? Number(rest[rest.indexOf("--limit") + 1]) : Infinity;
+const targets = JSON.parse(readFileSync(targetsFile, "utf8")); // [{code, countOnly?}]
+mkdirSync(OUT, { recursive: true });
+
+const today = new Date().toISOString().slice(0, 10);
+const save = (name, data) => writeFileSync(join(OUT, name), JSON.stringify(data, null, 1) + "\n");
+const load = (name) => (existsSync(join(OUT, name)) ? JSON.parse(readFileSync(join(OUT, name), "utf8")) : null);
+const safe = (s) => s.replace(/[^A-Za-z0-9_-]+/g, "_");
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ userAgent: UA });
+const page = await ctx.newPage();
+let refused = null;
+page.on("response", (r) => {
+  if (r.url().startsWith("https://webgate.ec.europa.eu/") && (r.status() === 403 || r.status() === 429)) refused = `${r.status()} ${r.url().split("?")[0]}`;
+});
+
+let last = 0;
+let loads = 0;
+async function settle() {
+  await page.waitForLoadState("networkidle", { timeout: 60_000 }).catch(() => {});
+  await page.waitForTimeout(800);
+  if (refused) throw new Error(`Refused (${refused}). Stopping, per SPEC rule 4.`);
+}
+async function go(url) {
+  const wait = last + GAP_MS - Date.now();
+  if (wait > 0) await page.waitForTimeout(wait);
+  last = Date.now();
+  loads++;
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await settle();
+}
+async function click(locator) {
+  const wait = last + GAP_MS - Date.now();
+  if (wait > 0) await page.waitForTimeout(wait);
+  last = Date.now();
+  loads++;
+  await locator.click();
+  await settle();
+}
+
+// Results tables: rows of {cells[], href of the first link}.
+const tableRows = () =>
+  page.$$eval("table tbody tr", (trs) =>
+    trs.map((tr) => ({
+      cells: [...tr.querySelectorAll("td")].map((td) => td.innerText.replace(/\s+/g, " ").trim()),
+      href: tr.querySelector("a")?.getAttribute("href") ?? null,
+      colspan: !!tr.querySelector("td[colspan]"),
+    })),
+  );
+
+const firstHref = () => page.$eval("table tbody tr a", (a) => a.getAttribute("href")).catch(() => null);
+
+async function nextPage() {
+  const next = page.locator("button[aria-label='Go to next page']:visible").first();
+  if ((await next.count()) === 0 || (await next.isDisabled())) return false;
+  const before = await firstHref();
+  await click(next);
+  await page.waitForFunction(
+    (b) => document.querySelector("table tbody tr a")?.getAttribute("href") !== b, before, { timeout: 30_000 },
+  );
+  return true;
+}
+
+async function resultCount() {
+  await page.waitForFunction(() => /Search results \((\d+)\)/.test(document.body.innerText), null, { timeout: 30_000 });
+  return Number((await page.innerText("body")).match(/Search results \((\d+)\)/)[1]);
+}
+
+async function show100() {
+  const sel = page.locator("select[aria-label='Items per page']:visible").first();
+  if ((await sel.count()) === 0) return;
+  const wait = last + GAP_MS - Date.now();
+  if (wait > 0) await page.waitForTimeout(wait);
+  last = Date.now();
+  loads++;
+  await sel.selectOption("100");
+  await settle();
+}
+
+// ---------- 1. legislations ----------
+let legislations = load("legislations.json");
+if (!legislations) {
+  await go(BASE + "notified-bodies/by-legislation");
+  await show100();
+  legislations = [];
+  for (let i = 0; i < 10; i++) {
+    const found = await page.$$eval("a[href*='legislationId']", (as) =>
+      as.map((a) => ({ name: a.textContent.replace(/\s+/g, " ").trim(), id: (a.getAttribute("href").match(/legislationId:(\d+)/) || [])[1] })),
+    );
+    const fresh = found.filter((f) => f.id && !legislations.some((l) => l.id === f.id));
+    if (!fresh.length) break;
+    legislations.push(...fresh);
+    if (!(await nextPage())) break;
+  }
+  save("legislations.json", { accessed: today, url: BASE + "notified-bodies/by-legislation", legislations });
+  legislations = load("legislations.json");
+}
+const legs = legislations.legislations;
+const legFor = (code) => legs.find((l) => l.name.includes(code));
+const missing = targets.filter((t) => !legFor(t.code));
+if (missing.length) console.log("Not found in NANDO's legislation list:", missing.map((t) => t.code).join(", "));
+
+// ---------- 2. bodies per legislation ----------
+const bodies = new Map(); // orgRef -> {orgRef, nb, name, country, legislationIds:Set}
+for (const t of targets) {
+  const leg = legFor(t.code);
+  if (!leg) continue;
+  const file = `bodies_${leg.id}.json`;
+  let list = load(file);
+  if (!list) {
+    const url = `${BASE}notified-bodies/notified-body-list?filter=legislationId:${leg.id},notificationStatusId:1`;
+    await go(url);
+    const total = await resultCount();
+    if (total > 30) await show100();
+    const rows = [];
+    let seenRows = 0; // NANDO counts rows; one organisation can appear once per body type (NB, RTPO, UI)
+    for (let i = 0; i < 50 && seenRows < total; i++) {
+      await page.waitForFunction(
+        (want) => document.querySelectorAll("table tbody tr a[href*='organizationRefeCd']").length >= want,
+        Math.min(total - seenRows, total > 30 ? 100 : 30),
+        { timeout: 30_000 },
+      ).catch(() => {});
+      for (const r of await tableRows()) {
+        const ref = r.href?.match(/organizationRefeCd=([^&]+)/)?.[1];
+        if (!ref) continue;
+        seenRows++;
+        const type = (r.cells[0] ?? "").replace(/\s*\d{4}\s*/g, " ").trim();
+        const nb = r.cells[0]?.match(/\b(\d{4})\b/)?.[1] ?? null;
+        const prev = rows.find((x) => x.orgRef === ref);
+        if (prev) {
+          if (!prev.types.includes(type)) prev.types.push(type);
+          prev.nb ??= nb;
+          continue;
+        }
+        rows.push({ orgRef: ref, nb, name: r.cells[1] ?? "", country: r.cells[2] ?? "", types: [type] });
+      }
+      if (seenRows >= total || !(await nextPage())) break;
+    }
+    if (seenRows !== total) throw new Error(`${t.code}: read ${seenRows} rows but NANDO says ${total}. Not saving.`);
+    list = { accessed: today, url, legislation: leg, total, rows: seenRows, bodies: rows };
+    save(file, list);
+    console.log(`${t.code} (${leg.name}): ${total} rows, ${rows.length} organisations`);
+  }
+  if (t.countOnly) continue;
+  for (const b of list.bodies) {
+    const e = bodies.get(b.orgRef) ?? { ...b, legislationIds: new Set() };
+    e.legislationIds.add(leg.id);
+    bodies.set(b.orgRef, e);
+  }
+}
+
+// ---------- 3. scope: each body's notifications for the target legislations ----------
+let done = 0;
+for (const b of bodies.values()) {
+  if (done >= limit) break;
+  const file = `scope_${safe(b.orgRef)}.json`;
+  const prev = load(file);
+  if (prev?.legislationIds && [...b.legislationIds].every((id) => prev.legislationIds.includes(id))) continue;
+  const listUrl = `${BASE}notified-bodies/notifications?organizationRefeCd=${b.orgRef}&filter=notificationStatusId:1`;
+  await go(listUrl);
+  const wanted = legs.filter((l) => b.legislationIds.has(l.id));
+  const notifications = [];
+  const covered = [];
+  for (const leg of wanted) {
+    const text = page.locator("table tbody td").getByText(leg.name, { exact: false }).first();
+    if ((await text.count()) === 0) {
+      notifications.push({ legislation: leg.name, legislationId: leg.id, url: null, items: [], note: "not listed on the body page" });
+      covered.push(leg.id);
+      continue;
+    }
+    await click(text);
+    const url = page.url();
+    if (!/\/notifications\/\d+/.test(url)) {
+      console.log(`  could not open ${leg.name} for ${b.name}; will retry on the next run`);
+      await go(listUrl);
+      continue;
+    }
+    const items = [];
+    for (const r of await tableRows()) {
+      if (r.colspan || !r.cells[0]) continue;
+      if (!items.includes(r.cells[0])) items.push(r.cells[0]);
+    }
+    notifications.push({ legislation: leg.name, legislationId: leg.id, url, items });
+    covered.push(leg.id);
+    if (leg !== wanted[wanted.length - 1]) await go(listUrl);
+  }
+  save(file, { accessed: today, orgRef: b.orgRef, nb: b.nb, name: b.name, country: b.country, listUrl,
+    legislationIds: covered, notifications });
+  done++;
+  if (done % 10 === 0) console.log(`scope: ${done} bodies read (${loads} page loads)`);
+}
+
+console.log(`Done. ${bodies.size} bodies in scope, ${done} read this run, ${loads} page loads.`);
+await browser.close();

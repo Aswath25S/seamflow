@@ -62,12 +62,13 @@ export function StatCell({ index, value, format, prefix, unit, title, body, esti
         </span>
       </div>
       <div className="pt-10 lg:pt-16">
-        <div className="flex items-baseline gap-1" aria-label={`${prefix ?? ""}${value == null ? "unknown" : fmt(value)}${unit ?? ""}`}>
-          {prefix && <span className="t-unit">{prefix}</span>}
+        <div className="flex items-baseline gap-1">
+          <span className="sr-only">{`${prefix ?? ""}${value == null ? "unknown" : fmt(value)}${unit ?? ""}`}</span>
+          {prefix && <span className="t-unit" aria-hidden="true">{prefix}</span>}
           <span className="t-stat" aria-hidden="true">
             {shown}
           </span>
-          {unit && <span className="t-unit">{unit}</span>}
+          {unit && <span className="t-unit" aria-hidden="true">{unit}</span>}
         </div>
         {range && <p className="t-mono text-dark-muted mt-3">Range {range}</p>}
         <h3 className="text-white text-[18px] lg:text-[20px] font-medium mt-6 tracking-[-0.01em]">{title}</h3>

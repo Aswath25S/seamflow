@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import json
+import os
+import subprocess
 from pathlib import Path
 
 import typer
 
 from . import checks as checks_mod
 from .build import Dataset, build as build_dataset
-from .config import CLEAN_DIR, SEED_DIR, WEB_DATA_DIR, load_builder
+from .config import CLEAN_DIR, RAW_DIR, REPO_ROOT, SEED_DIR, WEB_DATA_DIR, load_builder
 from .export import write_about, write_market_reference, write_web
 from .seeds import load_seeds
 from .sources import nando, uk_register
@@ -18,28 +21,42 @@ fetch = typer.Typer(help="Collect sources into data/clean/ (politely, cached).")
 app.add_typer(fetch, name="fetch")
 
 NANDO_CLEAN = CLEAN_DIR / "nando_notifications.csv"
+AI_ACT = "2024/1689"
 NANDO_MANUAL = SEED_DIR / "nando_manual.csv"
 UK_CLEAN = CLEAN_DIR / "uk_register.csv"
 REVIEW = CLEAN_DIR / "review.md"
 
-D01 = ("Automated NANDO collection is waiting on decision D-01 (docs/DECISIONS.md): the public NANDO pages "
-       "load their data from an undocumented API, so there is no published bulk download to fetch politely. "
-       "Until the builder chooses a method, enter rows by hand in data/seed/nando_manual.csv (SPEC rule 4) "
-       "and run `tic fetch nando --source manual`.")
+D01 = "Run `tic fetch nando` first (headless browser, DECISIONS D-01)."
 
 
 @fetch.command("nando")
 def fetch_nando(
-    source: str = typer.Option("manual", help="manual (data/seed/nando_manual.csv) | auto (awaits D-01)"),
-    refresh: bool = typer.Option(False, help="Ignore the cache (auto only)."),
+    source: str = typer.Option("browser", help="browser (headless, D-01 option C) | manual (data/seed/nando_manual.csv)"),
+    crawl: bool = typer.Option(True, help="Run the browser crawl first (resumes from data/raw/nando/)."),
 ) -> None:
     """All legislations in SPEC.md section 3."""
-    if source != "manual":
-        typer.echo(D01)
+    seeds = load_seeds()
+    if source == "manual":
+        rows = nando.read_rows(NANDO_MANUAL)
+        totals: dict[str, int] = {}
+    elif source == "browser":
+        raw = RAW_DIR / "nando"
+        raw.mkdir(parents=True, exist_ok=True)
+        targets = [{"code": c} for c in seeds.legislations] + [{"code": AI_ACT, "countOnly": True}]
+        (raw / "targets.json").write_text(json.dumps(targets, indent=1), encoding="utf-8")
+        if crawl:
+            script = REPO_ROOT / "pipeline" / "browser" / "nando_crawl.mjs"
+            env = {**os.environ, "SCRAPER_USER_AGENT": f"Mozilla/5.0 (compatible; {load_builder().user_agent})"}
+            subprocess.run(["node", str(script), str(raw / "targets.json")], check=True, cwd=REPO_ROOT, env=env)
+        rows, totals = nando.rows_from_browser_cache(raw, list(seeds.legislations))
+        rows += nando.read_rows(NANDO_MANUAL)  # hand-entered rows, if any, are added on top
+    else:
+        typer.echo(f"Unknown source {source!r}.")
         raise typer.Exit(code=1)
-    rows = nando.read_rows(NANDO_MANUAL)
     nando.write_rows(rows, NANDO_CLEAN)
-    typer.echo(f"{len(rows)} rows from {NANDO_MANUAL.relative_to(SEED_DIR.parents[1])} -> {NANDO_CLEAN.name}")
+    if totals:
+        (CLEAN_DIR / "nando_totals.json").write_text(json.dumps(totals, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    typer.echo(f"{len(rows)} rows ({source}) -> {NANDO_CLEAN.name}")
     _print_legislations(rows)
 
 
@@ -79,9 +96,15 @@ def _build() -> tuple[Dataset, list[nando.NandoRow]]:
 
 def _print_legislations(rows: list[nando.NandoRow]) -> None:
     seeds = load_seeds()
-    typer.echo("\nBodies per legislation")
+    tf = CLEAN_DIR / "nando_totals.json"
+    totals = json.loads(tf.read_text(encoding="utf-8")) if tf.exists() else {}
+    typer.echo("\nNotified bodies per legislation: ours / NANDO's NB organisations (NANDO's 'Search results' rows)")
     for ind, short, code, n, note in checks_mod.legislation_table(rows, seeds):
-        typer.echo(f"  {ind:<16} {short:<14} {code:<11} {n:>4}  {note}")
+        t = totals.get(code)
+        nb = t["notified_bodies"] if t else None
+        flag = "" if nb is None or nb == n else "  <- differs"
+        shown = f"{nb:>4} ({t['nando_rows']})" if t else "   —"
+        typer.echo(f"  {ind:<16} {short:<14} {code:<11} {n:>4} / {shown}{flag}  {note}")
 
 
 def _write_review(ds: Dataset) -> None:
@@ -156,7 +179,7 @@ def check() -> None:
 @app.command("all")
 def run_all() -> None:
     """Everything above, in order. Each step reuses cached/clean inputs, so it is resumable."""
-    fetch_nando(source="manual", refresh=False)
+    fetch_nando(source="browser", crawl=True)
     build()
     export(allow_empty=False)
     check()

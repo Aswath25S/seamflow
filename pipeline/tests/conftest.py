@@ -26,6 +26,7 @@ def seeds() -> Seeds:
     return dataclasses.replace(
         base,
         product_types=PTS,
+        ignore_scope=[],
         group_rules=[GroupRule("Alpha Testing", "Alpha Group", None)],
         size_overrides=[],
         findings=[],

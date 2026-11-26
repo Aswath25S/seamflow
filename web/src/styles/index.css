@@ -109,8 +109,8 @@ a { color: inherit; }
 }
 .accent-phrase { color: var(--accent-strong); }
 .section-dark .accent-phrase { color: var(--accent); }
-/* Display-size accent on white uses the light periwinkle, as in the reference (large text passes). */
-.t-display .accent-phrase, .t-h2 .accent-phrase { color: var(--accent); }
+/* Accent phrases on white use --accent-strong at every size: --accent is 2.3:1 on white, which
+   fails even WCAG's 3:1 large-text minimum (DECISIONS D-30). On black, --accent (above). */
 .prose-measure { max-width: 72ch; }
 
 /* ---------- motion helpers ---------- */

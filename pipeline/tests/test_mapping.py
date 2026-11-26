@@ -63,4 +63,20 @@ def test_matching_ignores_spacing_and_punctuation() -> None:
 
 def test_seed_product_type_map_loads() -> None:
     seeds = load_seeds()
-    assert all(pt.codes or pt.prefixes for pt in seeds.product_types)
+    assert all(pt.codes or pt.prefixes or pt.patterns for pt in seeds.product_types)
+    # pattern-based types are limited to their own law, so keywords can't leak across laws
+    assert all(pt.legislations for pt in seeds.product_types if pt.patterns)
+
+
+def test_patterns_and_ignore() -> None:
+    from tic.seeds import ProductTypeSeed
+    from tic.transform.product_types import ignored
+
+    pts = [ProductTypeSeed("mach_wood", "machinery", "Woodworking machines", "Machinery", [], [], [r"\bsaws?\b", "planing"]),
+           ProductTypeSeed("mach_other", "machinery", "Other machines", "Machinery", [], [], [r"."])]
+    assert match("", "machinery", pts, "1.1. Circular saws (single- or multi-blade)").id == "mach_wood"
+    assert match("", "machinery", pts, "10. Injection moulding").id == "mach_other"  # order: first pattern wins
+    rules = [{"legislations": ["2017/745"], "prefixes": ["MDT"], "patterns": [], "why": "process"}]
+    assert ignored("MDT 2001", "Devices manufactured using metal processing", "2017/745", rules)
+    assert not ignored("MDT 2001", "x", "2017/746", rules)
+    assert not ignored("MDA 0101", "x", "2017/745", rules)

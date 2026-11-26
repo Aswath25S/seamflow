@@ -10,7 +10,8 @@ work continues on the most conservative option until the builder decides (SPEC r
 
 ### Needs decision
 
-**D-01 · NEEDS DECISION · How to collect NANDO data.**
+**D-01 · DECIDED 2026-11-26 (builder): option C, headless browser.** See "M1 (real data)" below.
+How to collect NANDO data. Original analysis:
 NANDO now lives inside the EU *Single Market Compliance Space* (SMCS). The public pages are a
 JavaScript app with no data in the HTML (details in R-01). The options:
 
@@ -203,3 +204,34 @@ remain.
   third is kept only if that factor adds ≥ 10 points. Each checker gets 2–3.
 - **D-28 · Export guard.** `tic export` refuses to run with zero NANDO rows (it would replace the
   mock site with an empty one). `--allow-empty` overrides.
+
+---
+
+## M1 (real data): NANDO via headless browser (2026-11-26)
+
+- **D-01 resolved: option C.** The builder approved a headless browser. `pipeline/browser/nando_crawl.mjs`
+  (Playwright) loads the public pages a visitor sees and reads what they display. The pages' own
+  front end makes its own requests; the crawler never calls the Search API directly or uses its key.
+  - **Politeness:** one tab, ≥ 2 s between page loads (each load makes 1–3 requests from the page itself),
+    identifying User-Agent, stop on any 403/429 from the host, every result cached in `data/raw/nando/`
+    so reruns don't reload pages.
+  - **Privacy:** body pages show address, phone, fax and email. The crawler reads only NB number, name,
+    country, NANDO reference and scope lines; nothing else is saved.
+  - **Pages used:** `notified-bodies/by-legislation` (law → NANDO id), `notified-body-list?filter=legislationId:…`
+    (bodies per law, 100 per page), each body's `notifications?organizationRefeCd=…` page, and each
+    relevant notification's detail page ("Notified items" and "Horizontal technical competence" tables).
+  - **Completeness check:** a body list is saved only if the rows read equal NANDO's own "Search results (N)".
+- **R-02 resolved.** All 19 legislations were found in NANDO's list with ids (e.g. MDR 34, IVDR 35,
+  Machinery Directive 131881, Machinery Regulation 162400, TPED 141121); see `data/raw/nando/legislations.json`.
+- **R-08 · Also in NANDO (observed):** the AI Act (Regulation (EU) 2024/1689) is listed with **0** notified
+  bodies; also the new Toy Safety Regulation (EU) 2025/2509, the Cyber Resilience Act (EU) 2024/2847,
+  the Construction Products Regulation, and others outside SPEC 3. AI assurance stays NEXT STEP; its note
+  now says NANDO lists the AI Act with no bodies yet.
+- **D-29 · Notified bodies only.** Pressure-equipment lists also include recognised third-party
+  organisations (RTPO) and user inspectorates (UI); one organisation can appear once per type. A checker
+  is an organisation listed as a notified body ("NB") under that law. RTPO/UI-only entries are counted in
+  `data/clean/nando_totals.json` but not shown.
+- **D-30 · Accent colour on white (deviation from SPEC 9.2).** SPEC allows `--accent` (#8FA8F5) for
+  display-size text on white, but it measures 2.3:1 against white and fails WCAG's 3:1 minimum for large
+  text (Lighthouse flagged it). Headline accent phrases on white now use `--accent-strong` (#3E5FD9).
+  On black sections `--accent` is unchanged.

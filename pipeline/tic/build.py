@@ -83,7 +83,7 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
     for code in unknown_legs:
         log.append(f"Legislation {code} is not in industry_map.yaml; its rows were skipped.")
     rows = [r for r in rows if r.legislation_code in industry_of]
-    pt_of_row, unmapped = assign(rows, industry_of, seeds.product_types)
+    pt_of_row, unmapped = assign(rows, industry_of, seeds.product_types, seeds.ignore_scope)
     snapshot = max((r.accessed for r in rows), default="")
 
     # ---------- bodies -> checkers ----------
@@ -163,7 +163,7 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
         product_types.append({
             "id": pt.id, "industryId": pt.industry_id, "name": pt.name, "legalBasis": pt.legal_basis,
             "nCheckers": n, "painType": pain_type(n, depth_of[pt.industry_id], a),
-            "sourceCodes": pt.codes + [f"{p}*" for p in pt.prefixes],
+            "sourceCodes": pt.codes + [f"{p}*" for p in pt.prefixes] + [f"/{p}/" for p in pt.patterns],
         })
     pain_of = {p["id"]: p["painType"] for p in product_types}
     cap_by_industry: dict[str, list[str]] = defaultdict(list)
@@ -197,8 +197,9 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
         caps = cap_by_industry.get(main, [])
         tight = (sum(1 for p in caps if p in c["productTypeIds"]), len(caps), ind_name[main]) if len(caps) >= 2 else None
         why = reasons(s, factors, tight, a["capacity_pain_max_checkers"])
+        # Ask about the tightest product type in the checker's main industry first.
         cap_pts = sorted((p for p in c["productTypeIds"] if pain_of.get(p) == "capacity"),
-                         key=lambda p: (pt_count[p], pt_seed_order[p]))
+                         key=lambda p: (ind_order[pt_seed[p].industry_id], pt_count[p], pt_seed_order[p]))
         legally = any(legal_of[i] == "yes" for i in c["industryIds"])
         qs = questions_for(
             {"capacity_pain": n_cap > 0, "competition_pain": n_comp > 0,

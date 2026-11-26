@@ -43,3 +43,32 @@ def test_roundtrip_dedupes(tmp_path) -> None:
 
 def test_missing_file_is_empty(tmp_path) -> None:
     assert read_rows(tmp_path / "nope.csv") == []
+
+
+def test_split_item_and_country() -> None:
+    from tic.sources.nando import country_code, split_item
+
+    assert split_item("MDA 0101 Active implantable devices") == ("MDA 0101", "Active implantable devices")
+    assert split_item("IVT 2011 Packaging") == ("IVT 2011", "Packaging")
+    assert split_item("Lifts") == ("", "Lifts")
+    assert country_code("Türkiye") == "TR" and country_code("Czech Republic") == "CZ" and country_code("Germany") == "DE"
+    assert country_code("United States (MRA)") == "US" and country_code("Canada (CETA)") == "CA"
+
+
+def test_rows_from_browser_cache(tmp_path) -> None:
+    import json
+
+    from tic.sources.nando import rows_from_browser_cache
+
+    (tmp_path / "bodies_35.json").write_text(json.dumps({"legislation": {"id": "35", "name": "Regulation (EU) 2017/746 on IVD"},
+                                                         "total": 2, "bodies": [{"orgRef": "EPOS_1", "types": ["NB"]},
+                                                                                    {"orgRef": "EPOS_2", "types": ["RTPO"]}]}))
+    (tmp_path / "scope_X.json").write_text(json.dumps({
+        "accessed": "2026-11-26", "orgRef": "EPOS_1", "nb": "0051", "name": "Example Body", "country": "Italy",
+        "listUrl": "https://example.org/list",
+        "notifications": [{"legislation": "Regulation (EU) 2017/746 on IVD", "url": "https://example.org/n/1",
+                           "items": ["IVR 0301 Cancer markers", "IVT 2011 Packaging"]},
+                          {"legislation": "Something we don't track", "url": None, "items": ["x"]}]}))
+    rows, totals = rows_from_browser_cache(tmp_path, ["2017/746", "2017/745"])
+    assert totals == {"2017/746": {"nando_rows": 2, "organisations": 2, "notified_bodies": 1}}
+    assert [(r.body_ref, r.country, r.scope_code) for r in rows] == [("NB 0051", "IT", "IVR 0301"), ("NB 0051", "IT", "IVT 2011")]

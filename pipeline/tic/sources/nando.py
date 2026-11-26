@@ -111,3 +111,74 @@ def counts_per_legislation(rows: list[NandoRow]) -> dict[str, int]:
     for r in rows:
         bodies.setdefault(r.legislation_code, set()).add(r.body_ref)
     return {k: len(v) for k, v in sorted(bodies.items())}
+
+
+# ---------- headless-browser cache (DECISIONS D-01, option C) ----------
+
+CODE = re.compile(r"^([A-Z]{2,4}) ?(\d{3,4})\b\s*(.*)$")
+
+
+def split_item(item: str) -> tuple[str, str]:
+    """'MDA 0101 Active implantable…' -> ('MDA 0101', 'Active implantable…'); uncoded -> ('', item)."""
+    m = CODE.match(item.strip())
+    if m:
+        return f"{m.group(1)} {m.group(2)}", m.group(3).strip()
+    return "", item.strip()
+
+
+def country_code(name: str) -> str:
+    from ..countries import NAMES
+
+    aliases = {"czech republic": "CZ", "turkey": "TR", "türkiye": "TR", "slovak republic": "SK",
+               "the netherlands": "NL", "united kingdom": "GB", "republic of north macedonia": "MK",
+               "united kingdom (northern ireland)": "XI", "northern ireland": "XI"}
+    n = re.sub(r"\s*\([^)]*\)\s*$", "", " ".join(name.split())).lower()  # "United States (MRA)" -> "united states"
+    if n in aliases:
+        return aliases[n]
+    for code, nm in NAMES.items():
+        if nm.lower() == n:
+            return code
+    raise ValueError(f"Unknown NANDO country name {name!r}: add it to country_code()")
+
+
+def rows_from_browser_cache(raw_dir: Path, codes: list[str]) -> tuple[list[NandoRow], dict[str, dict[str, int]]]:
+    """Rows from data/raw/nando/scope_*.json, plus NANDO's own totals per legislation code.
+
+    Only organisations listed as a notified body ("NB") under a law count as checkers for it.
+    Recognised third-party organisations and user inspectorates (pressure equipment only) are
+    counted in the totals but not turned into rows (DECISIONS D-29).
+    """
+    import json
+
+    def code_of(legislation_name: str) -> str | None:
+        found = [c for c in codes if c in legislation_name]
+        return max(found, key=len) if found else None
+
+    totals: dict[str, dict[str, int]] = {}
+    is_nb: set[tuple[str, str]] = set()
+    for f in sorted(raw_dir.glob("bodies_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        code = code_of(d["legislation"]["name"])
+        if not code:
+            continue
+        nb_orgs = [b for b in d["bodies"] if "NB" in b.get("types", ["NB"])]
+        totals[code] = {"nando_rows": d["total"], "organisations": len(d["bodies"]), "notified_bodies": len(nb_orgs)}
+        is_nb |= {(b["orgRef"], code) for b in nb_orgs}
+
+    rows: list[NandoRow] = []
+    for f in sorted(raw_dir.glob("scope_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        ref = f"NB {d['nb']}" if d.get("nb") else d["orgRef"]
+        country = country_code(d["country"])
+        for n in d["notifications"]:
+            code = code_of(n["legislation"])
+            if not code or (d["orgRef"], code) not in is_nb:
+                continue
+            base = dict(body_ref=ref, body_name=d["name"], nb_number=d.get("nb") or "", country=country,
+                        legislation_code=code, source_url=n.get("url") or d["listUrl"], accessed=d["accessed"])
+            if not n["items"]:
+                rows.append(NandoRow(**base))
+            for item in n["items"]:
+                sc, st = split_item(item)
+                rows.append(NandoRow(**base, scope_code=sc, scope_text=st))
+    return rows, totals

@@ -609,11 +609,13 @@ export function AboutSection() {
                 ["Email", about.email, about.email ? `mailto:${about.email}` : null],
                 ["LinkedIn", about.linkedin, about.linkedin || null],
                 ["Portfolio", about.site.replace(/^https?:\/\//, ""), about.site],
-              ].map(([k, v, href]) => (
+              ]
+                .filter(([, v]) => !!v)
+                .map(([k, v, href]) => (
                 <div key={k} className="flex justify-between gap-4 py-4">
                   <dt className="t-eyebrow !text-[12px] text-muted">{k}</dt>
                   <dd className="m-0 text-ink text-right">
-                    {!v ? "—" : href ? <a href={href} className="underline underline-offset-4 hover:text-accent-strong">{v}</a> : v}
+                    {href ? <a href={href} className="underline underline-offset-4 hover:text-accent-strong">{v}</a> : v}
                   </dd>
                 </div>
               ))}

@@ -72,3 +72,36 @@ def test_rows_from_browser_cache(tmp_path) -> None:
     rows, totals = rows_from_browser_cache(tmp_path, ["2017/746", "2017/745"])
     assert totals == {"2017/746": {"nando_rows": 2, "organisations": 2, "notified_bodies": 1}}
     assert [(r.body_ref, r.country, r.scope_code) for r in rows] == [("NB 0051", "IT", "IVR 0301"), ("NB 0051", "IT", "IVT 2011")]
+
+
+def test_nb_number_taken_from_any_law_where_the_body_is_an_nb(tmp_path) -> None:
+    """A body listed first as RTPO (no number) under one law keeps the NB number from another law's list."""
+    import json
+
+    from tic.sources.nando import rows_from_browser_cache
+
+    (tmp_path / "bodies_1.json").write_text(json.dumps({"legislation": {"id": "1", "name": "2014/68/EU Pressure equipment"},
+                                                        "total": 1, "bodies": [{"orgRef": "EPOS_9", "nb": None, "types": ["RTPO"]}]}))
+    (tmp_path / "bodies_2.json").write_text(json.dumps({"legislation": {"id": "2", "name": "2010/35/EU Transportable pressure equipment"},
+                                                        "total": 1, "bodies": [{"orgRef": "EPOS_9", "nb": "2106", "types": ["NB"]}]}))
+    (tmp_path / "scope_EPOS_9.json").write_text(json.dumps({
+        "accessed": "2026-11-26", "orgRef": "EPOS_9", "nb": None, "name": "Example Body", "country": "Slovenia",
+        "listUrl": "https://example.org/list",
+        "notifications": [{"legislation": "2010/35/EU Transportable pressure equipment", "url": "https://example.org/n/2", "items": ["Tanks"]},
+                          {"legislation": "2014/68/EU Pressure equipment", "url": "https://example.org/n/3", "items": ["Pressure equipment"]}]}))
+    rows, _ = rows_from_browser_cache(tmp_path, ["2014/68/EU", "2010/35/EU"])
+    assert [(r.body_ref, r.nb_number, r.legislation_code) for r in rows] == [("NB 2106", "2106", "2010/35/EU")]
+
+
+def test_completeness_check_flags_a_missing_medical_table() -> None:
+    from tic.checks import completeness_check
+    from tic.sources.nando import NandoRow
+
+    base = dict(body_name="Example Body", nb_number="0001", country="DE", legislation_code="2017/745",
+                source_url="https://example.org/n/1", accessed="2026-11-26")
+    full = [NandoRow(body_ref="NB 0001", scope_code="MDA 0101", scope_text="x", **base),
+            NandoRow(body_ref="NB 0001", scope_code="MDS 1005", scope_text="y", **base)]
+    half = [NandoRow(body_ref="NB 0002", scope_code="MDT 2001", scope_text="z", **{**base, "nb_number": "0002"})]
+    assert completeness_check(full)[1] is True
+    ok, detail = completeness_check(full + half)[1:]
+    assert ok is False and "NB 0002 2017/745" in detail

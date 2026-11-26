@@ -38,12 +38,60 @@ def legislation_table(rows: list[NandoRow], seeds: Seeds) -> list[tuple[str, str
     return out
 
 
-def spot_check(ds: Dataset, n: int = 15, seed: int = 20261126) -> list[dict[str, str]]:
-    rng = random.Random(seed)
-    sample = rng.sample(ds.checkers, min(n, len(ds.checkers)))
+def spot_check(ds: Dataset, n: int = 15, seed: int = 20261126,
+               rows: list[NandoRow] | None = None) -> list[dict[str, Any]]:
+    """A fixed sample for the builder to check by hand against NANDO.
+
+    Chosen by a hash of each body's name, so the list doesn't move when other checkers' ids or the
+    number of checkers change.
+    """
+    import hashlib
+
+    def key(c: dict[str, Any]) -> str:
+        return hashlib.sha256(f"{seed}:{c['name']}".encode()).hexdigest()
+
+    pt_name = {p["id"]: p["name"] for p in ds.product_types}
+    laws: dict[str, set[str]] = {}
+    for r in rows or []:
+        if r.nb_number:
+            laws.setdefault(r.nb_number, set()).add(r.legislation_code)
+    sample = sorted(ds.checkers, key=key)[:n]
     return [{"name": c["name"], "nb": c["nbNumber"] or "—", "country": c["country"],
              "industries": ", ".join(c["industryIds"]), "product_types": str(len(c["productTypeIds"])),
+             "product_type_names": [pt_name.get(p, p) for p in c["productTypeIds"]],
+             "laws": sorted(laws.get(c["nbNumber"] or "", set())),
              "url": c["sourceUrl"]} for c in sample]
+
+
+def completeness_check(rows: list[NandoRow]) -> Check:
+    """Every MDR/IVDR notification shows both of NANDO's tables (product codes and horizontal codes).
+
+    A notification with only one family was read before its second table rendered (DECISIONS D-38).
+    """
+    fams: dict[tuple[str, str], set[str]] = {}
+    for r in rows:
+        if r.legislation_code in ("2017/745", "2017/746"):
+            fams.setdefault((r.body_ref, r.legislation_code), set()).add((r.scope_code or "")[:3])
+    need = {"2017/745": ({"MDA", "MDN"}, {"MDS", "MDT"}), "2017/746": ({"IVR"}, {"IVS", "IVT", "IVP", "IVD"})}
+    bad = [f"{ref} {leg}" for (ref, leg), f in sorted(fams.items()) if not all(f & part for part in need[leg])]
+    return ("Medical notifications read in full (both NANDO tables)", not bad, ", ".join(bad[:8]))
+
+
+def spot_check_markdown(items: list[dict[str, Any]], snapshot: str) -> str:
+    out = ["# Spot-check: 15 checkers against NANDO", "",
+           f"Data snapshot {snapshot}. Written by `tic check`; the same 15 every run.", "",
+           "For each body, open the NANDO link and check that:",
+           "- the name, NB number and country are the same;",
+           "- the laws listed are the ones NANDO shows for the body as a notified body (\"NB\");",
+           "- NANDO's \"Notified items\" fit the product types listed here.", "",
+           "Tick the box when it matches. If not, note what differs.", ""]
+    for i, s in enumerate(items, 1):
+        out += [f"## {i}. [ ] {s['name']}", "",
+                f"- NB {s['nb']} · {s['country']} · {s['industries']}",
+                f"- Laws: {', '.join(s['laws']) or '—'}",
+                f"- Product types ({s['product_types']}): {'; '.join(s['product_type_names']) or '—'}",
+                f"- NANDO: {s['url']}", ""]
+    return "\n".join(out)
 
 
 def dataset_checks(ds: Dataset, seeds: Seeds) -> list[Check]:

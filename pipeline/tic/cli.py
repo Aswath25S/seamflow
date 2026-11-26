@@ -160,7 +160,7 @@ def check() -> None:
     _print_legislations(rows)
     m = ds.meta["counts"]
     typer.echo(f"\nTotals: {m['checkers']} checkers · {m['groups']} groups · {m['productTypes']} product types")
-    results = checks_mod.dataset_checks(ds, seeds) + checks_mod.copy_checks(ds)
+    results = checks_mod.dataset_checks(ds, seeds) + checks_mod.copy_checks(ds) + [checks_mod.completeness_check(rows)]
     if any(WEB_DATA_DIR.glob("*.json")):
         results += checks_mod.file_checks()
         results.append(checks_mod.csv_matches_json(ds))
@@ -168,10 +168,13 @@ def check() -> None:
     for name, ok, detail in results:
         typer.echo(f"  [{'PASS' if ok else 'FAIL'}] {name}{f'  ({detail})' if detail else ''}")
     if ds.checkers:
-        typer.echo("\nSpot-check these 15 against NANDO (seeded random sample)")
-        for i, s in enumerate(checks_mod.spot_check(ds), 1):
+        items = checks_mod.spot_check(ds, rows=rows)
+        out = CLEAN_DIR / "spot_check.md"
+        out.write_text(checks_mod.spot_check_markdown(items, ds.snapshot), encoding="utf-8")
+        typer.echo(f"\nSpot-check these 15 against NANDO (fixed sample; details in {out.relative_to(REPO_ROOT)})")
+        for i, s in enumerate(items, 1):
             typer.echo(f"  {i:>2}. [ ] {s['name']} · NB {s['nb']} · {s['country']} · {s['industries']} · "
-                       f"{s['product_types']} product types\n        {s['url']}")
+                       f"{s['product_types']} product type{'' if s['product_types'] == '1' else 's'}\n        {s['url']}")
     if not all(ok for _, ok, _ in results):
         raise typer.Exit(code=1)
 

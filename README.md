@@ -53,7 +53,8 @@ These need a person and are not done:
 - **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
   `noindex` header is included.
 - **Checks only a person can do:**
-  - Tick the 15-body spot-check printed by `tic check` against NANDO.
+  - Tick the 15-body spot-check in [data/clean/spot_check.md](data/clean/spot_check.md) (written by `tic check`)
+    against NANDO. The same 15 were already re-read independently by a script (DECISIONS D-38).
   - The real-phone test.
   - The "two people" test (SPEC 12).
 - **Optional:**

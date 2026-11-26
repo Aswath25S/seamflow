@@ -174,9 +174,9 @@
   - TÜV SÜD Polska Sp. z o.o. · PL · matched: exact
   - TÜV SÜD Teknik Güvenlik ve Kalite Denetim Tic. Ltd. Şti · TR · matched: exact
 - **TÜV Thüringen** (`grp_tuv_thuringen`, regional, 3 checkers)
-  - TÜV Thüringen Slovakia s.r.o. · SK · matched: exact
   - TÜV Thüringen e.V. · DE · matched: exact
   - TÜV THÜRINGEN ANLAGENTECHNIK GmbH & Co. KG · DE · matched: exact
+  - TÜV Thüringen Slovakia s.r.o. · SK · matched: exact
 - **UDEM** (`grp_udem`, regional, 2 checkers)
   - UDEM Uluslararasi Belgelendirme Denetim Egitim Merkezi San. ve Tic. A.Ş. · TR · matched: exact
   - UDEM Adriatic d.o.o. · HR · matched: exact

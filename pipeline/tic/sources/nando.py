@@ -156,6 +156,7 @@ def rows_from_browser_cache(raw_dir: Path, codes: list[str]) -> tuple[list[Nando
 
     totals: dict[str, dict[str, int]] = {}
     is_nb: set[tuple[str, str]] = set()
+    nb_of: dict[str, str] = {}
     for f in sorted(raw_dir.glob("bodies_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         code = code_of(d["legislation"]["name"])
@@ -164,17 +165,21 @@ def rows_from_browser_cache(raw_dir: Path, codes: list[str]) -> tuple[list[Nando
         nb_orgs = [b for b in d["bodies"] if "NB" in b.get("types", ["NB"])]
         totals[code] = {"nando_rows": d["total"], "organisations": len(d["bodies"]), "notified_bodies": len(nb_orgs)}
         is_nb |= {(b["orgRef"], code) for b in nb_orgs}
+        for b in nb_orgs:  # a body's NB number can appear only in some laws' lists (RTPO/UI rows carry none)
+            if b.get("nb"):
+                nb_of.setdefault(b["orgRef"], b["nb"])
 
     rows: list[NandoRow] = []
     for f in sorted(raw_dir.glob("scope_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        ref = f"NB {d['nb']}" if d.get("nb") else d["orgRef"]
+        nb = d.get("nb") or nb_of.get(d["orgRef"])
+        ref = f"NB {nb}" if nb else d["orgRef"]
         country = country_code(d["country"])
         for n in d["notifications"]:
             code = code_of(n["legislation"])
             if not code or (d["orgRef"], code) not in is_nb:
                 continue
-            base = dict(body_ref=ref, body_name=d["name"], nb_number=d.get("nb") or "", country=country,
+            base = dict(body_ref=ref, body_name=d["name"], nb_number=nb or "", country=country,
                         legislation_code=code, source_url=n.get("url") or d["listUrl"], accessed=d["accessed"])
             if not n["items"]:
                 rows.append(NandoRow(**base))

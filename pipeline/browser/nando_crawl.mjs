@@ -73,15 +73,35 @@ const tableRows = () =>
     })),
   );
 
-// Notification pages render their "Notified items" table after the page settles; wait for rows.
-const itemRows = async () => {
-  await page.waitForSelector("table tbody tr td", { timeout: 20_000 }).catch(() => {});
+// Notification pages render their tables after the page settles, and MDR/IVDR pages have two
+// ("Notified items" and "Horizontal technical competence") that can arrive at different times.
+// Wait for rows, for both tables on medical pages, then until the row count stops changing.
+const itemRows = async (medical = false) => {
+  await page.waitForSelector("table tbody tr td", { timeout: 30_000 }).catch(() => {});
+  if (medical) await page.waitForFunction(() => document.querySelectorAll("table tbody tr td").length > 0 &&
+    document.querySelectorAll("table").length >= 2, null, { timeout: 30_000 }).catch(() => {});
+  let prev = -1;
+  for (let i = 0; i < 15; i++) {
+    const n = await page.$$eval("table tbody tr", (t) => t.length);
+    if (n === prev && n > 0) break;
+    prev = n;
+    await page.waitForTimeout(1500);
+  }
   const items = [];
   for (const r of await tableRows()) {
     if (r.colspan || !r.cells[0]) continue;
     if (!items.includes(r.cells[0])) items.push(r.cells[0]);
   }
   return items;
+};
+const isMedical = (legName) => /2017\/74[56]/.test(legName);
+// A notification that looks incompletely read: no lines, or a medical page missing one of its two tables.
+const incomplete = (n) => {
+  if (!n.items.length) return true;
+  const fam = new Set(n.items.map((i) => i.slice(0, 3)));
+  if (/2017\/745/.test(n.legislation)) return !(fam.has("MDA") || fam.has("MDN")) || !(fam.has("MDS") || fam.has("MDT"));
+  if (/2017\/746/.test(n.legislation)) return !fam.has("IVR") || !["IVS", "IVT", "IVP", "IVD"].some((f) => fam.has(f));
+  return false;
 };
 
 const lawCell = (leg) => page.locator("table tbody td").getByText(leg.name, { exact: false }).first();
@@ -214,7 +234,7 @@ for (const b of bodies.values()) {
       await go(listUrl);
       continue;
     }
-    const items = await itemRows();
+    const items = await itemRows(isMedical(leg.name));
     notifications.push({ legislation: leg.name, legislationId: leg.id, url, items });
     covered.push(leg.id);
     if (leg !== wanted[wanted.length - 1]) await go(listUrl);
@@ -233,13 +253,13 @@ for (const b of bodies.values()) {
   if (!prev) continue;
   let changed = false;
   for (const n of prev.notifications) {
-    if (n.items.length || n.rechecked) continue;
+    if (!incomplete(n) || n.rechecked2) continue;
     if (!n.url) {
       // first pass did not find the law on the body page; look again, waiting for the rows
       await go(prev.listUrl);
       const text = lawCell(legs.find((l) => l.id === n.legislationId));
       await text.waitFor({ timeout: 15_000 }).catch(() => {});
-      if ((await text.count()) === 0) { n.rechecked = today; changed = true; console.log(`  ${prev.name}: ${n.legislation} still not listed`); continue; }
+      if ((await text.count()) === 0) { n.rechecked2 = today; changed = true; console.log(`  ${prev.name}: ${n.legislation} still not listed`); continue; }
       try { await click(text); } catch (e) { console.log(`  ${prev.name}: could not click ${n.legislation} (${e.message.split("\n")[0]})`); continue; }
       if (!/\/notifications\/\d+/.test(page.url())) { console.log(`  ${prev.name}: ${n.legislation} did not open`); continue; }
       n.url = page.url();
@@ -247,9 +267,9 @@ for (const b of bodies.values()) {
     } else {
       await go(n.url);
     }
-    n.items = await itemRows();
+    n.items = await itemRows(isMedical(n.legislation));
     console.log(`  ${prev.name}: ${n.legislation.slice(0, 30)} -> ${n.items.length} lines`);
-    n.rechecked = today; // an empty result after a direct, waited load is NANDO's own answer
+    n.rechecked2 = today; // read with the stable wait; what's left is NANDO's own answer
     changed = true;
     refilled++;
   }

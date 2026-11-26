@@ -260,8 +260,8 @@ remain.
 
   All 122 were re-read:
   - 117 now have lines.
-  - 5 are still empty after a direct, waited load. That is NANDO's own answer: the organisation stays
-    a checker for that law, with no product type.
+  - 5 were still empty after that waited load, and at first that was taken as NANDO's answer. **This
+    was wrong; see D-38.** All 5 have lines.
 - **D-34 · Fallback product type when every line is excluded.** After D-33, 47 checkers still had no
   product type. Their lines exist but were all excluded on purpose:
   - **PED:** about 30 bodies' scope reads just "ALL", which the global placeholder rule ignores.
@@ -282,3 +282,60 @@ remain.
   These stay with no product type, because the source shows no product family:
   - MDR bodies listing only horizontal codes (MDT/MDS);
   - notifications NANDO shows with no lines (D-33).
+- **D-35 · Mapping audit (second round).** Every product type's lines were read by hand
+  (`tic build` audit: top lines per type). Three fixes:
+  - **Combined woodworking machinery** ("5. Combined machinery … for working with wood") moved from
+    "Other high-risk machines" to "Woodworking & cutting machines".
+  - **IVDR device-characteristic codes** (IVS 1004 tissue-derived, 1005 sterile, 1006 calibrators,
+    1007 control materials, 1010 software-controlled) are now excluded as horizontal, like MDR's MDS
+    codes. "Self-tests, near-patient tests, companion diagnostics & instruments" keeps IVS 1001, 1002,
+    1003 and 1008.
+  - **Renamed:** "Weighing, fuel-dispensing & dimensional instruments" is now "Weighing, fuel & liquid
+    meters, taximeters & other instruments", because the type also holds taximeters, exhaust-gas
+    analysers and length measures.
+- **D-36 · NB number from any list (bug fix).** Four bodies are notified bodies under TPED with NB
+  numbers 1673, 2930, 2106 and 3043, but they are listed first under PED as RTPO, which has no number.
+  The crawler kept the empty number from that first list, so the site showed these four with no NB
+  number. The conversion now takes the number from any law where the body is listed as an NB
+  (regression test in `test_nando.py`).
+- **D-37 · Stable spot-check list.** `tic check` used to draw 15 checkers at random by position, so any
+  rebuild that changed ids reshuffled the list. It now takes the 15 with the lowest hash of
+  (seed, name). The list stays put across rebuilds and is written to `data/clean/spot_check.md`,
+  showing our laws and product types next to each NANDO link.
+- **Independent re-read (2026-11-26).** Before the builder's manual spot-check, 50 bodies (both 15-body
+  lists, 15 extra and 5 edge cases) were re-read from NANDO by a separate script that doesn't share the
+  crawler's code. For each body it compared the name, NB number, country, laws and every scope line.
+  Results are in the next entry.
+- **D-38 · Half-read medical pages and the stable wait (bug found by the independent re-read).**
+  - **What the re-read found:** 28 of the first 30 bodies matched NANDO exactly. Two did not:
+    - **GMED (IVDR):** 33 lines saved, but NANDO shows 80.
+    - **ASQUAL (PPE):** 0 lines saved, but NANDO shows 9.
+  - **Cause:** MDR and IVDR pages have two tables ("Notified items" and "Horizontal technical
+    competence"), which can render seconds apart, and the crawler read as soon as the first row
+    appeared.
+  - **How many were affected:** a scan of the cache found 22 incomplete notifications:
+    - 4 MDR pages missing their product table (mdc, Notice, SIQ, MTIC InterCert). These medical
+      checkers were missing product types.
+    - 7 MDR pages missing their horizontal table. No visible effect, because those codes are excluded.
+    - 6 IVDR pages missing their horizontal table, which holds IVS self-test and software codes, and
+      1 IVDR page missing its product table.
+    - The 5 single-table pages wrongly recorded as empty in D-33.
+  - **Fix:**
+    - The crawler waits until the row count has been stable for a few seconds, and on MDR/IVDR pages
+      for both tables.
+    - A refill pass re-read all 22; every one now has lines.
+    - `tic check` now fails if any MDR/IVDR notification lacks either table ("Medical notifications
+      read in full"), with a unit test.
+    - GMED, ASQUAL and mdc were re-read again independently and match NANDO line for line.
+  - **Laws with one table:** they render whole or not at all, and every non-medical law in the 50
+    re-read bodies matched line for line.
+- **Verification result (2026-11-26).** 50 bodies were re-read independently:
+  - both 15-body spot-check lists;
+  - 15 extra bodies;
+  - the 4 NB-number fixes (D-36), plus PPC INSPECTRA, which NANDO lists as "NB" with no number, so "—"
+    is correct.
+
+  After D-36 and D-38, all of them match NANDO on name, NB number, country, laws and every scope line.
+  The only differences are laws where a body is listed as RTPO, which are excluded on purpose (D-29).
+  One checker (SASTEK, MID) has no product type: its only line is "EU type-examination", a procedure,
+  not a product family.

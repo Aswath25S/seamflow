@@ -20,6 +20,7 @@ sources:
 ignore:
   - {legislations: ["2017/745"], prefixes: ["MDT", "MDS"], why: "MDR horizontal codes: manufacturing technologies (MDT) and device characteristics such as sterile or with medicinal substances (MDS); almost every body holds them, so they don't separate product families."}
   - {legislations: ["2017/746"], prefixes: ["IVT", "IVP", "IVD"], why: "IVDR horizontal codes: manufacturing technologies (IVT) and scientific know-how (IVP, IVD)."}
+  - {legislations: ["2017/746"], prefixes: ["IVS 1004", "IVS 1005", "IVS 1006", "IVS 1007", "IVS 1010"], why: "IVDR device characteristics (tissue-derived, sterile, calibrators, control materials, software-controlled): horizontal, like MDR's MDS codes."}
   - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(components|protective systems|safety devices)"], why: "ATEX sub-lines (category lines map: M1/M2 to mining, 1-3 to gas or dust)."}
   - {legislations: ["2014/34/EU"], patterns: ["\\(module [a-z0-9]+\\)$"], why: "ATEX conformity-assessment procedures (modules B to G), not product families."}
   - {legislations: ["2010/35/EU"], patterns: ["^(conformity assessment activities|exceptional checks|intermediate inspections|periodic inspections|reassessment of conformity)$"], why: "TPED inspection activities, not product families."}
@@ -42,13 +43,13 @@ product_types:
   - {id: ivd_cancer_genetic, industry_id: medical, name: Cancer & genetic tests, legal_basis: IVDR, prefixes: ["IVR 03", "IVR 04"]}
   - {id: ivd_infectious, industry_id: medical, name: Infectious-disease tests, legal_basis: IVDR, prefixes: ["IVR 05"]}
   - {id: ivd_physiological, industry_id: medical, name: "Physiological, pregnancy & other lab tests", legal_basis: IVDR, prefixes: ["IVR 06", "IVR 07", "IVR 08"]}
-  - {id: ivd_self_near_patient, industry_id: medical, name: "Self-tests, near-patient tests & lab instruments", legal_basis: IVDR, prefixes: ["IVS"]}
+  - {id: ivd_self_near_patient, industry_id: medical, name: "Self-tests, near-patient tests, companion diagnostics & instruments", legal_basis: IVDR, codes: ["IVS 1001", "IVS 1002", "IVS 1003", "IVS 1008"]}
 
   # ---------- machinery: 10 ----------
   - {id: mach_ai_safety, industry_id: machinery, name: Machines and safety components with self-learning behaviour, legal_basis: Machinery Reg, legislations: ["2023/1230"],
      patterns: ["self-evolving", "machine learning", "fully or partially self"]}
   - {id: mach_woodworking, industry_id: machinery, name: Woodworking & cutting machines, legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
-     patterns: ["\\bsaws?\\b", "sawing", "planing", "thickness", "tenoning", "spindle moulding", "chainsaw", "woodworking"]}
+     patterns: ["\\bsaws?\\b", "sawing", "planing", "thickness", "tenoning", "spindle moulding", "chainsaw", "woodworking", "working with wood"]}
   - {id: mach_presses_moulding, industry_id: machinery, name: "Presses & moulding machines", legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
      patterns: ["\\bpress", "moulding machinery", "injection or compression"]}
   - {id: mach_vehicle_person_lifts, industry_id: machinery, name: "Vehicle lifts & person-lifting machines", legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
@@ -106,7 +107,7 @@ product_types:
   - {id: oth_toys, industry_id: other_regulated, name: Toys, legal_basis: Toys, legislations: ["2009/48/EC"], patterns: ["."]}
   - {id: oth_utility_meters, industry_id: other_regulated, name: "Utility meters (water, gas, heat, electricity)", legal_basis: MID, legislations: ["2014/32/EU"],
      patterns: ["water meters?", "gas meters?", "volume conversion", "energy meters?", "thermal energy", "heat meter", "flow sensor", "temperature sensor", "calculator", "mi-001", "mi-002", "mi-003", "mi-004"]}
-  - {id: oth_measuring_other, industry_id: other_regulated, name: "Weighing, fuel-dispensing & dimensional instruments", legal_basis: MID, legislations: ["2014/32/EU"],
+  - {id: oth_measuring_other, industry_id: other_regulated, name: "Weighing, fuel & liquid meters, taximeters & other instruments", legal_basis: MID, legislations: ["2014/32/EU"],
      patterns: ["."]}
   - {id: oth_marine, industry_id: other_regulated, name: Marine equipment, legal_basis: MED, legislations: ["2014/90/EU"],
      patterns: ["."]}

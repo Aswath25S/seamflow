@@ -4,67 +4,67 @@
    "id": "medical",
    "name": "Medical devices",
    "value": {
-    "low": 3960000,
-    "mid": 14670000,
-    "high": 50760000
+    "low": 4260000,
+    "mid": 15600000,
+    "high": 53640000
    }
   },
   {
    "id": "machinery",
    "name": "Machinery & industrial safety",
    "value": {
-    "low": 11175000,
-    "mid": 42810000,
-    "high": 155040000
+    "low": 11475000,
+    "mid": 43740000,
+    "high": 157920000
    }
   },
   {
    "id": "electrical",
    "name": "Electrical, electronics & connectivity",
    "value": {
-    "low": 7935000,
-    "mid": 29940000,
-    "high": 105840000
+    "low": 8235000,
+    "mid": 30900000,
+    "high": 108960000
    }
   },
   {
    "id": "energy",
    "name": "Energy & infrastructure",
    "value": {
-    "low": 10155000,
-    "mid": 38940000,
-    "high": 141480000
+    "low": 10305000,
+    "mid": 39420000,
+    "high": 143040000
    }
   },
   {
    "id": "other_regulated",
    "name": "Other regulated products",
    "value": {
-    "low": 8835000,
-    "mid": 33630000,
-    "high": 122400000
+    "low": 9135000,
+    "mid": 34530000,
+    "high": 125040000
    }
   }
  ],
  "total": {
-  "low": 42060000,
-  "mid": 159990000,
-  "high": 575520000
+  "low": 43410000,
+  "mid": 164190000,
+  "high": 588600000
  },
  "core": {
-  "low": 33225000,
-  "mid": 126360000,
-  "high": 453120000
+  "low": 34275000,
+  "mid": 129660000,
+  "high": 463560000
  },
  "upside": {
-  "low": 8835000,
-  "mid": 33630000,
-  "high": 122400000
+  "low": 9135000,
+  "mid": 34530000,
+  "high": 125040000
  },
  "slice3yr": {
-  "low": 1066500.0,
-  "mid": 8175000.0,
-  "high": 59304000.0
+  "low": 1089000.0,
+  "mid": 8316000.0,
+  "high": 60192000.0
  },
  "sliceIndustries": [
   "machinery",

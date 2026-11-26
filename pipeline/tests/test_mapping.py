@@ -38,6 +38,13 @@ def test_group_matching_order() -> None:
     assert match_group("Acme", rules)[0].parent_group == "Acme Group"
     assert match_group("Acmee", rules)[1] in ("fuzzy", "own")
     assert match_group("Unrelated Body", rules) == (None, "own")
+    assert match_group("Acme Verification Services", rules)[1] == "exact"
+
+
+def test_fuzzy_needs_every_pattern_word() -> None:
+    rules = [GroupRule("XY Verification Services", "XY Group", "global_group")]
+    assert match_group("Other Verification Services (Ireland) Ltd", rules) == (None, "own")
+    assert match_group("XY Verificaton Services Inc.", rules)[1] == "fuzzy"
 
 
 def test_checker_type_rules() -> None:
@@ -63,7 +70,13 @@ def test_matching_ignores_spacing_and_punctuation() -> None:
 
 def test_seed_product_type_map_loads() -> None:
     seeds = load_seeds()
-    assert all(pt.codes or pt.prefixes or pt.patterns for pt in seeds.product_types)
+    fallback_only = set(seeds.scope_fallback.values())
+    assert all(pt.codes or pt.prefixes or pt.patterns or pt.id in fallback_only for pt in seeds.product_types)
+    assert seeds.scope_fallback["2014/68/EU"] == "en_pressure_equipment"
+    pts = {pt.id: pt for pt in seeds.product_types}
+    assert match("", "electrical", seeds.product_types, "- Category 2 equipment", "2014/34/EU").id == "elec_atex_unstated"
+    assert match("", "electrical", seeds.product_types, "- Category M1 equipment", "2014/34/EU").id == "elec_atex_mining"
+    assert "elec_atex_gas" in pts["elec_atex_unstated"].unless_any_of
     # pattern-based types are limited to their own law, so keywords can't leak across laws
     assert all(pt.legislations for pt in seeds.product_types if pt.patterns)
 

@@ -2,7 +2,189 @@
 
 ## Multi-entity groups and global groups
 
-None yet.
+- **Apave** (`grp_apave`, global_group, 4 checkers)
+  - APAVE INSPECTION SPAIN, S.A. (formerly EUROCONTROL S.A.) · ES · matched: exact
+  - APAVE · FR · matched: exact
+  - APAVE · FR · matched: exact
+  - APAVE ITALIA CPM SRL · IT · matched: exact
+- **Applus+** (`grp_applus`, global_group, 3 checkers)
+  - LGAI TECHNOLOGICAL CENTER, S. A.(Applus+) · ES · matched: exact
+  - APPLUS METROLOGY, S.L. · ES · matched: exact
+  - Applus Netherlands B.V. · NL · matched: exact
+- **BSI** (`grp_bsi`, global_group, 2 checkers)
+  - BSI á Íslandi ehf. · IS · matched: exact
+  - BSI Group The Netherlands B.V. · NL · matched: exact
+- **Bureau Veritas** (`grp_bureau_veritas`, global_group, 16 checkers)
+  - BUREAU VERITAS INSPECCION Y TESTING, S.L. UNIPERSONAL · ES · matched: exact
+  - BUREAU VERITAS SERVICES · FR · matched: exact
+  - BUREAU VERITAS CONSUMER PRODUCTS SERVICES - FRANCE · FR · matched: exact
+  - BUREAU VERITAS RINAVE - SOCIEDADE UNIPESSOAL, LDA · PT · matched: exact
+  - BUREAU VERITAS IBERIA, S.L. · ES · matched: exact
+  - Bureau Veritas Inspection and Certification The Netherlands B.V. · NL · matched: exact
+  - BUREAU VERITAS ITALIA S.P.A. · IT · matched: exact
+  - LLC BUREAU VERITAS LATVIA · LV · matched: exact
+  - Bureau Veritas Consumer Products Services Germany GmbH · DE · matched: exact
+  - Bureau Veritas Consumer Products Services, Inc. · US · matched: exact
+  - BUREAU VERITAS SRL · RO · matched: exact
+  - BUREAU VERITAS HELLAS SOLE SHAREHOLDER SOCIETE ANONYME · GR · matched: exact
+  - Bureau Veritas Exploitation SAS · FR · matched: exact
+  - Bureau Veritas Marine & Offshore · FR · matched: exact
+  - Bureau Veritas Industry Services GmbH · DE · matched: exact
+  - BUREAU VERITAS MAGYARORSZÁG Minőségellenőrző Kft. · HU · matched: exact
+- **CSA Group** (`grp_csa_group`, global_group, 3 checkers)
+  - CSA Group Bayern GmbH · DE · matched: exact
+  - CSA Group Netherlands B.V. · NL · matched: exact
+  - CSA Group Testing Certification Inc. · CA · matched: exact
+- **DEKRA** (`grp_dekra`, global_group, 11 checkers)
+  - DEKRA Certification GmbH · DE · matched: exact
+  - DEKRA Testing and Certification GmbH · DE · matched: exact
+  - DEKRA Certification B.V. · NL · matched: exact
+  - DEKRA Industrial SAS · FR · matched: exact
+  - DEKRA Industrial AB · SE · matched: exact
+  - DEKRA Industrial OY · FI · matched: exact
+  - DEKRA Testing and Certification, S.A.U. · ES · matched: exact
+  - DEKRA Certification France · FR · matched: exact
+  - DEKRA Automobil GmbH · DE · matched: exact
+  - DEKRA Testing and Certification S.r.l. · IT · matched: exact
+  - UAB DEKRA Industrial · LT · matched: exact
+- **DNV** (`grp_dnv`, global_group, 7 checkers)
+  - DNV SE · DE · matched: exact
+  - DNV MEDCERT GmbH · DE · matched: exact
+  - DNV Business Assurance Italy S.r.l. · IT · matched: exact
+  - DNV AS · NO · matched: exact
+  - DNV DENMARK A/S · DK · matched: exact
+  - DNV Business Assurance B.V. · NL · matched: exact
+  - DNV Product Assurance AS · NO · matched: exact
+- **Element** (`grp_element`, global_group, 3 checkers)
+  - Element Materials Technology Portland - Evergreen Inc. · US · matched: exact
+  - Element Materials Technology Washington DC LLC (formerly PCTEST) · US · matched: exact
+  - Element Materials Technology Rotterdam B.V. · NL · matched: exact
+- **Eurofins** (`grp_eurofins`, global_group, 10 checkers)
+  - Eurofins Modulo Uno srl · IT · matched: exact
+  - Eurofins Product Testing Italy S.r.l. · IT · matched: exact
+  - Eurofins Electric & Electronics Finland Oy · FI · matched: exact
+  - Eurofins Product Service GmbH · DE · matched: exact
+  - Eurofins Expert Services Oy · FI · matched: exact
+  - Eurofins Electrical and Electronic Testing NA, LLC · US · matched: exact
+  - Eurofins Electric & Electronic Product Testing AG · CH · matched: exact
+  - Eurofins CML B.V. · NL · matched: exact
+  - EUROFINS ATS · FR · matched: exact
+  - EUROFINS TEXTILE TESTING SPAIN, S.L.U. · ES · matched: exact
+- **Intertek** (`grp_intertek`, global_group, 8 checkers)
+  - INTERTEK SEMKO AB · SE · matched: exact
+  - Intertek Deutschland GmbH · DE · matched: exact
+  - INTERTEK FRANCE · FR · matched: exact
+  - INTERTEK Italia S.p.A. · IT · matched: exact
+  - INTERTEK INDUSTRY SERVICES ROMANIA · RO · matched: exact
+  - İntertek Kalite Servisleri Ltd.Şti · TR · matched: exact
+  - Intertek Medical Notified Body AB · SE · matched: exact
+  - INTERTEK TESTING SERVICES NA INC. · CA · matched: exact
+- **Kiwa** (`grp_kiwa`, global_group, 12 checkers)
+  - Kiwa Nederland B.V. · NL · matched: exact
+  - Kiwa Sweden AB · SE · matched: exact
+  - Kiwa Tarkastus Oy · FI · matched: exact
+  - KIWA CERMET ITALIA S.P.A. · IT · matched: exact
+  - Kiwa AS · NO · matched: exact
+  - AS Kiwa Latvia · LV · matched: exact
+  - KIWA Estonia OÜ · EE · matched: exact
+  - Kiwa Assurance B.V. · NL · matched: exact
+  - Kiwa Assurance B.V. · NL · matched: exact
+  - Kiwa Belgelendirme Hizmetleri A.Ş. · TR · matched: exact
+  - UAB 'Kiwa Inspecta' · LT · matched: exact
+  - Kiwa Sertio Oy · FI · matched: exact
+- **LRQA** (`grp_lrqa`, global_group, 4 checkers)
+  - LRQA Inspection Iberia, S.A. · ES · matched: exact
+  - LRQA Nederland B.V. · NL · matched: exact
+  - LRQA Deutschland GmbH · DE · matched: exact
+  - LRQA France SAS · FR · matched: exact
+- **Nemko** (`grp_nemko`, global_group, 3 checkers)
+  - NEMKO Group AS · NO · matched: exact
+  - NEMKO NORTH AMERICA INC. · CA · matched: exact
+  - NEMKO SPA · IT · matched: exact
+- **OCA Global** (`grp_oca_global`, regional, 3 checkers)
+  - OCA GLOBAL INSPECCIONES REGLAMENTARIAS, S.A.U. · ES · matched: exact
+  - OCA INSTITUTO DE CERTIFICACION, S.L.U. · ES · matched: exact
+  - OCA GLOBAL ROMÂNIA SRL · RO · matched: exact
+- **RINA** (`grp_rina`, global_group, 2 checkers)
+  - RINA Services S.P.A. · IT · matched: exact
+  - SC RINA SIMTEX - ORGANISMUL DE CERTIFICARE SRL · RO · matched: exact
+- **SGS** (`grp_sgs`, global_group, 15 checkers)
+  - SGS France · FR · matched: exact
+  - SGS FIMKO OY · FI · matched: exact
+  - SGS Nederland B.V. · NL · matched: exact
+  - SGS Belgium NV - Division SGS CEBEC · BE · matched: exact
+  - SGS/INTERNATIONAL CERTIFICATION SERVICES - SERVIÇOS INTERNACIONAIS DE CERTIFICAÇÃO, LDA · PT · matched: exact
+  - SGS Portugal - Sociedade Geral de Superintendência, S.A. · PT · matched: exact
+  - SGS – Statutory Services Belgium vzw/asbl · BE · matched: exact
+  - SGS ICS ITALIA S.R.L. · IT · matched: exact
+  - SGS-TÜV Saar GmbH · DE · matched: exact
+  - SGS Belgium NV · BE · matched: exact
+  - SGS Inspecciones Reglamentarias, S.A. · ES · matched: exact
+  - SGS Supervise Gözetme Etüd Kontrol Servisleri A.Ş. · TR · matched: exact
+  - SGS North America, Inc. · US · matched: exact
+  - SGS Institut Fresenius GmbH · DE · matched: exact
+  - SGS NORTH AMERICA, INC. · CA · matched: exact
+- **SOCOTEC** (`grp_socotec`, global_group, 2 checkers)
+  - SOCOTEC Equipements · FR · matched: exact
+  - SOCOTEC BELGIUM ASBL · BE · matched: exact
+- **Szutest** (`grp_szutest`, regional, 2 checkers)
+  - Szutest Uygunluk Değerlendirme A.Ş. · TR · matched: exact
+  - SZUTEST Konformitätsbewertungsstelle GmbH · DE · matched: exact
+- **TÜV AUSTRIA** (`grp_tuv_austria`, global_group, 7 checkers)
+  - TUV AUSTRIA ITALIA S.p.A. · IT · matched: exact
+  - TÜV AUSTRIA GMBH · AT · matched: exact
+  - TUV AUSTRIA HELLAS LTD · GR · matched: exact
+  - TÜV AUSTRIA CZECH spol.s. r.o. · CZ · matched: exact
+  - SC TUV AUSTRIA ROMANIA SRL · RO · matched: exact
+  - TÜV AUSTRIA TURK BELGELENDİRME EĞİTİM VE GÖZETİM HİZ. LTD. ŞTİ. · TR · matched: exact
+  - TÜV AUSTRIA IBERIA - INSPECTION AND CERTIFICATION SERVICES, S.L. · ES · matched: exact
+- **TÜV NORD** (`grp_tuv_nord`, global_group, 14 checkers)
+  - TÜV NORD CERT GmbH · DE · matched: exact
+  - TÜV NORD Systems GmbH & Co. KG · DE · matched: exact
+  - TÜV NORD Czech, s.r.o. · CZ · matched: exact
+  - TÜV NORD NEDERLAND B.V. · NL · matched: exact
+  - TÜV NORD BALTIK LTD · LV · matched: exact
+  - ALTER TECHNOLOGY-TÜV NORD, S.A.U. · ES · matched: exact
+  - TUV NORD Polska Sp. z o.o · PL · matched: exact
+  - TUV NORD Lietuva, UAB · LT · matched: exact
+  - TÜV NORD Turkey Teknik Kontrol ve Belgelendirme Anonim Şirketi · TR · matched: exact
+  - TÜV NORD Adriatic d.o.o. · HR · matched: exact
+  - TÜV NORD Scandinavia AB · SE · matched: exact
+  - TÜV NORD ITALIA S.R.L. · IT · matched: exact
+  - TUV NORD Bulgarien Ltd · BG · matched: exact
+  - TÜV NORD Scandinavia Medical Notified Body AB · SE · matched: exact
+- **TÜV Rheinland** (`grp_tuv_rheinland`, global_group, 8 checkers)
+  - TÜV Rheinland Industrie Service GmbH · DE · matched: exact
+  - TÜV Rheinland LGA Products GmbH · DE · matched: exact
+  - TÜV Rheinland InterCert Muszaki Felügyeleti és Tanúsító Korlátolt Felelosségu Társaság · HU · matched: exact
+  - TÜV RHEINLAND IBERICA INSPECTION, CERTIFICATION AND TESTING, S.A. · ES · matched: exact
+  - UNION OF TECHNICAL SAFETY EXPERTS OF MANUFACTUTRES OF LATVIA - TÜV RHEINLAND GROUP LTD · LV · matched: exact
+  - TÜV Rheinland Bulgaria Ltd. · BG · matched: exact
+  - TUV Rheinland Italia SRL · IT · matched: exact
+  - TUV Rheinland Polska Sp. z o.o. · PL · matched: exact
+- **TÜV SÜD** (`grp_tuv_sud`, global_group, 10 checkers)
+  - TÜV SÜD Industrie Service GmbH · DE · matched: exact
+  - TÜV SÜD ATISAE, S.A.U. · ES · matched: exact
+  - TÜV SÜD Product Service GmbH · DE · matched: exact
+  - TÜV SÜD Landesgesellschaft Österreich GmbH · AT · matched: exact
+  - TÜV SÜD Czech s. r. o. · CZ · matched: exact
+  - TÜV SÜD SLOVAKIA s.r.o. · SK · matched: exact
+  - ÉMI-TÜV SÜD MINŐSÉGÜGYI ÉS BIZTONSÁGTECHNIKAI KFT. · HU · matched: exact
+  - TÜV SÜD Danmark · DK · matched: exact
+  - TÜV SÜD Polska Sp. z o.o. · PL · matched: exact
+  - TÜV SÜD Teknik Güvenlik ve Kalite Denetim Tic. Ltd. Şti · TR · matched: exact
+- **TÜV Thüringen** (`grp_tuv_thuringen`, regional, 3 checkers)
+  - TÜV Thüringen Slovakia s.r.o. · SK · matched: exact
+  - TÜV Thüringen e.V. · DE · matched: exact
+  - TÜV THÜRINGEN ANLAGENTECHNIK GmbH & Co. KG · DE · matched: exact
+- **UDEM** (`grp_udem`, regional, 2 checkers)
+  - UDEM Uluslararasi Belgelendirme Denetim Egitim Merkezi San. ve Tic. A.Ş. · TR · matched: exact
+  - UDEM Adriatic d.o.o. · HR · matched: exact
+- **UL Solutions** (`grp_ul_solutions`, global_group, 4 checkers)
+  - UL International Demko A/S · DK · matched: exact
+  - UL Verification Services Inc. · US · matched: exact
+  - UL International Italia S.r.l. · IT · matched: exact
+  - UL International (Netherlands) B.V. · NL · matched: exact
 
 ## Unmapped scope codes
 
@@ -11,10 +193,5 @@ None yet.
 
 ## Pipeline log
 
-- Medical devices: no NANDO rows yet; counts show as '—'.
-- Machinery & industrial safety: no NANDO rows yet; counts show as '—'.
-- Electrical, electronics & connectivity: no NANDO rows yet; counts show as '—'.
-- Energy & infrastructure: no NANDO rows yet; counts show as '—'.
-- Other regulated products: no NANDO rows yet; counts show as '—'.
 - Management systems: no accreditation count entered yet (accreditation_counts.yaml); shows '—'.
 - Food, health & nutrition: no accreditation count entered yet (accreditation_counts.yaml); shows '—'.

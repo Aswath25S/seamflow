@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
-import { countryName, formatDate, formatInt, formatRange, plural } from "../lib/format";
+import { countryName, formatDate, formatInt, formatRange, groupLabel, plural } from "../lib/format";
 import { scrollToId, setUrl, useUrlState } from "../lib/url";
 import type { Checker, Group, Industry, ProductType } from "../types";
 import { EChart } from "../components/EChart";
@@ -312,7 +312,8 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
         <button type="button" onClick={toggle} aria-expanded={open} aria-controls={panelId} className="group text-left flex-1 min-w-0">
           <span className="t-row block group-hover:text-accent-strong ease transition-colors">{c.name}</span>
           <span className="t-eyebrow !text-[12px] text-muted block mt-2">
-            {countryName(c.country)} · {groupName}
+            {countryName(c.country)}
+            {groupLabel(c, groupName) && <> · {groupLabel(c, groupName)}</>}
             {c.nbNumber && <> · NB {c.nbNumber}</>}
           </span>
           <span className="flex flex-wrap gap-2 mt-3">

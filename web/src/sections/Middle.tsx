@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
-import { countryName, formatInt, formatRange, SIZE_LABEL, TYPE_LABEL } from "../lib/format";
+import { countryName, formatInt, formatRange, groupLabel, SIZE_LABEL, TYPE_LABEL } from "../lib/format";
 import { scrollToId, setUrl, useUrlState } from "../lib/url";
 import type { Checker, Group, PainType, ProductType } from "../types";
 import { Heatmap } from "../components/Heatmap";
@@ -74,19 +74,19 @@ export function Pain({ core }: { core: CoreData }) {
                 </div>
                 <div className="flex items-baseline gap-3 mt-8">
                   <span className="t-stat">{col.list.length}</span>
-                  <span className="t-unit">product types</span>
+                  <span className="t-unit">{col.list.length === 1 ? "product type" : "product types"}</span>
                 </div>
                 <p className="text-white text-[18px] mt-3">
                   {col.type === "capacity" ? (
                     <>
-                      have {a.capacity_pain_max_checkers} or fewer approved checkers.{" "}
+                      {col.list.length === 1 ? "has" : "have"} {a.capacity_pain_max_checkers} or fewer approved checkers.{" "}
                       <Term k="capacityPain" dark>
                         Capacity pain
                       </Term>
                     </>
                   ) : (
                     <>
-                      have {a.competition_pain_min_checkers} or more approved checkers.{" "}
+                      {col.list.length === 1 ? "has" : "have"} {a.competition_pain_min_checkers} or more approved checkers.{" "}
                       <Term k="competitionPain" dark>
                         Competition pain
                       </Term>
@@ -358,7 +358,7 @@ export function Targets({ core }: { core: CoreData }) {
             </li>
           )}
           {filtered.map((c, i) => (
-            <TargetRow key={c.id} c={c} rank={i + 1} meta={`${indName(c.industryIds[0])} · ${countryName(c.country)} · ${groupName(c.parentGroupId)}`} />
+            <TargetRow key={c.id} c={c} rank={i + 1} meta={[indName(c.industryIds[0]), countryName(c.country), groupLabel(c, groupName(c.parentGroupId))].filter(Boolean).join(" · ")} />
           ))}
         </ul>
         <p className="mt-6 text-[14px] text-muted prose-measure">

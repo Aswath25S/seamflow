@@ -1,0 +1,73 @@
+{
+ "byIndustry": [
+  {
+   "id": "medical",
+   "name": "Medical devices",
+   "value": {
+    "low": 3960000,
+    "mid": 14670000,
+    "high": 50760000
+   }
+  },
+  {
+   "id": "machinery",
+   "name": "Machinery & industrial safety",
+   "value": {
+    "low": 11175000,
+    "mid": 42810000,
+    "high": 155040000
+   }
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical, electronics & connectivity",
+   "value": {
+    "low": 7935000,
+    "mid": 29940000,
+    "high": 105840000
+   }
+  },
+  {
+   "id": "energy",
+   "name": "Energy & infrastructure",
+   "value": {
+    "low": 10155000,
+    "mid": 38940000,
+    "high": 141480000
+   }
+  },
+  {
+   "id": "other_regulated",
+   "name": "Other regulated products",
+   "value": {
+    "low": 8835000,
+    "mid": 33630000,
+    "high": 122400000
+   }
+  }
+ ],
+ "total": {
+  "low": 42060000,
+  "mid": 159990000,
+  "high": 575520000
+ },
+ "core": {
+  "low": 33225000,
+  "mid": 126360000,
+  "high": 453120000
+ },
+ "upside": {
+  "low": 8835000,
+  "mid": 33630000,
+  "high": 122400000
+ },
+ "slice3yr": {
+  "low": 1066500.0,
+  "mid": 8175000.0,
+  "high": 59304000.0
+ },
+ "sliceIndustries": [
+  "machinery",
+  "energy"
+ ]
+}

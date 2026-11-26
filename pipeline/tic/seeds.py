@@ -24,6 +24,7 @@ class Legislation:
     name: str
     industry_id: str
     nando_legislation_id: int | None = None
+    note: str = ""  # shown next to findings about this law (e.g. not yet in application)
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ class ProductTypeSeed:
     prefixes: list[str]
     patterns: list[str] = field(default_factory=list)  # case-insensitive regexes on the scope text
     legislations: list[str] = field(default_factory=list)  # if set, only lines from these laws
+    unless_any_of: list[str] = field(default_factory=list)  # dropped from a checker that has any of these
 
 
 @dataclass(frozen=True)
@@ -80,6 +82,7 @@ class Seeds:
     open_questions: list[dict[str, str]]
     posts: list[dict[str, Any]]
     accreditation: dict[str, Any]
+    scope_fallback: dict[str, str] = field(default_factory=dict)  # legislation -> product type id
 
     @property
     def legislations(self) -> dict[str, Legislation]:
@@ -120,7 +123,8 @@ def load_industries(path: Path) -> list[IndustrySeed]:
             if leg["code"] in seen_codes:
                 raise ValueError(f"Legislation {leg['code']} maps to two industries: {seen_codes[leg['code']]} and {raw['id']}")
             seen_codes[leg["code"]] = raw["id"]
-            legs.append(Legislation(leg["code"], leg["short"], leg["name"], raw["id"], leg.get("nando_legislation_id")))
+            legs.append(Legislation(leg["code"], leg["short"], leg["name"], raw["id"], leg.get("nando_legislation_id"),
+                                    leg.get("note", "")))
         out.append(
             IndustrySeed(
                 id=raw["id"], name=raw["name"], plain_description=raw["plain_description"],
@@ -139,6 +143,18 @@ def load_ignore_scope(path: Path) -> list[dict[str, Any]]:
         out.append({"legislations": list(raw.get("legislations") or []),
                     "prefixes": [normalize_code(p) for p in raw.get("prefixes") or []],
                     "patterns": list(raw.get("patterns") or []), "why": raw.get("why", "")})
+    return out
+
+
+def load_scope_fallback(path: Path, pts: list[ProductTypeSeed]) -> dict[str, str]:
+    """Law -> product type used when a checker holds the law but none of its lines map (all ignored)."""
+    by_id = {pt.id: pt for pt in pts}
+    out: dict[str, str] = {}
+    for raw in _yaml(path).get("fallbacks") or []:
+        leg, pt = raw["legislation"], raw["product_type"]
+        if pt not in by_id or (by_id[pt].legislations and leg not in by_id[pt].legislations):
+            raise ValueError(f"fallback {leg} -> {pt}: unknown product type or not scoped to that law")
+        out[leg] = pt
     return out
 
 
@@ -168,8 +184,12 @@ def load_product_types(path: Path, industries: list[IndustrySeed]) -> list[Produ
                 prefixes=[normalize_code(c) for c in raw.get("prefixes") or []],
                 patterns=[_valid_regex(p) for p in raw.get("patterns") or []],
                 legislations=list(raw.get("legislations") or []),
+                unless_any_of=list(raw.get("unless_any_of") or []),
             )
         )
+    bad = [(pt.id, u) for pt in out for u in pt.unless_any_of if u not in seen]
+    if bad:
+        raise ValueError(f"unless_any_of names unknown product types: {bad}")
     too_many = {k: v for k, v in per_industry.items() if v > 12}
     if too_many:
         raise ValueError(f"More than 12 product types in: {too_many} (SPEC 6.3.2)")
@@ -215,9 +235,11 @@ def load_seeds(seed_dir: Path = SEED_DIR) -> Seeds:
     industries = load_industries(seed_dir / "industry_map.yaml")
     assumptions = _yaml(seed_dir / "assumptions.yaml")
     validate_assumptions(assumptions)
+    pts = load_product_types(seed_dir / "product_type_map.yaml", industries)
     return Seeds(
         industries=industries,
-        product_types=load_product_types(seed_dir / "product_type_map.yaml", industries),
+        product_types=pts,
+        scope_fallback=load_scope_fallback(seed_dir / "product_type_map.yaml", pts),
         ignore_scope=load_ignore_scope(seed_dir / "product_type_map.yaml"),
         group_rules=load_group_rules(seed_dir / "parent_groups.csv"),
         size_overrides=load_size_overrides(seed_dir / "size_overrides.csv"),

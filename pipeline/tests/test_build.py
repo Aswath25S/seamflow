@@ -77,3 +77,24 @@ def test_verify_table_all_ok(rows, seeds, tmp_path) -> None:
     write_web(ds, tmp_path)
     out = verify(tmp_path)
     assert out and all(ok for *_, ok in out), [r for r in out if not r[3]]
+
+
+def test_scope_fallback_when_every_line_is_excluded(seeds) -> None:
+    """A law whose only lines are excluded gets the law's fallback type; a law with no lines gets none."""
+    from dataclasses import replace
+
+    from tic.build import build
+    from tic.sources.nando import NandoRow
+
+    pt = seeds.product_types[0]
+    leg = next(l.code for i in seeds.industries for l in i.legislations if i.id == pt.industry_id)
+    base = dict(body_ref="EPOS_1", body_name="Example Body", nb_number="9991", country="DE",
+                legislation_code=leg, source_url="https://example.org/n/1", accessed="2026-11-26")
+    rows = [NandoRow(**base, scope_code="", scope_text="ALL"),
+            NandoRow(**{**base, "body_ref": "EPOS_2", "nb_number": "9992"}, scope_code="", scope_text="")]
+    s = replace(seeds, ignore_scope=[{"legislations": [], "prefixes": [], "patterns": ["^all$"], "why": ""}],
+                scope_fallback={leg: pt.id})
+    ds = build(rows, s)
+    by_nb = {c["nbNumber"]: c for c in ds.checkers}
+    assert by_nb["9991"]["productTypeIds"] == [pt.id]
+    assert by_nb["9992"]["productTypeIds"] == []

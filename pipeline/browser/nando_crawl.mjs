@@ -32,6 +32,7 @@ const safe = (s) => s.replace(/[^A-Za-z0-9_-]+/g, "_");
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ userAgent: UA });
+ctx.setDefaultTimeout(30_000); // Playwright's action default is no timeout
 const page = await ctx.newPage();
 let refused = null;
 page.on("response", (r) => {
@@ -71,6 +72,19 @@ const tableRows = () =>
       colspan: !!tr.querySelector("td[colspan]"),
     })),
   );
+
+// Notification pages render their "Notified items" table after the page settles; wait for rows.
+const itemRows = async () => {
+  await page.waitForSelector("table tbody tr td", { timeout: 20_000 }).catch(() => {});
+  const items = [];
+  for (const r of await tableRows()) {
+    if (r.colspan || !r.cells[0]) continue;
+    if (!items.includes(r.cells[0])) items.push(r.cells[0]);
+  }
+  return items;
+};
+
+const lawCell = (leg) => page.locator("table tbody td").getByText(leg.name, { exact: false }).first();
 
 const firstHref = () => page.$eval("table tbody tr a", (a) => a.getAttribute("href")).catch(() => null);
 
@@ -186,7 +200,8 @@ for (const b of bodies.values()) {
   const notifications = [];
   const covered = [];
   for (const leg of wanted) {
-    const text = page.locator("table tbody td").getByText(leg.name, { exact: false }).first();
+    const text = lawCell(leg);
+    await text.waitFor({ timeout: 15_000 }).catch(() => {}); // the body page renders its rows late
     if ((await text.count()) === 0) {
       notifications.push({ legislation: leg.name, legislationId: leg.id, url: null, items: [], note: "not listed on the body page" });
       covered.push(leg.id);
@@ -199,11 +214,7 @@ for (const b of bodies.values()) {
       await go(listUrl);
       continue;
     }
-    const items = [];
-    for (const r of await tableRows()) {
-      if (r.colspan || !r.cells[0]) continue;
-      if (!items.includes(r.cells[0])) items.push(r.cells[0]);
-    }
+    const items = await itemRows();
     notifications.push({ legislation: leg.name, legislationId: leg.id, url, items });
     covered.push(leg.id);
     if (leg !== wanted[wanted.length - 1]) await go(listUrl);
@@ -213,6 +224,38 @@ for (const b of bodies.values()) {
   done++;
   if (done % 10 === 0) console.log(`scope: ${done} bodies read (${loads} page loads)`);
 }
+
+// ---------- 4. refill: notifications saved with no lines (read before the table rendered) ----------
+let refilled = 0;
+for (const b of bodies.values()) {
+  const file = `scope_${safe(b.orgRef)}.json`;
+  const prev = load(file);
+  if (!prev) continue;
+  let changed = false;
+  for (const n of prev.notifications) {
+    if (n.items.length || n.rechecked) continue;
+    if (!n.url) {
+      // first pass did not find the law on the body page; look again, waiting for the rows
+      await go(prev.listUrl);
+      const text = lawCell(legs.find((l) => l.id === n.legislationId));
+      await text.waitFor({ timeout: 15_000 }).catch(() => {});
+      if ((await text.count()) === 0) { n.rechecked = today; changed = true; console.log(`  ${prev.name}: ${n.legislation} still not listed`); continue; }
+      try { await click(text); } catch (e) { console.log(`  ${prev.name}: could not click ${n.legislation} (${e.message.split("\n")[0]})`); continue; }
+      if (!/\/notifications\/\d+/.test(page.url())) { console.log(`  ${prev.name}: ${n.legislation} did not open`); continue; }
+      n.url = page.url();
+      delete n.note;
+    } else {
+      await go(n.url);
+    }
+    n.items = await itemRows();
+    console.log(`  ${prev.name}: ${n.legislation.slice(0, 30)} -> ${n.items.length} lines`);
+    n.rechecked = today; // an empty result after a direct, waited load is NANDO's own answer
+    changed = true;
+    refilled++;
+  }
+  if (changed) save(file, prev);
+}
+if (refilled) console.log(`refill: ${refilled} notifications re-read`);
 
 console.log(`Done. ${bodies.size} bodies in scope, ${done} read this run, ${loads} page loads.`);
 await browser.close();

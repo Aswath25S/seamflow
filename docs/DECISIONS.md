@@ -235,3 +235,50 @@ remain.
   display-size text on white, but it measures 2.3:1 against white and fails WCAG's 3:1 minimum for large
   text (Lighthouse flagged it). Headline accent phrases on white now use `--accent-strong` (#3E5FD9).
   On black sections `--accent` is unchanged.
+- **D-31 · Fuzzy group matching is strict.** The first full build grouped "HPi Verification Services
+  (Ireland) Ltd" under UL Solutions only because both names contain "Verification Services"
+  (`token_set_ratio` scores a name that contains a subset of words as a match). Fuzzy matching now
+  needs **every word** of a group pattern to appear in the name (each allowing a near spelling,
+  rapidfuzz ratio ≥ 90). HPi is now its own group. If it belongs to a larger group, add a row to
+  `data/seed/parent_groups.csv` with the evidence. Not guessed.
+- **D-32 · Scope lines mapped after the full crawl.** The first full build left 22 scope lines unmapped:
+  - **Lifts:** every non-"Lifts" line is an Annex III safety component (door locks, overspeed limiters,
+    buffers…), so "Lift safety components" now catches all remaining Lifts lines.
+  - **ATEX:** "(Module B–G)" procedure lines and the "- Safety devices…" sub-line are ignored, like the
+    other sub-lines.
+  - **TPED:** inspection activities (periodic, intermediate, exceptional checks, reassessment) are
+    ignored because they are not product families.
+  - Result: 0 unmapped lines.
+- **D-33 · Re-reading empty notifications.** The first crawl saved 122 of 1,641 notifications with no
+  scope lines:
+  - 108 because the "Notified items" table had not rendered yet;
+  - 14 because the body's page had not yet listed the law.
+
+  Fixes:
+  - The crawler now waits for rows, with a 30 s action timeout.
+  - A refill pass re-reads each empty notification once and marks it `rechecked`.
+
+  All 122 were re-read:
+  - 117 now have lines.
+  - 5 are still empty after a direct, waited load. That is NANDO's own answer: the organisation stays
+    a checker for that law, with no product type.
+- **D-34 · Fallback product type when every line is excluded.** After D-33, 47 checkers still had no
+  product type. Their lines exist but were all excluded on purpose:
+  - **PED:** about 30 bodies' scope reads just "ALL", which the global placeholder rule ignores.
+  - **ATEX:** some notifications list only "- Category 1/2/3 equipment", "- Components" and similar
+    sub-lines, with no gas, dust or mining heading.
+
+  Fix (`fallbacks:` in `product_type_map.yaml`): when a checker holds the law but none of its lines map,
+  it gets that law's fallback type.
+  - PED → "Pressure equipment & assemblies".
+
+  ATEX is handled by mapping instead of a fallback. 26 of 81 ATEX notifications list only category
+  lines, with no gas/dust heading.
+  - "- Category M1/M2" lines map to mining (Group I), as ATEX Annex I defines.
+  - "- Category 1/2/3" lines (Group II) map to a new type, **"Explosion-proof equipment: gas or dust
+    (not stated which)"**. We don't guess which.
+  - A checker that also has an explicit gas or dust type doesn't get it (`unless_any_of`).
+
+  These stay with no product type, because the source shows no product family:
+  - MDR bodies listing only horizontal codes (MDT/MDS);
+  - notifications NANDO shows with no lines (D-33).

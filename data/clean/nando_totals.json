@@ -1,0 +1,97 @@
+{
+ "2000/14/EC": {
+  "nando_rows": 36,
+  "notified_bodies": 36,
+  "organisations": 36
+ },
+ "2006/42/EC": {
+  "nando_rows": 153,
+  "notified_bodies": 153,
+  "organisations": 153
+ },
+ "2009/48/EC": {
+  "nando_rows": 34,
+  "notified_bodies": 34,
+  "organisations": 34
+ },
+ "2010/35/EU": {
+  "nando_rows": 138,
+  "notified_bodies": 138,
+  "organisations": 138
+ },
+ "2013/53/EU": {
+  "nando_rows": 31,
+  "notified_bodies": 31,
+  "organisations": 31
+ },
+ "2014/29/EU": {
+  "nando_rows": 57,
+  "notified_bodies": 57,
+  "organisations": 57
+ },
+ "2014/30/EU": {
+  "nando_rows": 86,
+  "notified_bodies": 86,
+  "organisations": 86
+ },
+ "2014/32/EU": {
+  "nando_rows": 86,
+  "notified_bodies": 86,
+  "organisations": 86
+ },
+ "2014/33/EU": {
+  "nando_rows": 227,
+  "notified_bodies": 227,
+  "organisations": 227
+ },
+ "2014/34/EU": {
+  "nando_rows": 81,
+  "notified_bodies": 81,
+  "organisations": 81
+ },
+ "2014/53/EU": {
+  "nando_rows": 69,
+  "notified_bodies": 69,
+  "organisations": 69
+ },
+ "2014/68/EU": {
+  "nando_rows": 369,
+  "notified_bodies": 225,
+  "organisations": 323
+ },
+ "2014/90/EU": {
+  "nando_rows": 39,
+  "notified_bodies": 39,
+  "organisations": 39
+ },
+ "2016/424": {
+  "nando_rows": 14,
+  "notified_bodies": 14,
+  "organisations": 14
+ },
+ "2016/425": {
+  "nando_rows": 118,
+  "notified_bodies": 118,
+  "organisations": 118
+ },
+ "2016/426": {
+  "nando_rows": 35,
+  "notified_bodies": 35,
+  "organisations": 35
+ },
+ "2017/745": {
+  "nando_rows": 52,
+  "notified_bodies": 52,
+  "organisations": 52
+ },
+ "2017/746": {
+  "nando_rows": 19,
+  "notified_bodies": 19,
+  "organisations": 19
+ },
+ "2023/1230": {
+  "nando_rows": 43,
+  "notified_bodies": 43,
+  "organisations": 43
+ }
+}

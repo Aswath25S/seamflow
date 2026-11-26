@@ -100,7 +100,16 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
         if len(countries) > 1:
             log.append(f"{name}: rows disagree on country {dict(countries)}; using the most common.")
         inds = sorted({industry_of[r.legislation_code] for r in rs}, key=lambda x: ind_order[x])
-        pts = sorted({pt_of_row[i] for i in idxs if i in pt_of_row}, key=lambda x: pt_seed_order[x])
+        held = {pt_of_row[i] for i in idxs if i in pt_of_row}
+        # A law whose lines were all excluded (e.g. PED "ALL", ATEX category sub-lines only) falls back to
+        # the law's seeded product type. A notification NANDO shows with no lines gets none (D-34).
+        for leg, fb in seeds.scope_fallback.items():
+            leg_rows = [i for i in idxs if rows[i].legislation_code == leg]
+            if (leg_rows and not any(i in pt_of_row for i in leg_rows)
+                    and any((rows[i].scope_code or rows[i].scope_text).strip() for i in leg_rows)):
+                held.add(fb)
+        held = {p for p in held if not set(pt_seed[p].unless_any_of) & held}
+        pts = sorted(held, key=lambda x: pt_seed_order[x])
         raw_checkers.append({
             "id": f"nb_{nb}" if nb else f"b_{slug(ref)}",
             "name": name,
@@ -334,11 +343,16 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
         p = cap[0]
         ind_name = next(i["name"] for i in industries if i["id"] == p["industryId"])
         n_cap = len(cap)
+        limit = seeds.assumptions['capacity_pain_max_checkers']
+        share = (f"The only product type with {limit} or fewer approved checkers." if n_cap == 1 else
+                 f"One of {n_cap} product types with {limit} or fewer approved checkers.")
+        seed_pt = next((s for s in seeds.product_types if s.id == p["id"]), None)
+        notes = [leg.note for ind in seeds.industries for leg in ind.legislations
+                 if leg.note and seed_pt is not None and leg.code in (seed_pt.legislations or [])]
         out.append({
             "eyebrow": "Tightest bottleneck",
             "headline": f"{plural(p['nCheckers'], 'approved checker')} for {_lower_first(p['name'])}",
-            "body": (f"{ind_name}, {p['legalBasis']}. One of {plural(n_cap, 'product type')} with "
-                     f"{seeds.assumptions['capacity_pain_max_checkers']} or fewer approved checkers."),
+            "body": " ".join([f"{ind_name}, {p['legalBasis']}.", share, *notes[:1]]),
             "deepLink": f"?industry={p['industryId']}&product={p['id']}#explore",
         })
     comp = sorted((p for p in product_types if p["painType"] == "competition"), key=lambda p: (-p["nCheckers"], p["id"]))

@@ -20,8 +20,15 @@ sources:
 ignore:
   - {legislations: ["2017/745"], prefixes: ["MDT", "MDS"], why: "MDR horizontal codes: manufacturing technologies (MDT) and device characteristics such as sterile or with medicinal substances (MDS); almost every body holds them, so they don't separate product families."}
   - {legislations: ["2017/746"], prefixes: ["IVT", "IVP", "IVD"], why: "IVDR horizontal codes: manufacturing technologies (IVT) and scientific know-how (IVP, IVD)."}
-  - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(category|components|protective systems)"], why: "ATEX sub-lines under each group heading."}
+  - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(components|protective systems|safety devices)"], why: "ATEX sub-lines (category lines map: M1/M2 to mining, 1-3 to gas or dust)."}
+  - {legislations: ["2014/34/EU"], patterns: ["\\(module [a-z0-9]+\\)$"], why: "ATEX conformity-assessment procedures (modules B to G), not product families."}
+  - {legislations: ["2010/35/EU"], patterns: ["^(conformity assessment activities|exceptional checks|intermediate inspections|periodic inspections|reassessment of conformity)$"], why: "TPED inspection activities, not product families."}
   - {patterns: ["^(EU )?type[- ]examination$", "^all$", "^-$"], why: "Procedure names or placeholders, not products."}
+
+# A checker that holds one of these laws but none of whose lines map (all excluded above) gets this
+# product type, so it isn't shown with none. A notification NANDO shows with no lines gets none.
+fallbacks:
+  - {legislation: "2014/68/EU", product_type: en_pressure_equipment, why: "PED scope 'ALL' means all pressure equipment."}
 
 product_types:
   # ---------- medical (MDR + IVDR): 11 ----------
@@ -51,7 +58,8 @@ product_types:
   - {id: mach_other_high_risk, industry_id: machinery, name: Other high-risk machines, legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
      patterns: ["."]}
   - {id: mach_lifts, industry_id: machinery, name: Lifts, legal_basis: Lifts, legislations: ["2014/33/EU"], patterns: ["^lifts?\\b(?!.*safety component)"]}
-  - {id: mach_lift_components, industry_id: machinery, name: Lift safety components, legal_basis: Lifts, legislations: ["2014/33/EU"], patterns: ["safety components? for lifts"]}
+  - {id: mach_lift_components, industry_id: machinery, name: Lift safety components, legal_basis: Lifts, legislations: ["2014/33/EU"],
+     patterns: ["."]}  # every other Lifts line is an Annex III safety component (door locks, overspeed governors, buffers…)
   - {id: mach_cableways, industry_id: machinery, name: Cableway subsystems & components, legal_basis: Cableways, legislations: ["2016/424"],
      patterns: ["."]}
   - {id: mach_outdoor_noise, industry_id: machinery, name: Outdoor equipment noise, legal_basis: Outdoor noise, legislations: ["2000/14/EC"],
@@ -67,11 +75,15 @@ product_types:
   - {id: elec_emc, industry_id: electrical, name: Electromagnetic compatibility, legal_basis: EMC, legislations: ["2014/30/EU"],
      patterns: ["."]}
   - {id: elec_atex_mining, industry_id: electrical, name: "Explosion-proof equipment: mining (Group I)", legal_basis: ATEX, legislations: ["2014/34/EU"],
-     patterns: ["group i\\b(?!i)", "group i (electrical|non-electrical)", "mining"]}
+     patterns: ["group i\\b(?!i)", "group i (electrical|non-electrical)", "mining", "category m[12]"]}
   - {id: elec_atex_gas, industry_id: electrical, name: "Explosion-proof equipment: gas atmospheres", legal_basis: ATEX, legislations: ["2014/34/EU"],
      patterns: ["group ii gas", "\\bgas\\b"]}
   - {id: elec_atex_dust, industry_id: electrical, name: "Explosion-proof equipment: dust atmospheres", legal_basis: ATEX, legislations: ["2014/34/EU"],
      patterns: ["group ii dust", "\\bdust\\b"]}
+  # 26 ATEX notifications list "- Category 1/2/3 equipment" (Group II) with no gas/dust heading. We don't
+  # guess which; a checker that also has an explicit gas or dust type doesn't get this one.
+  - {id: elec_atex_unstated, industry_id: electrical, name: "Explosion-proof equipment: gas or dust (not stated which)", legal_basis: ATEX, legislations: ["2014/34/EU"],
+     patterns: ["^-\\s*category [123]\\b"], unless_any_of: [elec_atex_gas, elec_atex_dust]}
 
   # ---------- energy: 7 ----------
   - {id: en_pressure_equipment, industry_id: energy, name: Pressure equipment & assemblies, legal_basis: PED, legislations: ["2014/68/EU"],

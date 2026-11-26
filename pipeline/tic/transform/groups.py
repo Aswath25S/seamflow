@@ -1,7 +1,9 @@
 """Parent groups and checker types (SPEC 6.3.3, 6.3.4).
 
 Group matching order: exact pattern (case-insensitive: the pattern equals the name, or appears in
-it as whole words), then fuzzy (rapidfuzz token_set_ratio >= 90), else the checker is its own group.
+it as whole words), then fuzzy (every word of the pattern is in the name, each allowing a near
+spelling: rapidfuzz ratio >= 90), else the checker is its own group. Fuzzy never matches on shared
+generic words alone (e.g. "Verification Services"); see DECISIONS D-31.
 """
 
 from __future__ import annotations
@@ -33,9 +35,13 @@ def match_group(name: str, rules: list[GroupRule]) -> tuple[GroupRule | None, st
         p = _norm(r.name_pattern)
         if p and (p == n or re.search(rf"(^| ){re.escape(p)}( |$)", n)):
             return r, "exact"
+    words = n.split()
     best: tuple[float, GroupRule] | None = None
     for r in rules:
-        score = fuzz.token_set_ratio(_norm(r.name_pattern), n)
+        pw = _norm(r.name_pattern).split()
+        if not pw or not words:
+            continue
+        score = min(max(fuzz.ratio(w, x) for x in words) for w in pw)
         if score >= FUZZY_MIN and (best is None or score > best[0]):
             best = (score, r)
     if best:

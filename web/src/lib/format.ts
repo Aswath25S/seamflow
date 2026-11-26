@@ -10,6 +10,12 @@ export function plural(n: number | null | undefined, word: string): string {
   return `${formatInt(n)} ${n === 1 ? word : `${word}s`}`;
 }
 
+/** The parent-group label for a checker, or "" when the checker is its own group (same name). */
+export function groupLabel(c: { name: string }, group: string): string {
+  const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  return !group || group === "—" || norm(group) === norm(c.name) ? "" : group;
+}
+
 /** Split a euro amount into a display number and unit, e.g. 12_300_000 -> {value:"12.3", unit:"M"}. */
 export function eurParts(n: number | null | undefined): { prefix: string; value: string; unit: string } {
   if (n == null || Number.isNaN(n)) return { prefix: "", value: "—", unit: "" };

@@ -1,0 +1,1070 @@
+# MOCK DATA (M0) — replaced by pipeline output in M5
+checker_id,checker_name,nb_number,country,parent_group,checker_type,industry_id,product_type_id,product_type,legal_basis,pain_type,size_band,size_basis,target_score,uk_approved,source_url
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1007,Example Checker 001,1007,FI,Example Group A,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,92,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1014,Example Checker 002,1014,AT,Example Group A,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,medical,med_active_implants,Active implants,MDR,capacity,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1021,Example Checker 003,1021,HU,Example Group A,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1028,Example Checker 004,1028,ES,Example Group A,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1028,Example Checker 004,1028,ES,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1028,Example Checker 004,1028,ES,Example Group A,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1028,Example Checker 004,1028,ES,Example Group A,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1028,Example Checker 004,1028,ES,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,true,#mock-official-record
+nb_1035,Example Checker 005,1035,IT,Example Group A,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,true,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1042,Example Checker 006,1042,BE,Example Group A,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,95,unknown,#mock-official-record
+nb_1049,Example Checker 007,1049,FR,Example Group A,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,95,unknown,#mock-official-record
+nb_1056,Example Checker 008,1056,CZ,Example Group A,global_group,other_regulated,oth_craft,Recreational craft,RCD,capacity,XL,manual,87,unknown,#mock-official-record
+nb_1056,Example Checker 008,1056,CZ,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1056,Example Checker 008,1056,CZ,Example Group A,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,97,unknown,#mock-official-record
+nb_1063,Example Checker 009,1063,DE,Example Group A,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,97,unknown,#mock-official-record
+nb_1070,Example Checker 010,1070,FI,Example Group A,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1070,Example Checker 010,1070,FI,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1070,Example Checker 010,1070,FI,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1077,Example Checker 011,1077,AT,Example Group A,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1084,Example Checker 012,1084,HU,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,machinery,mach_cableways,Cableway subsystems,Cableways,capacity,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1091,Example Checker 013,1091,ES,Example Group A,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1098,Example Checker 014,1098,IT,Example Group A,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1098,Example Checker 014,1098,IT,Example Group A,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1105,Example Checker 015,1105,HR,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,90,unknown,#mock-official-record
+nb_1112,Example Checker 016,1112,NL,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,90,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1119,Example Checker 017,1119,IT,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1126,Example Checker 018,1126,CZ,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,87,unknown,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,91,true,#mock-official-record
+nb_1133,Example Checker 019,1133,PL,Example Group B,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,XL,manual,91,true,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1140,Example Checker 020,1140,ES,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,84,unknown,#mock-official-record
+nb_1147,Example Checker 021,1147,TR,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,84,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1154,Example Checker 022,1154,SI,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,87,unknown,#mock-official-record
+nb_1161,Example Checker 023,1161,DE,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1161,Example Checker 023,1161,DE,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,90,unknown,#mock-official-record
+nb_1161,Example Checker 023,1161,DE,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,90,unknown,#mock-official-record
+nb_1161,Example Checker 023,1161,DE,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1168,Example Checker 024,1168,SE,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1175,Example Checker 025,1175,AT,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,87,unknown,#mock-official-record
+nb_1175,Example Checker 025,1175,AT,Example Group B,global_group,machinery,mach_cableways,Cableway subsystems,Cableways,capacity,XL,manual,87,unknown,#mock-official-record
+nb_1175,Example Checker 025,1175,AT,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1175,Example Checker 025,1175,AT,Example Group B,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,87,unknown,#mock-official-record
+nb_1175,Example Checker 025,1175,AT,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1182,Example Checker 026,1182,PT,Example Group B,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,other_regulated,oth_craft,Recreational craft,RCD,capacity,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1189,Example Checker 027,1189,GR,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1196,Example Checker 028,1196,HR,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,87,unknown,#mock-official-record
+nb_1196,Example Checker 028,1196,HR,Example Group B,global_group,other_regulated,oth_craft,Recreational craft,RCD,capacity,XL,manual,87,unknown,#mock-official-record
+nb_1196,Example Checker 028,1196,HR,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,87,unknown,#mock-official-record
+nb_1196,Example Checker 028,1196,HR,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,90,unknown,#mock-official-record
+nb_1203,Example Checker 029,1203,NL,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,90,unknown,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,91,true,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,91,true,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,91,true,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,91,true,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,91,true,#mock-official-record
+nb_1210,Example Checker 030,1210,IT,Example Group B,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,XL,manual,91,true,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1217,Example Checker 031,1217,CZ,Example Group B,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,XL,manual,92,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1224,Example Checker 032,1224,PL,Example Group B,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1231,Example Checker 033,1231,ES,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1231,Example Checker 033,1231,ES,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,87,unknown,#mock-official-record
+nb_1231,Example Checker 033,1231,ES,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1231,Example Checker 033,1231,ES,Example Group B,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,87,unknown,#mock-official-record
+nb_1231,Example Checker 033,1231,ES,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,energy,en_pressure,Pressure equipment,PED,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,energy,en_gas,Gas appliances,GAR,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,electrical,elec_atex_systems,Protective systems for explosive atmospheres,ATEX,capacity,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,84,unknown,#mock-official-record
+nb_1238,Example Checker 034,1238,TR,Example Group B,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,84,unknown,#mock-official-record
+nb_1245,Example Checker 035,1245,FI,Example Group C,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1245,Example Checker 035,1245,FI,Example Group C,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1245,Example Checker 035,1245,FI,Example Group C,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1252,Example Checker 036,1252,DE,Example Group C,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,87,unknown,#mock-official-record
+nb_1252,Example Checker 036,1252,DE,Example Group C,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,XL,manual,87,unknown,#mock-official-record
+nb_1259,Example Checker 037,1259,ES,Example Group C,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,87,unknown,#mock-official-record
+nb_1259,Example Checker 037,1259,ES,Example Group C,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,87,unknown,#mock-official-record
+nb_1259,Example Checker 037,1259,ES,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1259,Example Checker 037,1259,ES,Example Group C,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,87,unknown,#mock-official-record
+nb_1259,Example Checker 037,1259,ES,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,87,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,medical,med_medicinal,Devices with medicinal substances,MDR,capacity,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,92,unknown,#mock-official-record
+nb_1266,Example Checker 038,1266,HU,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,92,unknown,#mock-official-record
+nb_1273,Example Checker 039,1273,RO,Example Group C,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,87,unknown,#mock-official-record
+nb_1273,Example Checker 039,1273,RO,Example Group C,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,87,unknown,#mock-official-record
+nb_1273,Example Checker 039,1273,RO,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1273,Example Checker 039,1273,RO,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,87,unknown,#mock-official-record
+nb_1273,Example Checker 039,1273,RO,Example Group C,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,87,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1280,Example Checker 040,1280,PT,Example Group C,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1287,Example Checker 041,1287,SI,Example Group C,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1287,Example Checker 041,1287,SI,Example Group C,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1287,Example Checker 041,1287,SI,Example Group C,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1287,Example Checker 041,1287,SI,Example Group C,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,XL,manual,94,unknown,#mock-official-record
+nb_1287,Example Checker 041,1287,SI,Example Group C,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1294,Example Checker 042,1294,AT,Example Group C,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,94,unknown,#mock-official-record
+nb_1301,Example Checker 043,1301,IT,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,87,unknown,#mock-official-record
+nb_1301,Example Checker 043,1301,IT,Example Group C,global_group,other_regulated,oth_toys,Toys,Toys,competition,XL,manual,87,unknown,#mock-official-record
+nb_1301,Example Checker 043,1301,IT,Example Group C,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,87,unknown,#mock-official-record
+nb_1301,Example Checker 043,1301,IT,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,87,unknown,#mock-official-record
+nb_1308,Example Checker 044,1308,FR,Example Group C,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,XL,manual,93,unknown,#mock-official-record
+nb_1308,Example Checker 044,1308,FR,Example Group C,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,93,unknown,#mock-official-record
+nb_1308,Example Checker 044,1308,FR,Example Group C,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,93,unknown,#mock-official-record
+nb_1308,Example Checker 044,1308,FR,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,93,unknown,#mock-official-record
+nb_1308,Example Checker 044,1308,FR,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,93,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1315,Example Checker 045,1315,FI,Example Group C,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1322,Example Checker 046,1322,DE,Example Group C,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,XL,manual,90,unknown,#mock-official-record
+nb_1322,Example Checker 046,1322,DE,Example Group C,global_group,machinery,mach_lifts,Lifts,Lifts,competition,XL,manual,90,unknown,#mock-official-record
+nb_1322,Example Checker 046,1322,DE,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,90,unknown,#mock-official-record
+nb_1322,Example Checker 046,1322,DE,Example Group C,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1322,Example Checker 046,1322,DE,Example Group C,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,90,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,medical,ivd_other,Other lab tests,IVDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,medical,med_software,Medical software,MDR,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,XL,manual,94,unknown,#mock-official-record
+nb_1329,Example Checker 047,1329,ES,Example Group C,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,XL,manual,94,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,machinery,mach_cableways,Cableway subsystems,Cableways,capacity,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,medical,med_medicinal,Devices with medicinal substances,MDR,capacity,L,manual,90,unknown,#mock-official-record
+nb_1336,Example Checker 048,1336,BE,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1343,Example Checker 049,1343,DE,Example Group D,global_group,medical,med_software,Medical software,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1350,Example Checker 050,1350,IT,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,83,unknown,#mock-official-record
+nb_1357,Example Checker 051,1357,RO,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,83,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1364,Example Checker 052,1364,ES,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1371,Example Checker 053,1371,FR,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1378,Example Checker 054,1378,GR,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,medical,ivd_other,Other lab tests,IVDR,competition,L,manual,93,true,#mock-official-record
+nb_1385,Example Checker 055,1385,NL,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,93,true,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1392,Example Checker 056,1392,CZ,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1399,Example Checker 057,1399,SE,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,87,true,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,87,true,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,87,true,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,87,true,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,87,true,#mock-official-record
+nb_1406,Example Checker 058,1406,CH,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,87,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1413,Example Checker 059,1413,BE,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,91,unknown,#mock-official-record
+nb_1420,Example Checker 060,1420,DE,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,91,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,L,manual,87,unknown,#mock-official-record
+nb_1427,Example Checker 061,1427,IT,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,87,unknown,#mock-official-record
+nb_1434,Example Checker 062,1434,RO,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,83,unknown,#mock-official-record
+nb_1434,Example Checker 062,1434,RO,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,83,unknown,#mock-official-record
+nb_1434,Example Checker 062,1434,RO,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,83,unknown,#mock-official-record
+nb_1434,Example Checker 062,1434,RO,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,83,unknown,#mock-official-record
+nb_1434,Example Checker 062,1434,RO,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,83,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1441,Example Checker 063,1441,ES,Example Group D,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,91,unknown,#mock-official-record
+nb_1448,Example Checker 064,1448,FR,Example Group D,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,L,manual,91,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,83,unknown,#mock-official-record
+nb_1455,Example Checker 065,1455,GR,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,83,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,86,unknown,#mock-official-record
+nb_1462,Example Checker 066,1462,NL,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,86,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,machinery,mach_lifts,Lifts,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,machinery,mach_lift_components,Lift safety components,Lifts,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,machinery,mach_safety_components,Machine safety components,Machinery,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1469,Example Checker 067,1469,CZ,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,machinery,mach_high_risk,High-risk machines,Machinery,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,88,unknown,#mock-official-record
+nb_1476,Example Checker 068,1476,SE,Example Group D,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,88,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1483,Example Checker 069,1483,DK,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1490,Example Checker 070,1490,FR,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1497,Example Checker 071,1497,IT,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1497,Example Checker 071,1497,IT,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1497,Example Checker 071,1497,IT,Example Group E,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1497,Example Checker 071,1497,IT,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1504,Example Checker 072,1504,SI,Example Group E,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,medical,ivd_other,Other lab tests,IVDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1511,Example Checker 073,1511,PL,Example Group E,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,90,unknown,#mock-official-record
+nb_1518,Example Checker 074,1518,CZ,Example Group E,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,90,unknown,#mock-official-record
+nb_1525,Example Checker 075,1525,AT,Example Group E,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,83,unknown,#mock-official-record
+nb_1525,Example Checker 075,1525,AT,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,83,unknown,#mock-official-record
+nb_1525,Example Checker 075,1525,AT,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,83,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,93,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,93,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,93,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,93,unknown,#mock-official-record
+nb_1532,Example Checker 076,1532,DE,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,93,unknown,#mock-official-record
+nb_1539,Example Checker 077,1539,DK,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,83,unknown,#mock-official-record
+nb_1539,Example Checker 077,1539,DK,Example Group E,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,83,unknown,#mock-official-record
+nb_1539,Example Checker 077,1539,DK,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,83,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,86,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,86,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,86,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,86,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,other_regulated,oth_toys,Toys,Toys,competition,L,manual,86,unknown,#mock-official-record
+nb_1546,Example Checker 078,1546,FR,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,86,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,energy,en_pressure_materials,Pressure equipment materials,PED,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,88,unknown,#mock-official-record
+nb_1553,Example Checker 079,1553,IT,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,88,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,medical,ivd_other,Other lab tests,IVDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1560,Example Checker 080,1560,SI,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,medical,med_software,Medical software,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,other_regulated,oth_craft,Recreational craft,RCD,capacity,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,90,unknown,#mock-official-record
+nb_1567,Example Checker 081,1567,PL,Example Group E,global_group,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,90,unknown,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,energy,en_gas,Gas appliances,GAR,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,energy,en_pressure,Pressure equipment,PED,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,medical,med_nonactive_implants,Non-active implants,MDR,none,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,medical,ivd_other,Other lab tests,IVDR,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,medical,med_sterile,Sterile & single-use devices,MDR,competition,L,manual,88,true,#mock-official-record
+nb_1574,Example Checker 082,1574,CZ,Example Group E,global_group,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,88,true,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,87,unknown,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,87,unknown,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,L,manual,87,unknown,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,87,unknown,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,87,unknown,#mock-official-record
+nb_1581,Example Checker 083,1581,DE,Example Group F,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,87,unknown,#mock-official-record
+nb_1588,Example Checker 084,1588,CH,Example Group F,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,74,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,L,manual,87,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,electrical,elec_radio,Radio & connected devices,RED,competition,L,manual,87,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,medical,ivd_other,Other lab tests,IVDR,competition,L,manual,87,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,L,manual,87,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,other_regulated,oth_marine,Marine equipment,MED,competition,L,manual,87,unknown,#mock-official-record
+nb_1595,Example Checker 085,1595,DE,Example Group F,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,L,manual,87,unknown,#mock-official-record
+nb_1602,Example Checker 086,1602,CZ,Example Group G,regional,machinery,mach_lift_components,Lift safety components,Lifts,competition,M,manual,77,unknown,#mock-official-record
+nb_1602,Example Checker 086,1602,CZ,Example Group G,regional,medical,ivd_other,Other lab tests,IVDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1609,Example Checker 087,1609,PT,Example Group G,regional,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1609,Example Checker 087,1609,PT,Example Group G,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1609,Example Checker 087,1609,PT,Example Group G,regional,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,medical,med_software,Medical software,MDR,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,medical,ivd_other,Other lab tests,IVDR,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,80,true,#mock-official-record
+nb_1616,Example Checker 088,1616,NL,Example Group G,regional,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,manual,80,true,#mock-official-record
+nb_1623,Example Checker 089,1623,CZ,Example Group G,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,77,unknown,#mock-official-record
+nb_1623,Example Checker 089,1623,CZ,Example Group G,regional,machinery,mach_lift_components,Lift safety components,Lifts,competition,M,manual,77,unknown,#mock-official-record
+nb_1623,Example Checker 089,1623,CZ,Example Group G,regional,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1623,Example Checker 089,1623,CZ,Example Group G,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,77,unknown,#mock-official-record
+nb_1630,Example Checker 090,1630,PT,Example Group G,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,70,unknown,#mock-official-record
+nb_1630,Example Checker 090,1630,PT,Example Group G,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,70,unknown,#mock-official-record
+nb_1630,Example Checker 090,1630,PT,Example Group G,regional,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,M,manual,70,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,machinery,mach_lifts,Lifts,Lifts,competition,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,medical,med_nonactive_implants,Non-active implants,MDR,none,M,manual,80,unknown,#mock-official-record
+nb_1637,Example Checker 091,1637,PL,Example Group H,regional,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1644,Example Checker 092,1644,GR,Example Group H,regional,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,medical,ivd_other,Other lab tests,IVDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1651,Example Checker 093,1651,TR,Example Group H,regional,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1658,Example Checker 094,1658,FR,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,86,unknown,#mock-official-record
+nb_1658,Example Checker 094,1658,FR,Example Group H,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,86,unknown,#mock-official-record
+nb_1658,Example Checker 094,1658,FR,Example Group H,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,86,unknown,#mock-official-record
+nb_1658,Example Checker 094,1658,FR,Example Group H,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,86,unknown,#mock-official-record
+nb_1665,Example Checker 095,1665,PL,Example Group H,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,83,unknown,#mock-official-record
+nb_1665,Example Checker 095,1665,PL,Example Group H,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,83,unknown,#mock-official-record
+nb_1665,Example Checker 095,1665,PL,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,83,unknown,#mock-official-record
+nb_1665,Example Checker 095,1665,PL,Example Group H,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,83,unknown,#mock-official-record
+nb_1672,Example Checker 096,1672,GR,Example Group H,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,76,unknown,#mock-official-record
+nb_1672,Example Checker 096,1672,GR,Example Group H,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,76,unknown,#mock-official-record
+nb_1672,Example Checker 096,1672,GR,Example Group H,regional,machinery,mach_lift_components,Lift safety components,Lifts,competition,M,manual,76,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,machinery,mach_lift_components,Lift safety components,Lifts,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,machinery,mach_lifts,Lifts,Lifts,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1679,Example Checker 097,1679,TR,Example Group H,regional,medical,ivd_other,Other lab tests,IVDR,competition,M,manual,80,unknown,#mock-official-record
+nb_1686,Example Checker 098,1686,PT,Example Group I,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,72,unknown,#mock-official-record
+nb_1686,Example Checker 098,1686,PT,Example Group I,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,72,unknown,#mock-official-record
+nb_1686,Example Checker 098,1686,PT,Example Group I,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,M,manual,72,unknown,#mock-official-record
+nb_1686,Example Checker 098,1686,PT,Example Group I,regional,other_regulated,oth_toys,Toys,Toys,competition,M,manual,72,unknown,#mock-official-record
+nb_1693,Example Checker 099,1693,ES,Example Group I,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,72,unknown,#mock-official-record
+nb_1693,Example Checker 099,1693,ES,Example Group I,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,72,unknown,#mock-official-record
+nb_1700,Example Checker 100,1700,SK,Example Group I,regional,other_regulated,oth_toys,Toys,Toys,competition,M,manual,72,unknown,#mock-official-record
+nb_1700,Example Checker 100,1700,SK,Example Group I,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,M,manual,72,unknown,#mock-official-record
+nb_1700,Example Checker 100,1700,SK,Example Group I,regional,other_regulated,oth_marine,Marine equipment,MED,competition,M,manual,72,unknown,#mock-official-record
+nb_1707,Example Checker 101,1707,DE,Example Group I,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,M,manual,75,unknown,#mock-official-record
+nb_1714,Example Checker 102,1714,PT,Example Group I,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,72,unknown,#mock-official-record
+nb_1714,Example Checker 102,1714,PT,Example Group I,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,72,unknown,#mock-official-record
+nb_1714,Example Checker 102,1714,PT,Example Group I,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,M,manual,72,unknown,#mock-official-record
+nb_1714,Example Checker 102,1714,PT,Example Group I,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,M,manual,72,unknown,#mock-official-record
+nb_1721,Example Checker 103,1721,ES,Example Group I,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,72,unknown,#mock-official-record
+nb_1721,Example Checker 103,1721,ES,Example Group I,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,72,unknown,#mock-official-record
+nb_1721,Example Checker 103,1721,ES,Example Group I,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,M,manual,72,unknown,#mock-official-record
+nb_1721,Example Checker 103,1721,ES,Example Group I,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,M,manual,72,unknown,#mock-official-record
+nb_1728,Example Checker 104,1728,SK,Example Group I,regional,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,M,manual,72,unknown,#mock-official-record
+nb_1735,Example Checker 105,1735,DE,Example Group I,regional,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,M,manual,75,unknown,#mock-official-record
+nb_1735,Example Checker 105,1735,DE,Example Group I,regional,electrical,elec_radio,Radio & connected devices,RED,competition,M,manual,75,unknown,#mock-official-record
+nb_1735,Example Checker 105,1735,DE,Example Group I,regional,other_regulated,oth_marine,Marine equipment,MED,competition,M,manual,75,unknown,#mock-official-record
+nb_1735,Example Checker 105,1735,DE,Example Group I,regional,other_regulated,oth_measuring,Measuring instruments,MID,competition,M,manual,75,unknown,#mock-official-record
+nb_1735,Example Checker 105,1735,DE,Example Group I,regional,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,M,manual,75,unknown,#mock-official-record
+nb_1742,Example Checker 106,1742,DE,Example Group J,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,69,unknown,#mock-official-record
+nb_1749,Example Checker 107,1749,DE,Example Group J,specialist,energy,en_gas,Gas appliances,GAR,competition,M,manual,69,unknown,#mock-official-record
+nb_1749,Example Checker 107,1749,DE,Example Group J,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,M,manual,69,unknown,#mock-official-record
+nb_1749,Example Checker 107,1749,DE,Example Group J,specialist,energy,en_pressure,Pressure equipment,PED,competition,M,manual,69,unknown,#mock-official-record
+nb_1749,Example Checker 107,1749,DE,Example Group J,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,M,manual,69,unknown,#mock-official-record
+nb_1749,Example Checker 107,1749,DE,Example Group J,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,manual,69,unknown,#mock-official-record
+nb_1756,Example Checker 108,1756,NL,Example Group K,specialist,energy,en_gas,Gas appliances,GAR,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1756,Example Checker 108,1756,NL,Example Group K,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1756,Example Checker 108,1756,NL,Example Group K,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1756,Example Checker 108,1756,NL,Example Group K,specialist,other_regulated,oth_craft,Recreational craft,RCD,capacity,unknown,manual,67,unknown,#mock-official-record
+nb_1756,Example Checker 108,1756,NL,Example Group K,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1763,Example Checker 109,1763,NL,Example Group K,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1763,Example Checker 109,1763,NL,Example Group K,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,67,unknown,#mock-official-record
+nb_1770,Example Checker 110,1770,CH,Example Group L,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,68,unknown,#mock-official-record
+nb_1770,Example Checker 110,1770,CH,Example Group L,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,unknown,manual,68,unknown,#mock-official-record
+nb_1770,Example Checker 110,1770,CH,Example Group L,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,unknown,manual,68,unknown,#mock-official-record
+nb_1770,Example Checker 110,1770,CH,Example Group L,specialist,medical,med_software,Medical software,MDR,competition,unknown,manual,68,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,medical,med_software,Medical software,MDR,competition,unknown,manual,65,unknown,#mock-official-record
+nb_1777,Example Checker 111,1777,CH,Example Group L,specialist,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,unknown,manual,65,unknown,#mock-official-record
+nb_1784,Example Checker 112,1784,RO,Example Group M,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1784,Example Checker 112,1784,RO,Example Group M,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,energy,en_gas,Gas appliances,GAR,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,machinery,mach_lifts,Lifts,Lifts,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1791,Example Checker 113,1791,RO,Example Group M,specialist,machinery,mach_cableways,Cableway subsystems,Cableways,capacity,unknown,manual,64,unknown,#mock-official-record
+nb_1798,Example Checker 114,1798,FI,Example Group N,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1798,Example Checker 114,1798,FI,Example Group N,specialist,energy,en_gas,Gas appliances,GAR,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1798,Example Checker 114,1798,FI,Example Group N,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1805,Example Checker 115,1805,FI,Example Group N,specialist,energy,en_gas,Gas appliances,GAR,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1805,Example Checker 115,1805,FI,Example Group N,specialist,energy,en_pressure,Pressure equipment,PED,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1805,Example Checker 115,1805,FI,Example Group N,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1805,Example Checker 115,1805,FI,Example Group N,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,unknown,manual,64,unknown,#mock-official-record
+nb_1812,Example Checker 116,1812,DE,Example Checker 116,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1819,Example Checker 117,1819,DE,Example Checker 117,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1826,Example Checker 118,1826,FR,Example Checker 118,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1826,Example Checker 118,1826,FR,Example Checker 118,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1826,Example Checker 118,1826,FR,Example Checker 118,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1826,Example Checker 118,1826,FR,Example Checker 118,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1826,Example Checker 118,1826,FR,Example Checker 118,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1833,Example Checker 119,1833,CZ,Example Checker 119,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1833,Example Checker 119,1833,CZ,Example Checker 119,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1833,Example Checker 119,1833,CZ,Example Checker 119,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1840,Example Checker 120,1840,HR,Example Checker 120,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1840,Example Checker 120,1840,HR,Example Checker 120,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1840,Example Checker 120,1840,HR,Example Checker 120,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1847,Example Checker 121,1847,IT,Example Checker 121,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1847,Example Checker 121,1847,IT,Example Checker 121,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1847,Example Checker 121,1847,IT,Example Checker 121,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1847,Example Checker 121,1847,IT,Example Checker 121,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1854,Example Checker 122,1854,PT,Example Checker 122,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1854,Example Checker 122,1854,PT,Example Checker 122,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1861,Example Checker 123,1861,NL,Example Checker 123,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1868,Example Checker 124,1868,AT,Example Checker 124,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1868,Example Checker 124,1868,AT,Example Checker 124,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1875,Example Checker 125,1875,IT,Example Checker 125,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1875,Example Checker 125,1875,IT,Example Checker 125,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1882,Example Checker 126,1882,DE,Example Checker 126,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_1882,Example Checker 126,1882,DE,Example Checker 126,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_1882,Example Checker 126,1882,DE,Example Checker 126,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_1882,Example Checker 126,1882,DE,Example Checker 126,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_1889,Example Checker 127,1889,PL,Example Checker 127,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_1889,Example Checker 127,1889,PL,Example Checker 127,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_1889,Example Checker 127,1889,PL,Example Checker 127,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_1889,Example Checker 127,1889,PL,Example Checker 127,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_1896,Example Checker 128,1896,FR,Example Checker 128,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1896,Example Checker 128,1896,FR,Example Checker 128,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1896,Example Checker 128,1896,FR,Example Checker 128,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1903,Example Checker 129,1903,NL,Example Checker 129,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1903,Example Checker 129,1903,NL,Example Checker 129,specialist,energy,en_transportable,Gas cylinders & tanks,TPED,capacity,S,scope_breadth,60,unknown,#mock-official-record
+nb_1910,Example Checker 130,1910,DK,Example Checker 130,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1917,Example Checker 131,1917,PT,Example Checker 131,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1917,Example Checker 131,1917,PT,Example Checker 131,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1917,Example Checker 131,1917,PT,Example Checker 131,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1924,Example Checker 132,1924,GR,Example Checker 132,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1924,Example Checker 132,1924,GR,Example Checker 132,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1931,Example Checker 133,1931,PL,Example Checker 133,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,61,true,#mock-official-record
+nb_1931,Example Checker 133,1931,PL,Example Checker 133,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,61,true,#mock-official-record
+nb_1931,Example Checker 133,1931,PL,Example Checker 133,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,61,true,#mock-official-record
+nb_1938,Example Checker 134,1938,HU,Example Checker 134,specialist,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,S,scope_breadth,59,unknown,#mock-official-record
+nb_1938,Example Checker 134,1938,HU,Example Checker 134,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,59,unknown,#mock-official-record
+nb_1938,Example Checker 134,1938,HU,Example Checker 134,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,59,unknown,#mock-official-record
+nb_1938,Example Checker 134,1938,HU,Example Checker 134,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,59,unknown,#mock-official-record
+nb_1945,Example Checker 135,1945,IT,Example Checker 135,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1945,Example Checker 135,1945,IT,Example Checker 135,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1952,Example Checker 136,1952,SE,Example Checker 136,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1952,Example Checker 136,1952,SE,Example Checker 136,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1952,Example Checker 136,1952,SE,Example Checker 136,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1952,Example Checker 136,1952,SE,Example Checker 136,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1952,Example Checker 136,1952,SE,Example Checker 136,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_1959,Example Checker 137,1959,CZ,Example Checker 137,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1959,Example Checker 137,1959,CZ,Example Checker 137,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1959,Example Checker 137,1959,CZ,Example Checker 137,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1959,Example Checker 137,1959,CZ,Example Checker 137,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1966,Example Checker 138,1966,DE,Example Checker 138,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1966,Example Checker 138,1966,DE,Example Checker 138,specialist,energy,en_transportable,Gas cylinders & tanks,TPED,capacity,S,scope_breadth,64,unknown,#mock-official-record
+nb_1966,Example Checker 138,1966,DE,Example Checker 138,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_1973,Example Checker 139,1973,SK,Example Checker 139,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1973,Example Checker 139,1973,SK,Example Checker 139,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1973,Example Checker 139,1973,SK,Example Checker 139,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1980,Example Checker 140,1980,NL,Example Checker 140,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1980,Example Checker 140,1980,NL,Example Checker 140,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1980,Example Checker 140,1980,NL,Example Checker 140,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_1987,Example Checker 141,1987,IT,Example Checker 141,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1994,Example Checker 142,1994,CZ,Example Checker 142,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1994,Example Checker 142,1994,CZ,Example Checker 142,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_1994,Example Checker 142,1994,CZ,Example Checker 142,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2001,Example Checker 143,2001,RO,Example Checker 143,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2001,Example Checker 143,2001,RO,Example Checker 143,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2008,Example Checker 144,2008,SI,Example Checker 144,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,61,true,#mock-official-record
+nb_2008,Example Checker 144,2008,SI,Example Checker 144,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,61,true,#mock-official-record
+nb_2008,Example Checker 144,2008,SI,Example Checker 144,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,61,true,#mock-official-record
+nb_2008,Example Checker 144,2008,SI,Example Checker 144,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,61,true,#mock-official-record
+nb_2008,Example Checker 144,2008,SI,Example Checker 144,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,61,true,#mock-official-record
+nb_2015,Example Checker 145,2015,AT,Example Checker 145,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2022,Example Checker 146,2022,IT,Example Checker 146,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2022,Example Checker 146,2022,IT,Example Checker 146,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2022,Example Checker 146,2022,IT,Example Checker 146,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2029,Example Checker 147,2029,SK,Example Checker 147,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2036,Example Checker 148,2036,DK,Example Checker 148,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2043,Example Checker 149,2043,ES,Example Checker 149,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2043,Example Checker 149,2043,ES,Example Checker 149,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2050,Example Checker 150,2050,DE,Example Checker 150,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2050,Example Checker 150,2050,DE,Example Checker 150,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2050,Example Checker 150,2050,DE,Example Checker 150,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2057,Example Checker 151,2057,CZ,Example Checker 151,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2057,Example Checker 151,2057,CZ,Example Checker 151,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2064,Example Checker 152,2064,RO,Example Checker 152,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2064,Example Checker 152,2064,RO,Example Checker 152,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2071,Example Checker 153,2071,FR,Example Checker 153,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2071,Example Checker 153,2071,FR,Example Checker 153,specialist,energy,en_transportable,Gas cylinders & tanks,TPED,capacity,S,scope_breadth,60,unknown,#mock-official-record
+nb_2071,Example Checker 153,2071,FR,Example Checker 153,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2078,Example Checker 154,2078,IT,Example Checker 154,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2078,Example Checker 154,2078,IT,Example Checker 154,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2085,Example Checker 155,2085,NL,Example Checker 155,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2085,Example Checker 155,2085,NL,Example Checker 155,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2085,Example Checker 155,2085,NL,Example Checker 155,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2085,Example Checker 155,2085,NL,Example Checker 155,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2092,Example Checker 156,2092,DE,Example Checker 156,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2092,Example Checker 156,2092,DE,Example Checker 156,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2092,Example Checker 156,2092,DE,Example Checker 156,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2092,Example Checker 156,2092,DE,Example Checker 156,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2099,Example Checker 157,2099,BE,Example Checker 157,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2099,Example Checker 157,2099,BE,Example Checker 157,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2106,Example Checker 158,2106,TR,Example Checker 158,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,65,unknown,#mock-official-record
+nb_2106,Example Checker 158,2106,TR,Example Checker 158,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,65,unknown,#mock-official-record
+nb_2106,Example Checker 158,2106,TR,Example Checker 158,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,65,unknown,#mock-official-record
+nb_2113,Example Checker 159,2113,TR,Example Checker 159,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,54,unknown,#mock-official-record
+nb_2113,Example Checker 159,2113,TR,Example Checker 159,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,54,unknown,#mock-official-record
+nb_2113,Example Checker 159,2113,TR,Example Checker 159,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,54,unknown,#mock-official-record
+nb_2120,Example Checker 160,2120,FR,Example Checker 160,specialist,machinery,mach_cableways,Cableway subsystems,Cableways,capacity,S,scope_breadth,60,unknown,#mock-official-record
+nb_2120,Example Checker 160,2120,FR,Example Checker 160,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2127,Example Checker 161,2127,FR,Example Checker 161,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2127,Example Checker 161,2127,FR,Example Checker 161,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2134,Example Checker 162,2134,DE,Example Checker 162,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2141,Example Checker 163,2141,FR,Example Checker 163,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2141,Example Checker 163,2141,FR,Example Checker 163,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2141,Example Checker 163,2141,FR,Example Checker 163,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2141,Example Checker 163,2141,FR,Example Checker 163,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2148,Example Checker 164,2148,DE,Example Checker 164,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2148,Example Checker 164,2148,DE,Example Checker 164,specialist,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,S,scope_breadth,60,unknown,#mock-official-record
+nb_2148,Example Checker 164,2148,DE,Example Checker 164,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2155,Example Checker 165,2155,IE,Example Checker 165,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2155,Example Checker 165,2155,IE,Example Checker 165,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2162,Example Checker 166,2162,PL,Example Checker 166,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2162,Example Checker 166,2162,PL,Example Checker 166,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2162,Example Checker 166,2162,PL,Example Checker 166,specialist,medical,med_nonactive_implants,Non-active implants,MDR,none,S,scope_breadth,57,true,#mock-official-record
+nb_2169,Example Checker 167,2169,HR,Example Checker 167,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2176,Example Checker 168,2176,SE,Example Checker 168,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2176,Example Checker 168,2176,SE,Example Checker 168,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2183,Example Checker 169,2183,ES,Example Checker 169,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2183,Example Checker 169,2183,ES,Example Checker 169,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2190,Example Checker 170,2190,SE,Example Checker 170,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2190,Example Checker 170,2190,SE,Example Checker 170,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2190,Example Checker 170,2190,SE,Example Checker 170,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2190,Example Checker 170,2190,SE,Example Checker 170,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2197,Example Checker 171,2197,NL,Example Checker 171,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2197,Example Checker 171,2197,NL,Example Checker 171,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2197,Example Checker 171,2197,NL,Example Checker 171,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2204,Example Checker 172,2204,ES,Example Checker 172,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2204,Example Checker 172,2204,ES,Example Checker 172,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2204,Example Checker 172,2204,ES,Example Checker 172,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2204,Example Checker 172,2204,ES,Example Checker 172,specialist,medical,ivd_other,Other lab tests,IVDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2211,Example Checker 173,2211,DE,Example Checker 173,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2211,Example Checker 173,2211,DE,Example Checker 173,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2211,Example Checker 173,2211,DE,Example Checker 173,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2218,Example Checker 174,2218,DE,Example Checker 174,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2218,Example Checker 174,2218,DE,Example Checker 174,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2225,Example Checker 175,2225,PL,Example Checker 175,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2225,Example Checker 175,2225,PL,Example Checker 175,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2225,Example Checker 175,2225,PL,Example Checker 175,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2232,Example Checker 176,2232,HR,Example Checker 176,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2239,Example Checker 177,2239,IT,Example Checker 177,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2239,Example Checker 177,2239,IT,Example Checker 177,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2246,Example Checker 178,2246,CH,Example Checker 178,specialist,medical,med_nonactive_implants,Non-active implants,MDR,none,S,scope_breadth,56,unknown,#mock-official-record
+nb_2246,Example Checker 178,2246,CH,Example Checker 178,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,56,unknown,#mock-official-record
+nb_2246,Example Checker 178,2246,CH,Example Checker 178,specialist,medical,ivd_other,Other lab tests,IVDR,competition,S,scope_breadth,56,unknown,#mock-official-record
+nb_2246,Example Checker 178,2246,CH,Example Checker 178,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,56,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,machinery,mach_lifts,Lifts,Lifts,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2253,Example Checker 179,2253,FR,Example Checker 179,specialist,medical,med_nonactive_implants,Non-active implants,MDR,none,M,scope_breadth,70,unknown,#mock-official-record
+nb_2260,Example Checker 180,2260,CZ,Example Checker 180,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2260,Example Checker 180,2260,CZ,Example Checker 180,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2260,Example Checker 180,2260,CZ,Example Checker 180,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2267,Example Checker 181,2267,DE,Example Checker 181,specialist,medical,ivd_self_test,Self-tests & near-patient tests,IVDR,none,S,scope_breadth,61,unknown,#mock-official-record
+nb_2267,Example Checker 181,2267,DE,Example Checker 181,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2274,Example Checker 182,2274,NL,Example Checker 182,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2281,Example Checker 183,2281,RO,Example Checker 183,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2281,Example Checker 183,2281,RO,Example Checker 183,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2288,Example Checker 184,2288,PL,Example Checker 184,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2288,Example Checker 184,2288,PL,Example Checker 184,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2295,Example Checker 185,2295,HU,Example Checker 185,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2295,Example Checker 185,2295,HU,Example Checker 185,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2295,Example Checker 185,2295,HU,Example Checker 185,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2302,Example Checker 186,2302,NL,Example Checker 186,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2302,Example Checker 186,2302,NL,Example Checker 186,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2302,Example Checker 186,2302,NL,Example Checker 186,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2309,Example Checker 187,2309,PL,Example Checker 187,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2309,Example Checker 187,2309,PL,Example Checker 187,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2309,Example Checker 187,2309,PL,Example Checker 187,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2316,Example Checker 188,2316,DE,Example Checker 188,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,machinery,mach_lifts,Lifts,Lifts,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,medical,ivd_other,Other lab tests,IVDR,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,medical,med_medicinal,Devices with medicinal substances,MDR,capacity,M,scope_breadth,70,unknown,#mock-official-record
+nb_2323,Example Checker 189,2323,CH,Example Checker 189,specialist,medical,med_software,Medical software,MDR,competition,M,scope_breadth,70,unknown,#mock-official-record
+nb_2330,Example Checker 190,2330,CH,Example Checker 190,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,58,unknown,#mock-official-record
+nb_2330,Example Checker 190,2330,CH,Example Checker 190,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,58,unknown,#mock-official-record
+nb_2330,Example Checker 190,2330,CH,Example Checker 190,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,58,unknown,#mock-official-record
+nb_2337,Example Checker 191,2337,IT,Example Checker 191,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2337,Example Checker 191,2337,IT,Example Checker 191,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2337,Example Checker 191,2337,IT,Example Checker 191,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2337,Example Checker 191,2337,IT,Example Checker 191,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2344,Example Checker 192,2344,FR,Example Checker 192,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2351,Example Checker 193,2351,DE,Example Checker 193,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2351,Example Checker 193,2351,DE,Example Checker 193,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2358,Example Checker 194,2358,FR,Example Checker 194,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2358,Example Checker 194,2358,FR,Example Checker 194,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2358,Example Checker 194,2358,FR,Example Checker 194,specialist,medical,ivd_high_risk,High-risk lab tests,IVDR,capacity,S,scope_breadth,67,unknown,#mock-official-record
+nb_2365,Example Checker 195,2365,ES,Example Checker 195,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2372,Example Checker 196,2372,CH,Example Checker 196,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,54,unknown,#mock-official-record
+nb_2379,Example Checker 197,2379,DE,Example Checker 197,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2379,Example Checker 197,2379,DE,Example Checker 197,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2386,Example Checker 198,2386,SE,Example Checker 198,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2386,Example Checker 198,2386,SE,Example Checker 198,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2393,Example Checker 199,2393,NL,Example Checker 199,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2400,Example Checker 200,2400,DE,Example Checker 200,specialist,medical,ivd_other,Other lab tests,IVDR,competition,S,scope_breadth,62,unknown,#mock-official-record
+nb_2400,Example Checker 200,2400,DE,Example Checker 200,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,62,unknown,#mock-official-record
+nb_2400,Example Checker 200,2400,DE,Example Checker 200,specialist,medical,med_nonactive_implants,Non-active implants,MDR,none,S,scope_breadth,62,unknown,#mock-official-record
+nb_2400,Example Checker 200,2400,DE,Example Checker 200,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,62,unknown,#mock-official-record
+nb_2407,Example Checker 201,2407,DE,Example Checker 201,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,67,unknown,#mock-official-record
+nb_2414,Example Checker 202,2414,HR,Example Checker 202,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2414,Example Checker 202,2414,HR,Example Checker 202,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2414,Example Checker 202,2414,HR,Example Checker 202,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2414,Example Checker 202,2414,HR,Example Checker 202,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2414,Example Checker 202,2414,HR,Example Checker 202,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2421,Example Checker 203,2421,SK,Example Checker 203,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2428,Example Checker 204,2428,IT,Example Checker 204,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2428,Example Checker 204,2428,IT,Example Checker 204,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2428,Example Checker 204,2428,IT,Example Checker 204,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2435,Example Checker 205,2435,AT,Example Checker 205,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2435,Example Checker 205,2435,AT,Example Checker 205,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2435,Example Checker 205,2435,AT,Example Checker 205,specialist,medical,ivd_other,Other lab tests,IVDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2442,Example Checker 206,2442,IT,Example Checker 206,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2442,Example Checker 206,2442,IT,Example Checker 206,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2442,Example Checker 206,2442,IT,Example Checker 206,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2442,Example Checker 206,2442,IT,Example Checker 206,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2449,Example Checker 207,2449,ES,Example Checker 207,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2449,Example Checker 207,2449,ES,Example Checker 207,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2449,Example Checker 207,2449,ES,Example Checker 207,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2449,Example Checker 207,2449,ES,Example Checker 207,specialist,medical,ivd_other,Other lab tests,IVDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2449,Example Checker 207,2449,ES,Example Checker 207,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2456,Example Checker 208,2456,DE,Example Checker 208,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2456,Example Checker 208,2456,DE,Example Checker 208,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2456,Example Checker 208,2456,DE,Example Checker 208,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2456,Example Checker 208,2456,DE,Example Checker 208,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2463,Example Checker 209,2463,SI,Example Checker 209,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2470,Example Checker 210,2470,GR,Example Checker 210,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2470,Example Checker 210,2470,GR,Example Checker 210,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2470,Example Checker 210,2470,GR,Example Checker 210,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2470,Example Checker 210,2470,GR,Example Checker 210,specialist,machinery,mach_outdoor,Outdoor equipment noise,Outdoor noise,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2477,Example Checker 211,2477,CZ,Example Checker 211,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2484,Example Checker 212,2484,HU,Example Checker 212,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2484,Example Checker 212,2484,HU,Example Checker 212,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2491,Example Checker 213,2491,IE,Example Checker 213,specialist,other_regulated,oth_toys,Toys,Toys,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2491,Example Checker 213,2491,IE,Example Checker 213,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2491,Example Checker 213,2491,IE,Example Checker 213,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2498,Example Checker 214,2498,IT,Example Checker 214,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2498,Example Checker 214,2498,IT,Example Checker 214,specialist,other_regulated,oth_ppe,Personal protective equipment,PPE,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2498,Example Checker 214,2498,IT,Example Checker 214,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,energy,en_pressure,Pressure equipment,PED,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,medical,med_imaging,Imaging & monitoring equipment,MDR,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2505,Example Checker 215,2505,FR,Example Checker 215,specialist,medical,med_software,Medical software,MDR,competition,M,scope_breadth,76,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,machinery,mach_lifts,Lifts,Lifts,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2512,Example Checker 216,2512,IT,Example Checker 216,specialist,energy,en_gas,Gas appliances,GAR,competition,M,scope_breadth,66,unknown,#mock-official-record
+nb_2519,Example Checker 217,2519,AT,Example Checker 217,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2526,Example Checker 218,2526,FR,Example Checker 218,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2526,Example Checker 218,2526,FR,Example Checker 218,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2526,Example Checker 218,2526,FR,Example Checker 218,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,60,true,#mock-official-record
+nb_2533,Example Checker 219,2533,CZ,Example Checker 219,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2533,Example Checker 219,2533,CZ,Example Checker 219,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2533,Example Checker 219,2533,CZ,Example Checker 219,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2540,Example Checker 220,2540,PL,Example Checker 220,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2547,Example Checker 221,2547,DE,Example Checker 221,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2547,Example Checker 221,2547,DE,Example Checker 221,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2547,Example Checker 221,2547,DE,Example Checker 221,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2547,Example Checker 221,2547,DE,Example Checker 221,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2554,Example Checker 222,2554,DE,Example Checker 222,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2554,Example Checker 222,2554,DE,Example Checker 222,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2554,Example Checker 222,2554,DE,Example Checker 222,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2561,Example Checker 223,2561,NL,Example Checker 223,specialist,medical,med_software,Medical software,MDR,competition,S,scope_breadth,67,true,#mock-official-record
+nb_2561,Example Checker 223,2561,NL,Example Checker 223,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,67,true,#mock-official-record
+nb_2568,Example Checker 224,2568,BE,Example Checker 224,specialist,energy,en_gas,Gas appliances,GAR,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2568,Example Checker 224,2568,BE,Example Checker 224,specialist,energy,en_pressure_materials,Pressure equipment materials,PED,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2568,Example Checker 224,2568,BE,Example Checker 224,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2568,Example Checker 224,2568,BE,Example Checker 224,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,57,true,#mock-official-record
+nb_2575,Example Checker 225,2575,BE,Example Checker 225,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2575,Example Checker 225,2575,BE,Example Checker 225,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,57,unknown,#mock-official-record
+nb_2582,Example Checker 226,2582,DE,Example Checker 226,specialist,machinery,mach_lift_components,Lift safety components,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2582,Example Checker 226,2582,DE,Example Checker 226,specialist,machinery,mach_lifts,Lifts,Lifts,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2582,Example Checker 226,2582,DE,Example Checker 226,specialist,machinery,mach_high_risk,High-risk machines,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2582,Example Checker 226,2582,DE,Example Checker 226,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,60,unknown,#mock-official-record
+nb_2589,Example Checker 227,2589,IT,Example Checker 227,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,64,unknown,#mock-official-record
+nb_2596,Example Checker 228,2596,SE,Example Checker 228,specialist,machinery,mach_safety_components,Machine safety components,Machinery,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2596,Example Checker 228,2596,SE,Example Checker 228,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,68,unknown,#mock-official-record
+nb_2603,Example Checker 229,2603,IE,Example Checker 229,specialist,electrical,elec_emc,Electromagnetic compatibility,EMC,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2603,Example Checker 229,2603,IE,Example Checker 229,specialist,electrical,elec_radio,Radio & connected devices,RED,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2603,Example Checker 229,2603,IE,Example Checker 229,specialist,electrical,elec_atex_equipment,Explosion-proof equipment,ATEX,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2603,Example Checker 229,2603,IE,Example Checker 229,specialist,medical,med_surgical,Surgical & wound-care devices,MDR,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2603,Example Checker 229,2603,IE,Example Checker 229,specialist,medical,med_sterile,Sterile & single-use devices,MDR,competition,S,scope_breadth,71,unknown,#mock-official-record
+nb_2610,Example Checker 230,2610,IT,Example Checker 230,specialist,energy,en_simple_vessels,Simple pressure vessels,SPVD,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2610,Example Checker 230,2610,IT,Example Checker 230,specialist,energy,en_pressure,Pressure equipment,PED,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2610,Example Checker 230,2610,IT,Example Checker 230,specialist,other_regulated,oth_measuring,Measuring instruments,MID,competition,S,scope_breadth,61,unknown,#mock-official-record
+nb_2610,Example Checker 230,2610,IT,Example Checker 230,specialist,other_regulated,oth_marine,Marine equipment,MED,competition,S,scope_breadth,61,unknown,#mock-official-record

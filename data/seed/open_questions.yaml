@@ -1,0 +1,19 @@
+# SPEC 11.11 seed list. Anything unresolved in docs/DECISIONS.md is added here too.
+- question: How many qualified reviewers does each checker have on each scope?
+  why_it_matters: The market model multiplies checkers by an assumed reviewer count per size band. Real counts would replace the biggest assumption on the page.
+  what_would_settle_it: Seamflow's pipeline data, or reviewer counts from a handful of discovery calls.
+- question: How does Seamflow price, per reviewer, per assessment or per site?
+  why_it_matters: Every euro figure uses an assumed price per expert per year. The real model changes the market size directly.
+  what_would_settle_it: Seamflow's actual pricing model, even as a range.
+- question: How long are the real queues for each product type?
+  why_it_matters: Capacity pain is inferred from how few checkers exist, not measured. Real queue lengths would confirm or overturn it.
+  what_would_settle_it: Queue or lead-time figures from checkers or manufacturers, per product type.
+- question: Which industries are current customers in?
+  why_it_matters: The target score treats industries by fit with Seamflow's list. Real customer mix would show where references already exist.
+  what_would_settle_it: An internal list of customer industries (no names needed).
+- question: How many checkers already run a modern platform?
+  why_it_matters: A checker that has just standardised on another platform is a harder first call than one still on manual processes.
+  what_would_settle_it: Public tooling signals, or a question in the first call.
+- question: How many EU notified bodies are also UK approved bodies?
+  why_it_matters: Seamflow's team is in London. Overlap with the UK register would sharpen the proximity factor.
+  what_would_settle_it: Matching the UK approved-body register against the NANDO list (optional UK lens).

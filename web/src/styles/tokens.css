@@ -1,0 +1,33 @@
+/* Design tokens. SPEC 9.2. Light page with black sections; no dark-mode toggle. */
+:root {
+  /* light */
+  --bg: #ffffff;
+  --ink: #111827; /* headings: near-black navy */
+  --ink-2: #374151; /* body */
+  --muted: #6b7280; /* eyebrows, meta */
+  --line: #e5e7eb; /* hairlines */
+  --surface: #f7f8fa; /* TOC box, subtle fills */
+  /* dark */
+  --dark: #000000;
+  --dark-2: #0a0a0a; /* alternate stat cell */
+  --dark-card: #111111; /* UI cards on black */
+  --dark-line: #262626; /* rules on black */
+  --dark-muted: #8b8f98; /* body on black */
+  /* accent (periwinkle) */
+  --accent: #8fa8f5; /* large text, ticks, counts, bars ON BLACK or as large display text */
+  --accent-strong: #3e5fd9; /* small accent text ON WHITE (AA contrast) */
+  --accent-soft: #eef2fe; /* chip background on white */
+  /* status (sparingly, for pain chips) */
+  --capacity: #c2410c;
+  --capacity-soft: #fff1e8;
+  --competition: #3e5fd9;
+  --competition-soft: #eef2fe;
+  /* layout */
+  --radius: 0px;
+  --maxw: 1440px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* fonts */
+  --font-sans: "Geist Sans", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}

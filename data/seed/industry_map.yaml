@@ -1,0 +1,98 @@
+# Legislation -> industry. SPEC section 3. Every legislation maps to exactly one industry.
+# `nando_name` / codes are verified against NANDO in M0 research (docs/DECISIONS.md) and
+# confirmed in M1 before any fetch.
+industries:
+  - id: medical
+    name: Medical devices
+    plain_description: Devices, lab tests and medical software that need a certificate before they can be sold in the EU.
+    sub_sectors: [Devices, Lab tests (IVD), Medical software]
+    legally_required: "yes"
+    depth: full
+    source: nando
+    legislations:
+      - {code: "2017/745", short: MDR,  name: "Regulation (EU) 2017/745 on medical devices"}
+      - {code: "2017/746", short: IVDR, name: "Regulation (EU) 2017/746 on in vitro diagnostic medical devices"}
+  - id: machinery
+    name: Machinery & industrial safety
+    plain_description: Machines, lifts, cableways and outdoor equipment that must be checked for safety before sale.
+    sub_sectors: [Machine safety, Lifts, Cableways, Outdoor equipment]
+    legally_required: "yes"
+    depth: full
+    source: nando
+    legislations:
+      - {code: "2006/42/EC",   short: Machinery,  name: "Machinery Directive 2006/42/EC"}
+      - {code: "2023/1230",    short: Machinery Reg, name: "Machinery Regulation (EU) 2023/1230"}
+      - {code: "2014/33/EU",   short: Lifts,      name: "Lifts Directive 2014/33/EU"}
+      - {code: "2016/424",     short: Cableways,  name: "Cableway Installations Regulation (EU) 2016/424"}
+      - {code: "2000/14/EC",   short: Outdoor noise, name: "Outdoor Noise Directive 2000/14/EC"}
+  - id: electrical
+    name: Electrical, electronics & connectivity
+    plain_description: Wireless and connected devices, electromagnetic compatibility and equipment for explosive atmospheres.
+    sub_sectors: [Wireless/connected devices, EMC, Equipment for explosive atmospheres]
+    legally_required: "yes"
+    depth: full
+    source: nando
+    legislations:
+      - {code: "2014/53/EU", short: RED,  name: "Radio Equipment Directive 2014/53/EU"}
+      - {code: "2014/30/EU", short: EMC,  name: "EMC Directive 2014/30/EU"}
+      - {code: "2014/34/EU", short: ATEX, name: "ATEX Directive 2014/34/EU"}
+  - id: energy
+    name: Energy & infrastructure
+    plain_description: Pressure equipment for oil, gas and power, gas appliances and transportable pressure equipment.
+    sub_sectors: [Pressure equipment (oil & gas, power), Gas appliances, Transportable pressure equipment]
+    legally_required: "yes"
+    depth: full
+    source: nando
+    legislations:
+      - {code: "2014/68/EU", short: PED,  name: "Pressure Equipment Directive 2014/68/EU"}
+      - {code: "2014/29/EU", short: SPVD, name: "Simple Pressure Vessels Directive 2014/29/EU"}
+      - {code: "2016/426",   short: GAR,  name: "Gas Appliances Regulation (EU) 2016/426"}
+      - {code: "2010/35/EU", short: TPED, name: "Transportable Pressure Equipment Directive 2010/35/EU"}
+  - id: other_regulated
+    name: Other regulated products
+    plain_description: Regulated products beyond Seamflow's listed industries, shown as upside.
+    sub_sectors: [PPE, Toys, Measuring instruments, Marine, Recreational craft]
+    legally_required: "yes"
+    depth: full   # downgrade to `count` if time runs out (SPEC 3)
+    source: nando
+    legislations:
+      - {code: "2016/425",   short: PPE,  name: "PPE Regulation (EU) 2016/425"}
+      - {code: "2009/48/EC", short: Toys, name: "Toy Safety Directive 2009/48/EC"}
+      - {code: "2014/32/EU", short: MID,  name: "Measuring Instruments Directive 2014/32/EU"}
+      - {code: "2014/90/EU", short: MED,  name: "Marine Equipment Directive 2014/90/EU"}
+      - {code: "2013/53/EU", short: RCD,  name: "Recreational Craft Directive 2013/53/EU"}
+  - id: management_systems
+    name: Management systems
+    plain_description: "Not an industry: ISO certificates are issued to companies in every industry."
+    sub_sectors: [ISO 9001 quality, ISO 27001 information security, ISO 45001 workplace safety]
+    legally_required: "no"
+    depth: count
+    source: accreditation
+  - id: food
+    name: Food, health & nutrition
+    plain_description: Food-safety certification such as ISO 22000 and FSSC 22000.
+    sub_sectors: [Food-safety certification (ISO 22000 / FSSC 22000)]
+    legally_required: mixed   # "Mostly voluntary" in SPEC 3
+    depth: count
+    source: accreditation
+  - id: automotive
+    name: Automotive
+    plain_description: Vehicle type approval by approved technical services.
+    sub_sectors: [Vehicle type approval]
+    legally_required: "yes"
+    depth: next
+    source: none
+  - id: aerospace
+    name: Aerospace & defence
+    plain_description: Aerospace quality certification.
+    sub_sectors: [Aerospace quality certification]
+    legally_required: mixed
+    depth: next
+    source: none
+  - id: ai_assurance
+    name: "Emerging: AI assurance"
+    plain_description: Checking AI systems are safe and work as claimed.
+    sub_sectors: [AI system assurance]
+    legally_required: emerging
+    depth: next
+    source: none   # narrative only; never a number

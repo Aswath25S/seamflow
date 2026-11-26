@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Tailwind theme wired to the tokens so utilities like bg-ink / border-line work. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-dark: var(--dark);
+  --color-dark-2: var(--dark-2);
+  --color-dark-card: var(--dark-card);
+  --color-dark-line: var(--dark-line);
+  --color-dark-muted: var(--dark-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-capacity: var(--capacity);
+  --color-capacity-soft: var(--capacity-soft);
+  --color-competition: var(--competition);
+  --color-competition-soft: var(--competition-soft);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-none: 0px;
+}
+
+/* ---------- base (layered, so Tailwind utilities win) ---------- */
+@layer base {
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* sticky nav */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+}
+*, *::before, *::after { border-radius: 0 !important; box-sizing: border-box; }
+button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--accent); }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- layout ---------- */
+.container-x {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-y { padding-block: 72px; }
+@media (min-width: 1024px) { .section-y { padding-block: 120px; } }
+
+.section-dark { background: var(--dark); color: var(--dark-muted); }
+.section-dark h1, .section-dark h2, .section-dark h3 { color: #fff; }
+
+/* Hairline grid helpers: vertical rules come from cell borders, not images. */
+.hair { border-color: var(--line); }
+.section-dark .hair { border-color: var(--dark-line); }
+
+/* ---------- type ---------- */
+.t-display {
+  font-size: 44px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; color: var(--ink);
+}
+.t-h2 {
+  font-size: 36px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink);
+}
+.t-stat {
+  --stat-max: 64px;
+  font-size: min(var(--stat-max), 38cqw); /* cqw = the stat cell's width (container), else viewport */ font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.t-unit { font-size: 22px; font-weight: 400; line-height: 1; color: var(--dark-muted); }
+.t-row { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+.t-eyebrow {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase;
+}
+.t-mono { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
+@media (min-width: 768px) {
+  .t-display { font-size: 64px; }
+  .t-h2 { font-size: 48px; }
+  .t-stat { --stat-max: 88px; }
+}
+@media (min-width: 1280px) {
+  .t-display { font-size: 88px; }
+  .t-h2 { font-size: 64px; }
+  .t-stat { --stat-max: 112px; }
+  .t-unit { font-size: 32px; }
+  .t-row { font-size: 30px; }
+  .t-eyebrow { font-size: 14px; }
+  .t-mono { font-size: 14px; }
+}
+.accent-phrase { color: var(--accent-strong); }
+.section-dark .accent-phrase { color: var(--accent); }
+/* Display-size accent on white uses the light periwinkle, as in the reference (large text passes). */
+.t-display .accent-phrase, .t-h2 .accent-phrase { color: var(--accent); }
+.prose-measure { max-width: 72ch; }
+
+/* ---------- motion helpers ---------- */
+.ease { transition-duration: 200ms; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Grain overlay for gradient tiles */
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Range input, square thumb, thin track (on black). */
+.range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent;
+}
+.range::-webkit-slider-runnable-track { height: 1px; background: #fff; }
+.range::-moz-range-track { height: 1px; background: #fff; }
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -8px; background: var(--accent); border: 0;
+}
+.range::-moz-range-thumb { width: 16px; height: 16px; background: var(--accent); border: 0; }
+
+/* Hide scrollbar chrome on the heatmap but keep it scrollable. */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Connector line draw-in (section 3). */
+.connector path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1200ms ease-out; }
+.connector.is-drawn path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .connector path { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,416 @@
+// Sections 5–7: Where the pain is, Platform deals, Who to call first.
+import { useMemo, useRef, useState } from "react";
+import type { CoreData } from "../lib/data";
+import { useHeavyWhenNear } from "../lib/data";
+import { countryName, formatInt, formatRange, SIZE_LABEL, TYPE_LABEL } from "../lib/format";
+import { scrollToId, setUrl, useUrlState } from "../lib/url";
+import type { Checker, Group, PainType, ProductType } from "../types";
+import { Heatmap } from "../components/Heatmap";
+import { InfoTip, Term } from "../components/InfoTip";
+import { CategoryBar, ScoreBar } from "../components/lists";
+import { Sheet } from "../components/misc";
+import { EstimateTag, LinkButton, PainTag, Section, SectionHeader, Tag, TypeTag, cx } from "../components/primitives";
+import { UiCardStatus } from "../components/UiCard";
+
+function openInExplorer(industry: string, product?: string | null, checker?: string | null) {
+  setUrl({ industry, product: product ?? null, checker: checker ?? null, group: null });
+  scrollToId("explore");
+}
+
+// ---------- 5. Where the pain is ----------
+const PAIN_COPY: Record<Exclude<PainType, "none">, { title: string; copy: string; post: { label: string; url: string } }> = {
+  capacity: {
+    title: "Capacity pain",
+    copy: "Few approved checkers usually means long queues: the checkers that exist are stretched, and every hour of expert time saved goes straight to the backlog.",
+    post: { label: "What excites and worries TIC leaders about AI", url: "https://www.seamflow.com/blog/what-excites-and-worries-tic-leaders-about-ai" },
+  },
+  competition: {
+    title: "Competition pain",
+    copy: "Many checkers compete for the same manufacturers. Seamflow's own analysis argues turnaround, progress visibility and audit-ready records decide who keeps the client.",
+    post: { label: "AI and the competitive landscape in TIC", url: "https://www.seamflow.com/blog/ai-competitive-landscape-tic-five-years" },
+  },
+};
+
+export function Pain({ core }: { core: CoreData }) {
+  const a = core.assumptions;
+  const indName = (id: string) => core.industries.find((i) => i.id === id)?.name ?? id;
+  const full = new Set(core.industries.filter((i) => i.depth === "full").map((i) => i.id));
+  const pts = core.productTypes.filter((p) => full.has(p.industryId));
+  const cols: { type: Exclude<PainType, "none">; list: ProductType[]; all: number }[] = [
+    { type: "capacity", list: pts.filter((p) => p.painType === "capacity").sort((x, y) => x.nCheckers - y.nCheckers), all: 0 },
+    { type: "competition", list: pts.filter((p) => p.painType === "competition").sort((x, y) => y.nCheckers - x.nCheckers), all: 0 },
+  ];
+  const max = Math.max(1, ...pts.map((p) => p.nCheckers));
+  return (
+    <Section id="pain" dark label="Where the pain is">
+      <div className="container-x section-y">
+        <SectionHeader
+          dark
+          eyebrow="Where the pain is"
+          title="Two kinds of pain, **two ways in**"
+          note={
+            <>
+              Thresholds: ≤ {a.capacity_pain_max_checkers} checkers = capacity pain; ≥ {a.competition_pain_min_checkers} = competition pain.
+              Change them in the{" "}
+              <a href="#m-pain" className="underline underline-offset-2 hover:text-white">
+                market model notes
+              </a>
+              .
+            </>
+          }
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 border border-dark-line">
+          {cols.map((col, ci) => {
+            const c = PAIN_COPY[col.type];
+            return (
+              <div key={col.type} className={cx("p-6 lg:p-10 flex flex-col", ci === 1 && "border-t lg:border-t-0 lg:border-l border-dark-line")}>
+                <div className="flex items-center gap-3">
+                  <PainTag pain={col.type} dark />
+                  <InfoTip dark label={`About ${c.title.toLowerCase()}`} source={{ label: "Thresholds (Method §4)", url: "#m-pain" }} date={core.meta.snapshotDate}>
+                    {col.type === "capacity"
+                      ? `Product types with ${a.capacity_pain_max_checkers} or fewer approved checkers.`
+                      : `Product types with ${a.competition_pain_min_checkers} or more approved checkers.`}
+                  </InfoTip>
+                </div>
+                <div className="flex items-baseline gap-3 mt-8">
+                  <span className="t-stat">{col.list.length}</span>
+                  <span className="t-unit">product types</span>
+                </div>
+                <p className="text-white text-[18px] mt-3">
+                  {col.type === "capacity" ? (
+                    <>
+                      have {a.capacity_pain_max_checkers} or fewer approved checkers.{" "}
+                      <Term k="capacityPain" dark>
+                        Capacity pain
+                      </Term>
+                    </>
+                  ) : (
+                    <>
+                      have {a.competition_pain_min_checkers} or more approved checkers.{" "}
+                      <Term k="competitionPain" dark>
+                        Competition pain
+                      </Term>
+                    </>
+                  )}
+                </p>
+                <ol className="list-none m-0 p-0 mt-8 border-t border-dark-line">
+                  {col.list.slice(0, 10).map((p, i) => (
+                    <li key={p.id} className="border-b border-dark-line">
+                      <button
+                        type="button"
+                        onClick={() => openInExplorer(p.industryId, p.id)}
+                        className="group w-full grid grid-cols-[28px_1fr_auto] lg:grid-cols-[28px_1fr_160px_40px] items-center gap-x-3 gap-y-1 py-3 text-left"
+                      >
+                        <span className="t-mono !text-[12px] text-dark-muted">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="min-w-0">
+                          <span className="block text-white text-[16px] truncate group-hover:text-accent ease transition-colors">{p.name}</span>
+                          <span className="block text-[12px] text-dark-muted truncate">{indName(p.industryId)}</span>
+                        </span>
+                        <span className="hidden lg:block h-[3px] bg-dark-line relative" aria-hidden="true">
+                          <span
+                            className={cx("absolute inset-y-0 left-0", col.type === "capacity" ? "bg-[#FDBA8C]" : "bg-accent")}
+                            style={{ width: `${Math.max(2, (p.nCheckers / max) * 100)}%` }}
+                          />
+                        </span>
+                        <span className="t-mono !text-[14px] text-white text-right">{p.nCheckers}</span>
+                      </button>
+                    </li>
+                  ))}
+                  {col.list.length === 0 && <li className="py-4 text-dark-muted text-[15px]">None at the current threshold.</li>}
+                </ol>
+                <div className="mt-8 pt-6 border-t border-dark-line">
+                  <p className="t-eyebrow !text-[11px] text-dark-muted mb-2">How Seamflow fits</p>
+                  <p className="text-[15px] leading-relaxed text-[#d4d4d8]">{c.copy}</p>
+                  <a href={c.post.url} target="_blank" rel="noreferrer" className="inline-block mt-3 text-[13px] text-accent hover:text-white underline underline-offset-4">
+                    Seamflow blog: {c.post.label} ↗
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+// ---------- 6. Platform deals ----------
+export function platformReach(g: Group): number {
+  return Math.min(100, 20 + 20 * (g.industryIds.length - 1) + 10 * (g.countries.length - 1));
+}
+
+export function PlatformDeals({ core }: { core: CoreData }) {
+  const ref = useRef<HTMLElement>(null);
+  const [url] = useUrlState();
+  const heavy = useHeavyWhenNear(ref, !!url.group);
+  const fullInds = core.industries.filter((i) => i.depth === "full");
+
+  const top = useMemo(
+    () =>
+      heavy
+        ? [...heavy.groups].sort((a, b) => platformReach(b) - platformReach(a) || b.nCheckers - a.nCheckers || a.name.localeCompare(b.name)).slice(0, 25)
+        : [],
+    [heavy],
+  );
+  const selected = heavy?.groups.find((g) => g.id === url.group) ?? null;
+  const n3 = heavy?.groups.filter((g) => g.industryIds.length >= 3).length;
+  const n5 = heavy?.groups.filter((g) => g.countries.length >= 5).length;
+  const biggest = heavy ? [...heavy.groups].sort((a, b) => b.platformDealEur.mid - a.platformDealEur.mid)[0] : null;
+
+  return (
+    <Section id="groups" label="Platform deals" sectionRef={ref}>
+      <div className="container-x section-y">
+        <SectionHeader
+          eyebrow="Platform deals"
+          title="Groups that span **many industries and countries**"
+          note={
+            <>
+              Seamflow's blog: large TIC groups are standardising platforms across geographies.{" "}
+              <a className="underline underline-offset-2" href="https://www.seamflow.com/blog/ai-competitive-landscape-tic-five-years" target="_blank" rel="noreferrer">
+                Read the post ↗
+              </a>
+            </>
+          }
+        />
+        <dl className="grid grid-cols-1 md:grid-cols-3 border border-line m-0 mb-10">
+          {[
+            { k: "Groups spanning 3+ industries", v: formatInt(n3), tip: "Parent groups with checkers in three or more industries on this page." },
+            { k: "Groups in 5+ countries", v: formatInt(n5), tip: "Parent groups with checkers in five or more countries." },
+            {
+              k: "Largest platform deal",
+              v: biggest ? formatRange(biggest.platformDealEur) : "—",
+              tip: "Estimate: the group's checkers × experts per size band × price per expert per year.",
+              est: true,
+              sub: biggest?.name,
+            },
+          ].map((s, i) => (
+            <div key={s.k} className={cx("p-6 lg:p-8", i > 0 && "border-t md:border-t-0 md:border-l border-line")}>
+              <dt className="t-eyebrow !text-[12px] text-muted flex items-center gap-2">
+                {s.k}
+                {s.est && <EstimateTag />}
+                <InfoTip label={`About: ${s.k}`} source={core.meta.sources[0]} date={core.meta.snapshotDate}>
+                  {s.tip}
+                </InfoTip>
+              </dt>
+              <dd className="m-0 mt-4 text-ink text-[40px] lg:text-[56px] leading-none tracking-[-0.035em] font-medium">{s.v}</dd>
+              {s.sub && <dd className="m-0 mt-2 text-[14px] text-muted">{s.sub}</dd>}
+            </div>
+          ))}
+        </dl>
+        {heavy ? (
+          <Heatmap groups={top} industries={fullInds} checkers={heavy.checkers} selected={url.group} onRow={(g) => setUrl({ group: g.id })} />
+        ) : (
+          <div className="h-[400px] bg-surface border border-line" aria-busy="true" />
+        )}
+        <p className="mt-4 text-[13px] text-muted">
+          Rows: top 25 groups by platform reach (industries and countries). Shade: number of checkers. A{" "}
+          <Term k="platformDeal">platform deal</Term> covers all of a group's checkers.
+        </p>
+      </div>
+      <Sheet open={!!selected} onClose={() => setUrl({ group: null })} title={selected?.name ?? ""}>
+        {selected && heavy && <GroupDetail g={selected} checkers={heavy.checkers.filter((c) => c.parentGroupId === selected.id)} core={core} />}
+      </Sheet>
+    </Section>
+  );
+}
+
+function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; core: CoreData }) {
+  const indName = (id: string) => core.industries.find((i) => i.id === id)?.name ?? id;
+  const ptNames = [...new Set(checkers.flatMap((c) => c.productTypeIds))].map((id) => core.productTypes.find((p) => p.id === id)?.name ?? id);
+  const best = [...checkers].sort((a, b) => b.targetScore - a.targetScore)[0];
+  return (
+    <div className="flex flex-col gap-6 text-[15px]">
+      <div className="flex flex-wrap gap-2">
+        <TypeTag type={g.checkerType} />
+        <Tag>{SIZE_LABEL[g.sizeBand]}</Tag>
+      </div>
+      <dl className="grid grid-cols-2 gap-px bg-line border border-line m-0">
+        <div className="bg-white p-4">
+          <dt className="t-eyebrow !text-[11px] text-muted">Checkers</dt>
+          <dd className="m-0 mt-1 text-ink text-[24px]">{g.nCheckers}</dd>
+        </div>
+        <div className="bg-white p-4">
+          <dt className="t-eyebrow !text-[11px] text-muted flex gap-2 items-center">
+            Platform deal <EstimateTag />
+          </dt>
+          <dd className="m-0 mt-1 text-ink text-[18px]">{formatRange(g.platformDealEur)}</dd>
+        </div>
+      </dl>
+      <div>
+        <p className="t-eyebrow !text-[11px] text-muted mb-2">Countries ({g.countries.length})</p>
+        <p className="text-ink-2">{g.countries.map(countryName).join(", ")}</p>
+      </div>
+      <div>
+        <p className="t-eyebrow !text-[11px] text-muted mb-2">Industries ({g.industryIds.length})</p>
+        <p className="text-ink-2">{g.industryIds.map(indName).join(", ")}</p>
+      </div>
+      <div>
+        <p className="t-eyebrow !text-[11px] text-muted mb-2">Product types ({ptNames.length})</p>
+        <p className="text-ink-2">{ptNames.join(", ")}</p>
+      </div>
+      <div>
+        <p className="t-eyebrow !text-[11px] text-muted mb-2">Checkers</p>
+        <ul className="list-none m-0 p-0 border border-line divide-y divide-line">
+          {checkers.map((c) => (
+            <li key={c.id} className="flex justify-between gap-3 px-3 py-2">
+              <span className="text-ink truncate">{c.name}</span>
+              <span className="t-mono !text-[12px] text-muted shrink-0">
+                {c.country} · {c.targetScore}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {best && (
+        <LinkButton
+          href="#explore"
+          onClick={(e) => {
+            e.preventDefault();
+            const ind = best.industryIds[0];
+            const pt = best.productTypeIds.find((id) => core.productTypes.find((p) => p.id === id)?.industryId === ind);
+            openInExplorer(ind, pt, best.id);
+          }}
+        >
+          Open in explorer
+        </LinkButton>
+      )}
+    </div>
+  );
+}
+
+// ---------- 7. Who to call first ----------
+export function Targets({ core }: { core: CoreData }) {
+  const ref = useRef<HTMLElement>(null);
+  const [url] = useUrlState();
+  const heavy = useHeavyWhenNear(ref);
+  const groupName = (id: string) => heavy?.groups.find((g) => g.id === id)?.name ?? "—";
+  const indName = (id: string) => core.industries.find((i) => i.id === id)?.name ?? id;
+  const hasUk = !!heavy?.checkers.some((c) => c.ukApproved === true);
+
+  const all = heavy?.checkers ?? [];
+  const countries = [...new Set(all.map((c) => c.country))].sort((a, b) => countryName(a).localeCompare(countryName(b)));
+  const filtered = all
+    .filter((c) => !url.f_industry || c.industryIds.includes(url.f_industry))
+    .filter((c) => !url.f_country || c.country === url.f_country)
+    .filter((c) => !url.f_type || c.checkerType === url.f_type)
+    .filter((c) => !url.f_size || c.sizeBand === url.f_size)
+    .filter((c) => !(hasUk && url.uk === "1") || c.ukApproved === true)
+    .sort((a, b) => b.targetScore - a.targetScore || a.name.localeCompare(b.name))
+    .slice(0, 15);
+  const anyFilter = !!(url.f_industry || url.f_country || url.f_type || url.f_size || url.uk);
+
+  const select = (key: "f_industry" | "f_country" | "f_type" | "f_size", label: string, options: { value: string; label: string }[]) => (
+    <label className="flex flex-col flex-1 min-w-[150px] border border-line -ml-px -mt-px first:ml-0">
+      <span className="t-eyebrow !text-[11px] text-muted px-3 pt-2">{label}</span>
+      <select
+        value={url[key] ?? ""}
+        onChange={(e) => setUrl({ [key]: e.target.value || null })}
+        className="h-10 px-3 bg-white text-ink text-[15px] outline-none appearance-none cursor-pointer"
+      >
+        <option value="">All</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <Section id="targets" label="Who to call first" sectionRef={ref}>
+      <div className="container-x section-y">
+        <SectionHeader eyebrow="Who to call first" title="15 starting points, **with the questions to ask**" />
+        <div className="flex flex-wrap items-stretch mb-6 pl-px pt-px">
+          {select("f_industry", "Industry", core.industries.filter((i) => i.depth === "full").map((i) => ({ value: i.id, label: i.name })))}
+          {select("f_country", "Country", countries.map((c) => ({ value: c, label: countryName(c) })))}
+          {select("f_type", "Checker type", Object.entries(TYPE_LABEL).map(([value, label]) => ({ value, label })))}
+          {select("f_size", "Size", (["XL", "L", "M", "S", "unknown"] as const).map((s) => ({ value: s, label: SIZE_LABEL[s] })))}
+          {hasUk && (
+            <button
+              type="button"
+              aria-pressed={url.uk === "1"}
+              onClick={() => setUrl({ uk: url.uk === "1" ? null : "1" })}
+              className={cx("-ml-px -mt-px px-5 min-h-[62px] t-eyebrow !text-[12px] border", url.uk === "1" ? "bg-black text-white border-black" : "bg-white text-ink border-line")}
+            >
+              UK lens
+            </button>
+          )}
+          {anyFilter && (
+            <button
+              type="button"
+              onClick={() => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null })}
+              className="-ml-px -mt-px px-5 min-h-[62px] t-eyebrow !text-[12px] border border-line text-accent-strong"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+        <CategoryBar label="Top targets" count={`${filtered.length} shown`} />
+        <ul className="list-none m-0 p-0 border border-line border-t-0 divide-y divide-line">
+          {!heavy && <li className="px-6 py-8 text-muted">Loading…</li>}
+          {heavy && filtered.length === 0 && (
+            <li className="px-6 py-8 text-muted">
+              No checkers match.{" "}
+              <button type="button" className="underline" onClick={() => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null })}>
+                Reset the filters
+              </button>
+            </li>
+          )}
+          {filtered.map((c, i) => (
+            <TargetRow key={c.id} c={c} rank={i + 1} meta={`${indName(c.industryIds[0])} · ${countryName(c.country)} · ${groupName(c.parentGroupId)}`} />
+          ))}
+        </ul>
+        <p className="mt-6 text-[14px] text-muted prose-measure">
+          Customer names aren't public, so some of these may already be customers. This list is a starting point, not a verdict.
+          Seamflow's pipeline data would sharpen it in minutes.{" "}
+          <a href="#m-score" className="underline underline-offset-2">
+            How the score works
+          </a>
+          .
+        </p>
+      </div>
+    </Section>
+  );
+}
+
+function TargetRow({ c, rank, meta }: { c: Checker; rank: number; meta: string }) {
+  const [open, setOpen] = useState(false);
+  const id = `tgt-${c.id}`;
+  return (
+    <li className={cx(open && "bg-surface")}>
+      <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 px-5 lg:px-6 py-5 lg:py-7">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} className="group flex-1 min-w-0 text-left flex gap-4 items-baseline">
+          <span className="t-mono text-muted w-7 shrink-0">{String(rank).padStart(2, "0")}</span>
+          <span className="min-w-0">
+            <span className="t-row block group-hover:text-accent-strong ease transition-colors">{c.name}</span>
+            <span className="t-eyebrow !text-[12px] text-muted block mt-2">{meta}</span>
+          </span>
+        </button>
+        <div className="flex items-center gap-6 pl-11 lg:pl-0">
+          <ScoreBar score={c.targetScore} breakdown={c.scoreBreakdown} />
+          <span aria-hidden="true" className="text-muted hidden lg:inline">
+            {open ? "−" : "+"}
+          </span>
+        </div>
+      </div>
+      {open && (
+        <div id={id} className="px-5 lg:px-6 pb-8 lg:pl-[68px]">
+          <div className="bg-black p-4 lg:p-6 max-w-3xl">
+            <UiCardStatus
+              title={`${c.name.toLowerCase().replace(/\s+/g, "_")}.brief`}
+              tag={<Tag variant="dark">{TYPE_LABEL[c.checkerType]}</Tag>}
+              rows={[
+                ...c.scoreReasons.map((r) => ({ label: r, tag: "Why" })),
+                ...c.firstCallQuestions.map((q, i) => ({ label: q, tag: "Ask", active: i === 0 })),
+              ]}
+            />
+            <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="inline-block mt-4 t-eyebrow !text-[12px] text-accent hover:text-white">
+              Official record ↗
+            </a>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}

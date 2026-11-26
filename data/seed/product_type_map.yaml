@@ -1,0 +1,10 @@
+# NANDO scope/product codes -> plain-English product types. SPEC 6.3.2.
+# At most 12 product types per industry. Filled in M2 once M1 shows the real codes.
+# Shape:
+# product_types:
+#   - id: med_active_implants
+#     industry_id: medical
+#     name: Active implants
+#     legal_basis: MDR
+#     codes: [MDA 0101, MDA 0102]
+product_types: []

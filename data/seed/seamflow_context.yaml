@@ -1,0 +1,13 @@
+# Seamflow blog posts used for framing (SPEC 2.2). Never evidence of customers.
+# `accessed` is filled when the builder re-opens each post; SPEC says all 11 were read Nov 2026.
+# Titles are paraphrased from the URL slugs until checked against the live posts.
+# The three interview post URLs are not given in SPEC; to be added from the blog index.
+posts:
+  - {slug: seamflow-raises-45m-seed-round, title: "Seamflow raises $4.5M seed round", used_for: "Company facts; capacity pain", url: "https://www.seamflow.com/blog/seamflow-raises-45m-seed-round", accessed: null}
+  - {slug: ai-competitive-landscape-tic-five-years, title: "AI and the competitive landscape in TIC", used_for: "Checker types; platform deals; competition pain", url: "https://www.seamflow.com/blog/ai-competitive-landscape-tic-five-years", accessed: null}
+  - {slug: how-ai-changing-tic-customer-expectations, title: "How AI is changing TIC customer expectations", used_for: "Competition pain", url: "https://www.seamflow.com/blog/how-ai-changing-tic-customer-expectations", accessed: null}
+  - {slug: what-excites-and-worries-tic-leaders-about-ai, title: "What excites and worries TIC leaders about AI", used_for: "Capacity pain; tone", url: "https://www.seamflow.com/blog/what-excites-and-worries-tic-leaders-about-ai", accessed: null}
+  - {slug: what-separates-successful-ai-adoption-in-tic, title: "What separates successful AI adoption in TIC", used_for: "First-call questions", url: "https://www.seamflow.com/blog/what-separates-successful-ai-adoption-in-tic", accessed: null}
+  - {slug: leadership-mindset-ai-transformation-tic, title: "Leadership mindset for AI transformation in TIC", used_for: "First-call questions", url: "https://www.seamflow.com/blog/leadership-mindset-ai-transformation-tic", accessed: null}
+  - {slug: ai-efficiency-vs-service-delivery-in-tic, title: "AI efficiency vs service delivery in TIC", used_for: "Competition pain copy", url: "https://www.seamflow.com/blog/ai-efficiency-vs-service-delivery-in-tic", accessed: null}
+  - {slug: seamflow-joins-uk-ai-assurance-consortium, title: "Seamflow joins the UK AI Assurance consortium", used_for: "UK lens; AI assurance", url: "https://www.seamflow.com/blog/seamflow-joins-uk-ai-assurance-consortium", accessed: null}

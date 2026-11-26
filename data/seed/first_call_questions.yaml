@@ -1,0 +1,18 @@
+# SPEC 6.6. Up to 3 per target: both `always` questions, then the first matching conditional.
+always:
+  - "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?"
+  - "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?"
+conditional:   # checked in this order
+  - when: capacity_pain
+    question: "How long is your current queue for {product_type}, and what limits it: reviewers, auditors, or client back-and-forth?"
+  - when: competition_pain
+    question: "When you win or lose a renewal, how much is turnaround and visibility versus price?"
+  - when: global_group
+    question: "Are you standardising one platform across countries, and who owns that decision?"
+  - when: legally_required
+    question: "Where must human sign-off stay, and how do you evidence it to your designating authority?"
+footnote:
+  text: "Adapted from Seamflow's posts on what separates successful AI adoption"
+  urls:
+    - https://www.seamflow.com/blog/what-separates-successful-ai-adoption-in-tic
+    - https://www.seamflow.com/blog/leadership-mindset-ai-transformation-tic

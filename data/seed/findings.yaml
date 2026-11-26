@@ -1,0 +1,3 @@
+# Four hero finding cards. SPEC 7. Written by the builder from the real data in M5.
+# Each: {eyebrow, headline, body, deep_link}. Empty until real data exists.
+findings: []

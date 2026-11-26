@@ -1,10 +1,18 @@
 # NANDO scope/product codes -> plain-English product types. SPEC 6.3.2.
-# At most 12 product types per industry. Filled in M2 once M1 shows the real codes.
-# Shape:
-# product_types:
-#   - id: med_active_implants
-#     industry_id: medical
-#     name: Active implants
-#     legal_basis: MDR
-#     codes: [MDA 0101, MDA 0102]
-product_types: []
+# At most 12 product types per industry. A row matches if its scope code equals one of `codes`
+# or starts with one of `prefixes` (spacing and punctuation ignored), within the same industry.
+# Codes that match nothing are counted and listed in data/clean/review.md, never guessed.
+#
+# DRAFT (2026-11-26): the MDR families below follow the code structure of Commission Implementing
+# Regulation (EU) 2017/2185 (MDA / MDN / MDS / MDT). They have NOT yet been checked against the
+# codes NANDO actually displays (DECISIONS R-01): confirm or adjust once real rows exist.
+# IVDR and the other 17 legislations are left empty until their displayed codes are seen.
+source: https://eur-lex.europa.eu/eli/reg_impl/2017/2185/oj
+product_types:
+  - {id: med_active_implants, industry_id: medical, name: Active implants, legal_basis: MDR, prefixes: ["MDA 01"]}
+  - {id: med_active_diagnostic, industry_id: medical, name: "Imaging, monitoring & diagnosis equipment", legal_basis: MDR, prefixes: ["MDA 02"]}
+  - {id: med_active_therapeutic, industry_id: medical, name: Active therapeutic & other active devices, legal_basis: MDR, prefixes: ["MDA 03"]}
+  - {id: med_nonactive_implants, industry_id: medical, name: Non-active implants, legal_basis: MDR, prefixes: ["MDN 11"]}
+  - {id: med_nonactive_other, industry_id: medical, name: Other non-active devices, legal_basis: MDR, prefixes: ["MDN 12"]}
+  - {id: med_special_characteristics, industry_id: medical, name: "Devices with medicinal substances, tissues or other special features", legal_basis: MDR, prefixes: ["MDS"]}
+  - {id: med_special_technologies, industry_id: medical, name: Devices needing specific technologies or processes, legal_basis: MDR, prefixes: ["MDT"]}

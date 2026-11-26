@@ -318,7 +318,11 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
           <span className="flex flex-wrap gap-2 mt-3">
             <TypeTag type={c.checkerType} />
             <LegalTag legal={c.legallyRequired ? "yes" : "no"} />
-            {c.ukApproved === true && <Tag variant="accent">UK</Tag>}
+            {c.ukApproved === true && (
+              <span title="Its parent group also has a body on the UK conformity-assessment register for this industry">
+                <Tag variant="accent">UK</Tag>
+              </span>
+            )}
           </span>
         </button>
         <div className="flex items-center gap-6 lg:shrink-0">

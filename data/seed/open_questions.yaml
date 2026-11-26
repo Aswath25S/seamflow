@@ -17,3 +17,6 @@
 - question: How many EU notified bodies are also UK approved bodies?
   why_it_matters: Seamflow's team is in London. Overlap with the UK register would sharpen the proximity factor.
   what_would_settle_it: Matching the UK approved-body register against the NANDO list (optional UK lens).
+- question: Do reviewers work across several product laws, or is each scope staffed separately?
+  why_it_matters: A checker approved under three laws is counted in three industries, each time with its full assumed team. If experts are shared, the market total is overstated.
+  what_would_settle_it: Reviewer counts per scope from a few checkers, or Seamflow's view of how teams are organised.

@@ -26,6 +26,18 @@ check**, so its response format is unverified. I did not retry or work around it
 **Conservative default:** B (official downloads), falling back to D for anything the PDFs don't
 cover. **Builder to decide** before M1 whether A is acceptable.
 
+**Update (M1, 2026-11-26).** Option B does not exist in a usable form. Reading the site's public JS
+bundle (`notified-bodies.module-*.js`) shows only three download types: one PDF *per notification*
+(`group: NOTIFICATION`), one per procedure, and EU laboratories. There is no per-legislation "all
+active notifications" file in the current site. Every per-notification PDF needs an id that only the
+Search API returns, so B still depends on A. Option C (headless browser on the public pages) was
+**also blocked by this session's permission check**, and I did not retry it.
+**Where this leaves the build:** everything downstream of the NANDO rows is built and tested
+(fetcher, mapping, groups, sizes, models, export, checks). Rows enter through one validated file,
+`data/clean/nando_notifications.csv`, filled today from `data/seed/nando_manual.csv` (option D,
+SPEC rule 4). As soon as the builder approves a collection method (A or C), a fetcher writes the
+same file and `tic all` produces the real site. **The site still runs on mock data until then.**
+
 **D-02 · NEEDS DECISION · UKAS counts (management systems, food).**
 `ukas.com/robots.txt` disallows `/*type=*`, `/*cat=*` and `/find-an-organisation/*?q=*`, which are
 exactly the directory's browse and search URLs. The directory also has no filter by standard.
@@ -133,3 +145,61 @@ PDF on health.ec.europa.eu (returned HTTP 429, not retried), UKAS organisation p
 - **D-17 · ECharts size.** The lazy ECharts chunk is ~200 KB gzipped and loads only when a chart is
   near the viewport. The initial JS is ~73 KB gzipped. Re-check against Lighthouse in M6.
 - **D-18 · Disclaimer.** Uses SPEC rule 6's wording verbatim, in the About section and the footer.
+
+---
+
+## M1–M4: pipeline (2026-11-26)
+
+### Data collection status
+- **NANDO:** waiting on D-01 (see the update above). `tic fetch nando` reads the manual file;
+  `--source auto` prints why it is not available.
+- **UKAS (COUNT ONLY):** manual entry per D-02, in `data/seed/accreditation_counts.yaml`. All values
+  are `null` until read from the UKAS site; the site shows "—" for them and they add nothing to the
+  market estimate.
+- **UK register (optional lens):** collected automatically. The source and the result are under R-07.
+
+### Research findings (continued)
+
+**R-07 · UK register collected (observed, 2026-11-26).** `tic fetch uk`: 207 polite requests (10 A–Z list
+pages sorted `?sort=a2z` so paging is stable, plus 196 profiles); register total 196, collected 196.
+145 bodies hold at least one active legislative area in our industries. Archived areas are skipped.
+Areas outside SPEC 3's industries (construction products, non-automatic weighing instruments,
+railway interoperability, ecodesign, pyrotechnics) are ignored. The parsed file
+`data/clean/uk_register.csv` has organisation fields only. Profiles show per-area contact names and
+telephone numbers (one used an HTML entity for "+", which the first scrubber missed). After the
+fix, the raw cache was re-scrubbed in place and checked: no emails, phone numbers or contact names
+remain.
+
+### Decisions
+- **D-19 · UK lens matching (changes what the founders see).** An EU notified body and a UK approved
+  body are different legal entities (one must be established in the EU, the other in the UK), so
+  matching by name or NB number would find almost nothing. A checker gets `ukApproved: true` when
+  **its parent group** has a body on the UK register in **one of the checker's industries**. The UK
+  tag's tooltip says exactly that. Groups with no entry in `parent_groups.csv` can't match, so UK
+  coverage grows as the builder reviews groups. **Conservative alternative:** hide the UK lens.
+- **D-20 · Personal data in the cache.** The UK register's profile pages list named contacts'
+  emails and phone numbers. The polite fetcher now strips emails and phone numbers from **every**
+  response before it is cached or parsed, so they never reach disk. Parsers read organisation fields
+  only. The NANDO row model rejects any row containing something that looks like an email or a phone
+  number.
+- **D-21 · Product types with 0 checkers are not shown.** A product type in the map with no approved
+  checker in the data would read as "capacity pain, 0 checkers", which says more about our mapping
+  than about the market. These product types are dropped and counted in the build log.
+- **D-22 · Group size band.** Manual override if present (`size_overrides.csv`, matched on the group
+  name), else scope breadth on the group's distinct product types. Checkers inside a group with an
+  override take the group's band (`sizeBasis: manual`); others use their own scope breadth.
+- **D-23 · Hero findings.** If `findings.yaml` is empty, the pipeline writes the four cards from the
+  data: biggest industry by estimated market mid, product type with fewest checkers, product type
+  with most checkers, group with the largest platform-deal mid. Builder-written cards always win.
+- **D-24 · Python ↔ TypeScript market parity.** `tic export` writes Python's market result to
+  `data/clean/market_python.json`; `web/src/lib/market.parity.test.ts` recomputes it with `market.ts`
+  from the exported JSON and requires exact equality. Until real data exists, the same comparison runs
+  on the pipeline's test fixture (`pipeline/tests/fixtures/parity/`, regenerated by pytest).
+- **D-25 · `data/clean/` is committed.** It holds parsed, personal-data-free source rows, so the
+  snapshot is reproducible without refetching (SPEC rule 9). `data/raw/` stays gitignored.
+- **D-26 · Library notes.** `selectolax` 0.4 removed its old parser; the code uses
+  `selectolax.lexbor`. `pandas` is in SPEC's list but not needed: the standard `csv` module is enough.
+- **D-27 · Size of the score reasons.** Reasons are written from the top three factors by points; the
+  third is kept only if that factor adds ≥ 10 points. Each checker gets 2–3.
+- **D-28 · Export guard.** `tic export` refuses to run with zero NANDO rows (it would replace the
+  mock site with an empty one). `--allow-empty` overrides.

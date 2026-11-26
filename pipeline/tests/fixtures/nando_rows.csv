@@ -1,0 +1,11 @@
+body_ref,body_name,nb_number,country,legislation_code,scope_code,scope_text,source_url,accessed
+NB 0001,Alpha Testing GmbH,0001,DE,2017/745,MDA 0101,Active implantable devices,https://example.org/nb/0001,2026-11-20
+NB 0001,Alpha Testing GmbH,0001,DE,2017/745,MDN 1102,Non-active devices,https://example.org/nb/0001,2026-11-20
+NB 0001,Alpha Testing GmbH,0001,DE,2014/68/EU,PED-B,Pressure equipment module B,https://example.org/nb/0001,2026-11-20
+NB 0002,Alpha Testing France SAS,0002,FR,2017/745,MDN 1102,Non-active devices,https://example.org/nb/0002,2026-11-21
+NB 0002,Alpha Testing France SAS,0002,FR,2006/42/EC,MACH-ANNEX-IV,Annex IV machinery,https://example.org/nb/0002,2026-11-21
+NB 0003,Beta Cert Ltd,0003,IE,2017/746,IVR 0101,High-risk IVD,https://example.org/nb/0003,2026-11-22
+NB 0003,Beta Cert Ltd,0003,IE,2017/746,IVZZ 9999,Something unmapped,https://example.org/nb/0003,2026-11-22
+NB 0004,Gamma Inspect SpA,0004,IT,2014/68/EU,PED-B,Pressure equipment module B,https://example.org/nb/0004,2026-11-19
+NB 0005,Delta Pruef AG,0005,CH,2014/68/EU,PED-B,Pressure equipment module B,https://example.org/nb/0005,2026-11-19
+NB 0006,Epsilon Lab Oy,0006,FI,2014/68/EU,PED-B,Pressure equipment module B,https://example.org/nb/0006,2026-11-19

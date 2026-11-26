@@ -1,0 +1,18 @@
+# COUNT ONLY industries (SPEC 3). Entered BY HAND from the accreditation bodies' public sites,
+# because UKAS's robots.txt disallows the directory's search and browse URLs (DECISIONS D-02).
+# Leave a number as null until it has been read from the source; null shows as "—" on the site.
+# distinct_bodies = organisations accredited for at least one scheme below (not the sum of rows).
+industries:
+  management_systems:
+    distinct_bodies: null
+    source: {label: "UKAS: find an accredited organisation", url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+    by_scheme:
+      - {country: GB, scheme: "ISO 9001", n: null, source_url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+      - {country: GB, scheme: "ISO/IEC 27001", n: null, source_url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+      - {country: GB, scheme: "ISO 45001", n: null, source_url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+  food:
+    distinct_bodies: null
+    source: {label: "UKAS: find an accredited organisation", url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+    by_scheme:
+      - {country: GB, scheme: "ISO 22000", n: null, source_url: "https://www.ukas.com/find-an-organisation/", accessed: null}
+      - {country: GB, scheme: "FSSC 22000", n: null, source_url: "https://www.ukas.com/find-an-organisation/", accessed: null}

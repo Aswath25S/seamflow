@@ -1,6 +1,6 @@
 # Legislation -> industry. SPEC section 3. Every legislation maps to exactly one industry.
-# `nando_name` / codes are verified against NANDO in M0 research (docs/DECISIONS.md) and
-# confirmed in M1 before any fetch.
+# `nando_legislation_id`: only IDs observed on official pages are filled (DECISIONS R-02).
+# `upcoming_rules`: only add an item once its date is verified against an official source.
 industries:
   - id: medical
     name: Medical devices
@@ -10,8 +10,8 @@ industries:
     depth: full
     source: nando
     legislations:
-      - {code: "2017/745", short: MDR,  name: "Regulation (EU) 2017/745 on medical devices"}
-      - {code: "2017/746", short: IVDR, name: "Regulation (EU) 2017/746 on in vitro diagnostic medical devices"}
+      - {code: "2017/745", short: MDR,  nando_legislation_id: 34, name: "Regulation (EU) 2017/745 on medical devices"}
+      - {code: "2017/746", short: IVDR, nando_legislation_id: 35, name: "Regulation (EU) 2017/746 on in vitro diagnostic medical devices"}
   - id: machinery
     name: Machinery & industrial safety
     plain_description: Machines, lifts, cableways and outdoor equipment that must be checked for safety before sale.
@@ -82,6 +82,9 @@ industries:
     legally_required: "yes"
     depth: next
     source: none
+    next_step:
+      data_needed: The list of technical services each type-approval authority has designated, per country.
+      where_it_lives: National type-approval authorities publish these lists separately; there is no single EU register.
   - id: aerospace
     name: Aerospace & defence
     plain_description: Aerospace quality certification.
@@ -89,6 +92,9 @@ industries:
     legally_required: mixed
     depth: next
     source: none
+    next_step:
+      data_needed: Certification bodies accredited for aerospace quality-management standards (EN 9100 family).
+      where_it_lives: Aerospace quality-certification registers run by the industry. Not yet verified for public access.
   - id: ai_assurance
     name: "Emerging: AI assurance"
     plain_description: Checking AI systems are safe and work as claimed.
@@ -96,3 +102,7 @@ industries:
     legally_required: emerging
     depth: next
     source: none   # narrative only; never a number
+    next_step:
+      data_needed: An official list of bodies approved to assess AI systems. No counts until one exists.
+      where_it_lives: "Narrative only for now: the UK AI assurance consortium and EU rules on conformity assessment for AI systems."
+      url: https://www.seamflow.com/blog/seamflow-joins-uk-ai-assurance-consortium

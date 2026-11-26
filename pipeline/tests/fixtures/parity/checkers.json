@@ -1,0 +1,378 @@
+{
+ "data": [
+  {
+   "id": "nb_0001",
+   "name": "Alpha Testing GmbH",
+   "nbNumber": "0001",
+   "country": "DE",
+   "industryIds": [
+    "medical",
+    "energy"
+   ],
+   "productTypeIds": [
+    "med_active_implants",
+    "med_nonactive",
+    "en_pressure"
+   ],
+   "parentGroupId": "grp_alpha_group",
+   "checkerType": "regional",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 70,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 100,
+     "weight": 0.25,
+     "note": "Medical devices: Seamflow's lead industry"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 67,
+     "weight": 0.2,
+     "note": "2 of 3 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 70,
+     "weight": 0.2,
+     "note": "Group spans 3 industries and 2 countries"
+    },
+    {
+     "factor": "Proximity",
+     "value": 80,
+     "weight": 0.15,
+     "note": "Based in Germany"
+    }
+   ],
+   "scoreReasons": [
+    "Certifies medical devices, the first industry Seamflow lists.",
+    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one platform decision covers them all.",
+    "Approved for 1 of the 2 tightest product types in medical devices, where checkers are scarce."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "How long is your current queue for active implants, and what limits it: reviewers, auditors, or client back-and-forth?"
+   ],
+   "sourceUrl": "https://example.org/nb/0001"
+  },
+  {
+   "id": "nb_0002",
+   "name": "Alpha Testing France SAS",
+   "nbNumber": "0002",
+   "country": "FR",
+   "industryIds": [
+    "medical",
+    "machinery"
+   ],
+   "productTypeIds": [
+    "med_nonactive",
+    "mach_annex_iv"
+   ],
+   "parentGroupId": "grp_alpha_group",
+   "checkerType": "regional",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 67,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 100,
+     "weight": 0.25,
+     "note": "Medical devices: Seamflow's lead industry"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 50,
+     "weight": 0.2,
+     "note": "1 of 2 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 70,
+     "weight": 0.2,
+     "note": "Group spans 3 industries and 2 countries"
+    },
+    {
+     "factor": "Proximity",
+     "value": 80,
+     "weight": 0.15,
+     "note": "Based in France"
+    }
+   ],
+   "scoreReasons": [
+    "Certifies medical devices, the first industry Seamflow lists.",
+    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one platform decision covers them all.",
+    "Based in France, a short trip from London."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "How long is your current queue for high-risk machines, and what limits it: reviewers, auditors, or client back-and-forth?"
+   ],
+   "sourceUrl": "https://example.org/nb/0002"
+  },
+  {
+   "id": "nb_0003",
+   "name": "Beta Cert Ltd",
+   "nbNumber": "0003",
+   "country": "IE",
+   "industryIds": [
+    "medical"
+   ],
+   "productTypeIds": [
+    "ivd_high_risk"
+   ],
+   "parentGroupId": "grp_own_nb_0003",
+   "checkerType": "specialist",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 67,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 100,
+     "weight": 0.25,
+     "note": "Medical devices: Seamflow's lead industry"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 100,
+     "weight": 0.2,
+     "note": "1 of 1 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 20,
+     "weight": 0.2,
+     "note": "Group spans 1 industry and 1 country"
+    },
+    {
+     "factor": "Proximity",
+     "value": 80,
+     "weight": 0.15,
+     "note": "Based in Ireland"
+    }
+   ],
+   "scoreReasons": [
+    "Certifies medical devices, the first industry Seamflow lists.",
+    "Approved for 1 of the 2 tightest product types in medical devices, where checkers are scarce.",
+    "Based in Ireland, a short trip from London."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "How long is your current queue for high-risk lab tests, and what limits it: reviewers, auditors, or client back-and-forth?"
+   ],
+   "sourceUrl": "https://example.org/nb/0003"
+  },
+  {
+   "id": "nb_0004",
+   "name": "Gamma Inspect SpA",
+   "nbNumber": "0004",
+   "country": "IT",
+   "industryIds": [
+    "energy"
+   ],
+   "productTypeIds": [
+    "en_pressure"
+   ],
+   "parentGroupId": "grp_own_nb_0004",
+   "checkerType": "specialist",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 57,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 70,
+     "weight": 0.25,
+     "note": "Another industry Seamflow lists"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 100,
+     "weight": 0.2,
+     "note": "1 of 1 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 20,
+     "weight": 0.2,
+     "note": "Group spans 1 industry and 1 country"
+    },
+    {
+     "factor": "Proximity",
+     "value": 60,
+     "weight": 0.15,
+     "note": "Based in Italy"
+    }
+   ],
+   "scoreReasons": [
+    "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
+    "Works in energy & infrastructure, an industry Seamflow lists."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
+   ],
+   "sourceUrl": "https://example.org/nb/0004"
+  },
+  {
+   "id": "nb_0005",
+   "name": "Delta Pruef AG",
+   "nbNumber": "0005",
+   "country": "CH",
+   "industryIds": [
+    "energy"
+   ],
+   "productTypeIds": [
+    "en_pressure"
+   ],
+   "parentGroupId": "grp_own_nb_0005",
+   "checkerType": "specialist",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 54,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 70,
+     "weight": 0.25,
+     "note": "Another industry Seamflow lists"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 100,
+     "weight": 0.2,
+     "note": "1 of 1 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 20,
+     "weight": 0.2,
+     "note": "Group spans 1 industry and 1 country"
+    },
+    {
+     "factor": "Proximity",
+     "value": 40,
+     "weight": 0.15,
+     "note": "Based in Switzerland"
+    }
+   ],
+   "scoreReasons": [
+    "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
+    "Works in energy & infrastructure, an industry Seamflow lists."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
+   ],
+   "sourceUrl": "https://example.org/nb/0005"
+  },
+  {
+   "id": "nb_0006",
+   "name": "Epsilon Lab Oy",
+   "nbNumber": "0006",
+   "country": "FI",
+   "industryIds": [
+    "energy"
+   ],
+   "productTypeIds": [
+    "en_pressure"
+   ],
+   "parentGroupId": "grp_own_nb_0006",
+   "checkerType": "specialist",
+   "legallyRequired": true,
+   "ukApproved": "unknown",
+   "sizeBand": "S",
+   "sizeBasis": "scope_breadth",
+   "targetScore": 57,
+   "scoreBreakdown": [
+    {
+     "factor": "Industry fit",
+     "value": 70,
+     "weight": 0.25,
+     "note": "Another industry Seamflow lists"
+    },
+    {
+     "factor": "Size",
+     "value": 30,
+     "weight": 0.2,
+     "note": "Size band S (from how many product types it covers)"
+    },
+    {
+     "factor": "Pain exposure",
+     "value": 100,
+     "weight": 0.2,
+     "note": "1 of 1 product types in capacity or competition pain"
+    },
+    {
+     "factor": "Platform reach",
+     "value": 20,
+     "weight": 0.2,
+     "note": "Group spans 1 industry and 1 country"
+    },
+    {
+     "factor": "Proximity",
+     "value": 60,
+     "weight": 0.15,
+     "note": "Based in Finland"
+    }
+   ],
+   "scoreReasons": [
+    "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
+    "Works in energy & infrastructure, an industry Seamflow lists."
+   ],
+   "firstCallQuestions": [
+    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
+    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
+    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
+   ],
+   "sourceUrl": "https://example.org/nb/0006"
+  }
+ ]
+}

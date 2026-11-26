@@ -10,6 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "data"
 SEED_DIR = DATA_DIR / "seed"
 RAW_DIR = DATA_DIR / "raw"
+CLEAN_DIR = DATA_DIR / "clean"   # parsed, personal-data-free source rows (committed)
 WEB_DATA_DIR = REPO_ROOT / "web" / "public" / "data"
 WEB_CONTENT_DIR = REPO_ROOT / "web" / "src" / "content"
 DECISIONS = REPO_ROOT / "docs" / "DECISIONS.md"

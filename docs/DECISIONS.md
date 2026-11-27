@@ -419,3 +419,5 @@ remain.
   - **Whole-page notes have no category picker (builder request, 2026-11-27).** They are saved as
     "Unsorted", and Claude gives each one a category from what it says (`npm run feedback:kind`).
     Notes on a clicked element keep the picker.
+  - **No category picker at all (builder request, 2026-11-27).** Notes on a clicked element are also
+    saved as "Unsorted", and Claude sorts every note.

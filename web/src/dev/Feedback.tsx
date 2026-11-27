@@ -4,9 +4,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 
-const KINDS = ["Bug", "Wrong data", "Copy", "Design", "Idea", "Question"] as const;
-type Kind = (typeof KINDS)[number];
-
 type Target = {
   section: string;
   heading: string;
@@ -114,7 +111,6 @@ function FeedbackTool() {
   const [mode, setMode] = useState<Mode>("idle");
   const [hover, setHover] = useState<DOMRect | null>(null);
   const [target, setTarget] = useState<Target | null>(null);
-  const [kind, setKind] = useState<Kind>("Design");
   const [text, setText] = useState("");
   const [notes, setNotes] = useState<Note[]>([]);
   const [toast, setToast] = useState("");
@@ -172,8 +168,8 @@ function FeedbackTool() {
       const r = await fetch("/__feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // whole-page notes have no kind: Claude sorts them (feedback:kind)
-        body: JSON.stringify({ kind: target ? kind : null, note: text, target, page: pageInfo() }),
+        // notes have no kind: Claude sorts each one from what it says (feedback:kind)
+        body: JSON.stringify({ note: text, target, page: pageInfo() }),
       });
       const body = await r.json();
       if (!r.ok) throw new Error(body.error ?? r.statusText);
@@ -238,19 +234,9 @@ function FeedbackTool() {
               <div style={{ marginTop: 4, color: "var(--ink-2, #333)" }}>“{target.text.slice(0, 140)}”</div>
             </div>
           )}
-          {target ? (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
-              {KINDS.map((k) => (
-                <button key={k} type="button" aria-pressed={kind === k} style={{ ...btn(kind === k), minHeight: 30, padding: "4px 10px" }} onClick={() => setKind(k)}>
-                  {k}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div style={{ fontSize: 12, color: "var(--muted, #666)", marginBottom: 10 }}>
-              Write it as it comes; Claude sorts it into the right category.
-            </div>
-          )}
+          <div style={{ fontSize: 12, color: "var(--muted, #666)", marginBottom: 10 }}>
+            Write it as it comes; Claude sorts it into the right category.
+          </div>
           <textarea
             ref={area}
             value={text}

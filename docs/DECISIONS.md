@@ -339,3 +339,26 @@ remain.
   The only differences are laws where a body is listed as RTPO, which are excluded on purpose (D-29).
   One checker (SASTEK, MID) has no product type: its only line is "EU type-examination", a procedure,
   not a product family.
+- **D-39 — Only NANDO's scope tables are read (2026-11-27).**
+  - **Found by:** the builder's hand spot-check. On #7 (Universal Sertifikasyon, PPE), NANDO's page has
+    a third table, "Procedures sub-contracted to other bodies". The crawler read every table on the
+    page, so those procedure names were saved as if they were product lines. The independent 50-body
+    re-read (D-38) read every table too, so it could not catch this.
+  - **Fix:** the crawler now reads only the tables headed "Notified items" and "Horizontal technical
+    competence", and logs the heading of every table it skips.
+    - 39 notifications held procedure-like lines and were re-read: 39 page loads, and the only table
+      skipped was the sub-contracting one.
+    - Most of them lost 1–6 rows that were procedures, not products.
+    - 3 gained lines. On these pages the sub-contracting table had rendered before the products
+      table, so the first pass saved only procedures:
+      - SASTEK (MID): 1 → 8 lines; it now has 2 product types, and its score went from 37 to 54.
+        D-38's note that SASTEK has no product type was this bug.
+      - Kiwa Belgelendirme (MID): 1 → 8 lines, now 2 product types.
+      - OETI (PPE): 3 → 16 lines, now adds Respiratory protection.
+    - No checker lost a product type. The findings did not change. The upper end of the market range
+      moved by €1M (€589M → €588M).
+  - **Guard:** `tic check` fails if any saved notification has procedure-like lines and was not read
+    from the scope tables only ("Scope lines read from NANDO's scope tables only"), with a unit test.
+  - **Builder spot-check:** bodies 1–10 checked against NANDO page prints on 2026-11-27. All match
+    after this fix. #4's first print was taken before NANDO filled its table, which takes about 3
+    seconds; the second print matches.

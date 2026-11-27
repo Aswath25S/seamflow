@@ -160,7 +160,8 @@ def check() -> None:
     _print_legislations(rows)
     m = ds.meta["counts"]
     typer.echo(f"\nTotals: {m['checkers']} checkers · {m['groups']} groups · {m['productTypes']} product types")
-    results = checks_mod.dataset_checks(ds, seeds) + checks_mod.copy_checks(ds) + [checks_mod.completeness_check(rows)]
+    results = checks_mod.dataset_checks(ds, seeds) + checks_mod.copy_checks(ds) + [checks_mod.completeness_check(rows),
+                                                                                  checks_mod.scope_tables_check(RAW_DIR / "nando")]
     if any(WEB_DATA_DIR.glob("*.json")):
         results += checks_mod.file_checks()
         results.append(checks_mod.csv_matches_json(ds))

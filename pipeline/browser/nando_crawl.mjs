@@ -87,13 +87,34 @@ const itemRows = async (medical = false) => {
     prev = n;
     await page.waitForTimeout(1500);
   }
+  // Only the scope tables. Pages can also carry "Procedures sub-contracted to other bodies", whose
+  // rows are procedures, not products (DECISIONS D-39). Each table sits under its own <h4>.
+  const tables = await page.$$eval("table", (ts) => ts.map((t) => {
+    const hs = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")]
+      .filter((h) => h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return {
+      heading: hs.length ? hs[hs.length - 1].innerText.replace(/\s+/g, " ").trim() : "",
+      rows: [...t.querySelectorAll("tbody tr")].map((tr) => ({
+        first: tr.querySelector("td")?.innerText.replace(/\s+/g, " ").trim() ?? "",
+        colspan: !!tr.querySelector("td[colspan]"),
+      })),
+    };
+  }));
   const items = [];
-  for (const r of await tableRows()) {
-    if (r.colspan || !r.cells[0]) continue;
-    if (!items.includes(r.cells[0])) items.push(r.cells[0]);
+  for (const t of tables) {
+    if (!ITEM_TABLES.has(t.heading)) { otherTables.add(t.heading || "(no heading)"); continue; }
+    for (const r of t.rows) {
+      if (r.colspan || !r.first) continue;
+      if (!items.includes(r.first)) items.push(r.first);
+    }
   }
   return items;
 };
+const ITEM_TABLES = new Set(["Notified items", "Horizontal technical competence"]);
+const otherTables = new Set();
+// Lines that look like procedure names: possibly read from a sub-contracting table before D-39.
+const PROCEDURE_LIKE = /^(EU[ -]?type[ -]?examination|(Conformity|Quality assurance|Supervised|Internal production|Full quality|Unit verification|Product verification|Approval of|Acknowledgement|Assessment of|Re-?assessment|Verification|Production quality|Product quality|EU-type|Module [A-H]|Design examination|Testing|Periodic|Intermediate|Exceptional|Initial inspection|Type examination)\b)/i;
+const needsTableReread = (n) => n.url && !n.itemTables && n.items.some((i) => PROCEDURE_LIKE.test(i.trim()));
 const isMedical = (legName) => /2017\/74[56]/.test(legName);
 // A notification that looks incompletely read: no lines, or a medical page missing one of its two tables.
 const incomplete = (n) => {
@@ -235,7 +256,7 @@ for (const b of bodies.values()) {
       continue;
     }
     const items = await itemRows(isMedical(leg.name));
-    notifications.push({ legislation: leg.name, legislationId: leg.id, url, items });
+    notifications.push({ legislation: leg.name, legislationId: leg.id, url, items, itemTables: true });
     covered.push(leg.id);
     if (leg !== wanted[wanted.length - 1]) await go(listUrl);
   }
@@ -253,7 +274,7 @@ for (const b of bodies.values()) {
   if (!prev) continue;
   let changed = false;
   for (const n of prev.notifications) {
-    if (!incomplete(n) || n.rechecked2) continue;
+    if (!((incomplete(n) && !n.rechecked2) || needsTableReread(n))) continue;
     if (!n.url) {
       // first pass did not find the law on the body page; look again, waiting for the rows
       await go(prev.listUrl);
@@ -267,15 +288,18 @@ for (const b of bodies.values()) {
     } else {
       await go(n.url);
     }
+    const before = n.items.length;
     n.items = await itemRows(isMedical(n.legislation));
-    console.log(`  ${prev.name}: ${n.legislation.slice(0, 30)} -> ${n.items.length} lines`);
+    console.log(`  ${prev.name}: ${n.legislation.slice(0, 30)} -> ${n.items.length} lines (was ${before})`);
     n.rechecked2 = today; // read with the stable wait; what's left is NANDO's own answer
+    n.itemTables = true; // read from the scope tables only (D-39)
     changed = true;
     refilled++;
   }
   if (changed) save(file, prev);
 }
 if (refilled) console.log(`refill: ${refilled} notifications re-read`);
+if (otherTables.size) console.log(`tables skipped (not scope tables): ${[...otherTables].join(" | ")}`);
 
 console.log(`Done. ${bodies.size} bodies in scope, ${done} read this run, ${loads} page loads.`);
 await browser.close();

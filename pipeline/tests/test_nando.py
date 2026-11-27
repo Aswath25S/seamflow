@@ -115,3 +115,16 @@ def test_spot_check_keeps_ticks() -> None:
     first = spot_check_markdown(items, "2026-11-26").replace("## 1. [ ] A Body", "## 1. [x] A Body")
     again = spot_check_markdown(items, "2026-11-27", ticked_names(first))
     assert "## 1. [x] A Body" in again and "## 2. [ ] B Body" in again
+
+
+def test_scope_tables_check_flags_sub_contracting_rows(tmp_path) -> None:
+    import json
+
+    from tic.checks import scope_tables_check
+
+    n = {"legislation": "Regulation (EU) 2016/425 PPE", "url": "https://example.org/n/1",
+         "items": ["Equipment providing head protection", "EU type-examination"]}
+    (tmp_path / "scope_A.json").write_text(json.dumps({"nb": "0001", "notifications": [n]}))
+    assert scope_tables_check(tmp_path)[1] is False
+    (tmp_path / "scope_A.json").write_text(json.dumps({"nb": "0001", "notifications": [{**n, "itemTables": True}]}))
+    assert scope_tables_check(tmp_path)[1] is True

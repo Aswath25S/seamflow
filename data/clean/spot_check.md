@@ -46,7 +46,7 @@ Tick the box when it matches. If not, note what differs.
 - Laws, each with its NANDO page:
   - 2014/34/EU: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/1028103?organizationVersion=11
 
-## 6. [ ] TAM CERT Magyarország Vizsgáló és Tanúsító Kft.
+## 6. [x] TAM CERT Magyarország Vizsgáló és Tanúsító Kft.
 
 - NB 2102 · HU · energy
 - Product types (2): Pressure equipment & assemblies; Simple pressure vessels
@@ -54,28 +54,28 @@ Tick the box when it matches. If not, note what differs.
   - 2014/29/EU: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/313682?organizationVersion=11
   - 2014/68/EU: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/1025167?organizationVersion=11
 
-## 7. [ ] Universal Sertifikasyon Uygunluk Değerlendirme A.Ş.
+## 7. [x] Universal Sertifikasyon Uygunluk Değerlendirme A.Ş.
 
 - NB 2163 · TR · other_regulated
 - Product types (3): Respiratory protection; Head, eye, face & hearing protection; Protective clothing, gloves, footwear & other PPE
 - Laws, each with its NANDO page:
   - 2016/425: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/1018308?organizationVersion=8
 
-## 8. [ ] BULGARIAN INSTITUTE OF METROLOGY
+## 8. [x] BULGARIAN INSTITUTE OF METROLOGY
 
 - NB 1957 · BG · other_regulated
 - Product types (2): Utility meters (water, gas, heat, electricity); Weighing, fuel & liquid meters, taximeters & other instruments
 - Laws, each with its NANDO page:
   - 2014/32/EU: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/1024850?organizationVersion=4
 
-## 9. [ ] STC Germany GmbH
+## 9. [x] STC Germany GmbH
 
 - NB 2522 · DE · electrical
 - Product types (2): Radio devices: safety, EMC & spectrum use; Radio devices: other essential requirements
 - Laws, each with its NANDO page:
   - 2014/53/EU: https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies/notifications/1007562?organizationVersion=3
 
-## 10. [ ] ISTRABENZ PLINI d.o.o.
+## 10. [x] ISTRABENZ PLINI d.o.o.
 
 - NB 2565 · SI · energy
 - Product types (1): Gas cylinders & cartridges

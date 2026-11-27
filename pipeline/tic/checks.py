@@ -85,6 +85,27 @@ def ticked_names(previous: str) -> set[str]:
     return {m.group(1).strip() for m in _TICKED.finditer(previous)}
 
 
+PROCEDURE_LIKE = re.compile(
+    r"^(EU[ -]?type[ -]?examination|(Conformity|Quality assurance|Supervised|Internal production|Full quality|"
+    r"Unit verification|Product verification|Approval of|Acknowledgement|Assessment of|Re-?assessment|Verification|"
+    r"Production quality|Product quality|EU-type|Module [A-H]|Design examination|Testing|Periodic|Intermediate|"
+    r"Exceptional|Initial inspection|Type examination)\b)", re.I)
+
+
+def scope_tables_check(cache_dir: Path) -> Check:
+    """No saved notification may still hold lines from NANDO's sub-contracting table (DECISIONS D-39).
+
+    A notification with procedure-like lines must have been read from the scope tables only.
+    """
+    bad = []
+    for f in sorted(cache_dir.glob("scope_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for n in d.get("notifications", []):
+            if n.get("url") and not n.get("itemTables") and any(PROCEDURE_LIKE.match(i.strip()) for i in n.get("items") or []):
+                bad.append(f"{d.get('nb') or d.get('orgRef')} {n['legislation'][:20]}")
+    return ("Scope lines read from NANDO's scope tables only", not bad, ", ".join(bad[:8]))
+
+
 def spot_check_markdown(items: list[dict[str, Any]], snapshot: str, ticked: set[str] = frozenset()) -> str:
     out = ["# Spot-check: 15 checkers against NANDO", "",
            f"Data snapshot {snapshot}. Written by `tic check`; the same 15 every run, and ticks are kept.", "",

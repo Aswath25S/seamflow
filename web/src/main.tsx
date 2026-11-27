@@ -12,3 +12,8 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+// Builder feedback mode: dev server only, never in the production build (DECISIONS D-41).
+if (import.meta.env.DEV) {
+  void import("./dev/Feedback").then(({ mountFeedback }) => mountFeedback());
+}

@@ -52,6 +52,9 @@ These need a person and are not done:
   (`BUILDER_EMAIL`, `BUILDER_LINKEDIN`; copy `.env.example`); a row with no value is hidden.
 - **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
   `noindex` header is included.
+- **Giving feedback:** run `cd web && npm run dev` (add `-- --host` to use your phone on the same Wi-Fi).
+  Press **Feedback** (bottom right), click the part of the page you mean, pick a kind and write the note.
+  Notes go to `feedback/FEEDBACK.md`; tell Claude "feedback ready". Replies appear under **Notes**.
 - **Checks only a person can do:**
   - ~~Tick the 15-body spot-check~~: done 2026-11-27. All 15 in [data/clean/spot_check.md](data/clean/spot_check.md)
     match NANDO, after the crawler fixes it led to (DECISIONS D-39, D-40).

@@ -396,3 +396,23 @@ remain.
       product types.
   - **Builder spot-check complete:** all 15 bodies checked against NANDO page prints on 2026-11-27,
     and all match after D-39 and D-40.
+- **D-41: builder feedback mode, dev server only (2026-11-27).** The builder asked for a way to give
+  directed feedback over several iterations.
+  - **How it works:**
+    - On `npm run dev` only, a "Feedback" button sits bottom-right. Press it, click any part of the page
+      and write a note; it has a kind (Bug, Wrong data, Copy, Design, Idea, Question).
+    - The note records:
+      - the section and nearest heading;
+      - the element's text and a CSS selector;
+      - the page URL, which holds the filters;
+      - viewport, theme and scroll position.
+    - A Vite dev-server endpoint (`/__feedback`) writes notes to `feedback/notes.json` and
+      `feedback/FEEDBACK.md`. Claude answers in each note's `reply` field and sets `status: done`, and
+      the "Notes" panel shows the replies.
+  - **SPEC fit:**
+    - The endpoint is `apply: "serve"` and the UI is loaded behind `import.meta.env.DEV`.
+    - The production build contains none of it; this was checked in `dist`.
+    - The deployed site stays static, with no storage, cookies or calls.
+    - The UI uses inline styles, so no CSS leaks into the site.
+    - It hides itself under automation (`navigator.webdriver`), so tests and screenshots are unchanged.
+    - `feedback/` is git-ignored: the notes are the builder's own working notes.

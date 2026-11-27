@@ -1,0 +1,99 @@
+// Builder feedback store (DECISIONS D-41). Dev-only: used by the Vite dev server plugin and by
+// `npm run feedback:md`. Notes live in <repo>/feedback/ (git-ignored) and never ship with the site.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "feedback");
+const JSON_FILE = join(DIR, "notes.json");
+const MD_FILE = join(DIR, "FEEDBACK.md");
+
+export const KINDS = ["Bug", "Wrong data", "Copy", "Design", "Idea", "Question"];
+
+export function load() {
+  if (!existsSync(JSON_FILE)) return [];
+  return JSON.parse(readFileSync(JSON_FILE, "utf8"));
+}
+
+function save(notes) {
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(JSON_FILE, JSON.stringify(notes, null, 2) + "\n");
+  writeFileSync(MD_FILE, render(notes));
+}
+
+const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s || "");
+
+/** Validate and store one note from the browser. Returns the stored note. */
+export function add(input) {
+  const note = String(input.note ?? "").trim();
+  if (!note) throw new Error("empty note");
+  const notes = load();
+  const n = notes.reduce((m, x) => Math.max(m, Number(String(x.id).slice(2)) || 0), 0) + 1;
+  const t = input.target ?? null;
+  const stored = {
+    id: `F-${String(n).padStart(3, "0")}`,
+    created: new Date().toISOString(),
+    status: "open",
+    kind: KINDS.includes(input.kind) ? input.kind : "Idea",
+    note: clip(note, 4000),
+    page: {
+      url: clip(String(input.page?.url ?? ""), 500),
+      viewport: clip(String(input.page?.viewport ?? ""), 40),
+      theme: clip(String(input.page?.theme ?? ""), 20),
+      scrollY: Number(input.page?.scrollY) || 0,
+    },
+    target: t && {
+      section: clip(String(t.section ?? ""), 80),
+      heading: clip(String(t.heading ?? ""), 160),
+      selector: clip(String(t.selector ?? ""), 400),
+      text: clip(String(t.text ?? ""), 300),
+      rect: t.rect ?? null,
+    },
+    reply: "",
+  };
+  notes.push(stored);
+  save(notes);
+  return stored;
+}
+
+/** Rewrite FEEDBACK.md from notes.json (run after editing statuses or replies by hand). */
+export function rerender() {
+  save(load());
+}
+
+export function render(notes) {
+  const open = notes.filter((x) => x.status !== "done");
+  const done = notes.filter((x) => x.status === "done");
+  const one = (x) => {
+    const where = x.target
+      ? `${x.target.section || "page"}${x.target.heading ? ` › "${x.target.heading}"` : ""}`
+      : "whole page";
+    return [
+      `## ${x.id} · ${x.kind} · ${x.status}`,
+      "",
+      ...x.note.split("\n").map((l) => `> ${l}`),
+      "",
+      `- **Where:** ${where}`,
+      ...(x.target?.text ? [`- **Element text:** "${x.target.text.replace(/\s+/g, " ")}"`] : []),
+      ...(x.target?.selector ? [`- **Selector:** \`${x.target.selector}\``] : []),
+      `- **Page:** \`${x.page.url}\` · ${x.page.viewport} · ${x.page.theme}`,
+      `- **Written:** ${x.created.slice(0, 16).replace("T", " ")} UTC`,
+      ...(x.reply ? [`- **Reply:** ${x.reply}`] : []),
+      "",
+    ].join("\n");
+  };
+  return [
+    "# Feedback inbox",
+    "",
+    `${open.length} open · ${done.length} done. Written by the dev server from notes.json; edit that file, not this one.`,
+    "",
+    ...(open.length ? ["# Open", "", ...open.map(one)] : []),
+    ...(done.length ? ["# Done", "", ...done.map(one)] : []),
+  ].join("\n");
+}
+
+// `node web/feedback/store.mjs` re-renders FEEDBACK.md.
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  rerender();
+  console.log(`Rendered ${MD_FILE} (${load().length} notes).`);
+}

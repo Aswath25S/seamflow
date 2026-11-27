@@ -22,3 +22,6 @@ web/*.tsbuildinfo
 
 # full-page screenshots are large and regenerable (npm run screenshots)
 docs/screenshots/*-full.png
+
+# builder feedback notes from the dev server (DECISIONS D-41)
+/feedback/

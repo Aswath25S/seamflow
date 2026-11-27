@@ -1,4 +1,4 @@
-// Sections 1–3: Hero, Key numbers, How to read this.
+// Overview page (D-42): Hero, Key numbers, How to read this, Start with an industry.
 import { useRef } from "react";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
@@ -8,7 +8,8 @@ import type { Range } from "../types";
 import { ConnectedPanels } from "../components/ConnectedPanels";
 import { InfoTip, Term } from "../components/InfoTip";
 import { GradientTile } from "../components/misc";
-import { Accent, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
+import { Accent, DepthTag, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
+import { sortIndustries } from "./Explorer";
 import { StatCell, StatStrip } from "../components/StatStrip";
 import { UiCardCode, UiCardList, UiCardStatus } from "../components/UiCard";
 
@@ -20,10 +21,10 @@ export function marketTotal(core: CoreData): Range {
 
 // ---------- 1. Hero ----------
 const TWO_MINUTES = [
-  { href: "#explore", n: "04", label: "Every industry, product type and checker" },
-  { href: "#pain", n: "05", label: "Where the pain is: queues and crowding" },
-  { href: "#groups", n: "06", label: "The biggest group-wide platform deals" },
-  { href: "#targets", n: "07", label: "Who to call first, and what to ask" },
+  { href: "/explore", n: "01", label: "Every industry, product type and checker" },
+  { href: "/where-to-sell#pain", n: "02", label: "Where the pain is: queues and crowding" },
+  { href: "/where-to-sell#groups", n: "03", label: "The biggest group-wide platform deals" },
+  { href: "/where-to-sell#targets", n: "04", label: "Who to call first, and what to ask" },
 ];
 
 export function Hero({ core }: { core: CoreData }) {
@@ -42,10 +43,10 @@ export function Hero({ core }: { core: CoreData }) {
               registers, with the numbers behind where to sell next.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center [&>*+*]:-mt-px sm:[&>*+*]:mt-0 sm:[&>*+*]:-ml-px">
-              <LinkButton href="#explore" variant="primary">
+              <LinkButton href="/explore" variant="primary">
                 Explore the map
               </LinkButton>
-              <LinkButton href="#method" variant="secondary">
+              <LinkButton href="/method" variant="secondary">
                 How this was built
               </LinkButton>
             </div>
@@ -98,7 +99,7 @@ export function KeyNumbers({ core }: { core: CoreData }) {
   const total = marketTotal(core);
   const mid = eurParts(total.mid);
   const tip = (text: string, estimate = false) => (
-    <InfoTip dark source={estimate ? { label: "Assumptions (Method §6)", url: "#m-market" } : src} date={date} label={`About: ${text}`} align="right">
+    <InfoTip dark source={estimate ? { label: "Assumptions (Method §6)", url: "/method#m-market" } : src} date={date} label={`About: ${text}`} align="right">
       {text}
     </InfoTip>
   );
@@ -113,7 +114,7 @@ export function KeyNumbers({ core }: { core: CoreData }) {
           note={<>Counted from official registers on {formatDate(date)}. Estimates are labelled.</>}
         />
         <StatStrip cols={5}>
-          <StatCell index="01" value={meta.counts.checkers} title="Approved checkers" body={<>Organisations <em>found in the registers</em> for the industries on this page.</>} info={tip("Checkers with at least one active notification or accreditation in scope, counted from the registers.")} />
+          <StatCell index="01" value={meta.counts.checkers} title="Approved checkers" body={<>Organisations <em>found in the registers</em> for the industries in this map.</>} info={tip("Checkers with at least one active notification or accreditation in scope, counted from the registers.")} />
           <StatCell alt index="02" value={meta.counts.productTypes} title="Product types" body={<>Official scope codes <em>translated into plain English</em>.</>} info={tip("Product families checkers are approved for, grouped from official scope codes (at most 12 per industry).")} />
           <StatCell index="03" value={meta.counts.groups} title="Parent groups" body={<>Owners behind the checkers: <em>one deal can cover many</em>.</>} info={tip("Companies owning one or more checkers. Independent checkers count as their own group.")} />
           <StatCell alt index="04" value={meta.counts.industries} title="Industries covered" body={<>With counts today; <em>three more</em> marked as next step.</>} info={tip("Industries with FULL DETAIL or COUNT ONLY data. NEXT STEP industries have no numbers.")} />
@@ -126,7 +127,7 @@ export function KeyNumbers({ core }: { core: CoreData }) {
             estimate
             range={formatRange(total)}
             title="Market estimate, per year"
-            body={<>Reviewers × price, <em>from labelled assumptions</em> you can change below.</>}
+            body={<>Reviewers × price, <em>from labelled assumptions</em> you can change on the <a href="/market" className="underline underline-offset-2 hover:text-white">Market page</a>.</>}
             info={tip("Estimate: Σ checkers × experts per size band × price per expert per year. Mid shown; low–high underneath.", true)}
           />
         </StatStrip>
@@ -249,6 +250,42 @@ export function HowToRead({ core }: { core: CoreData }) {
           ; type says whether a checker belongs to a <span className="text-white">global group</span>, a{" "}
           <span className="text-white">regional</span> group or is a <span className="text-white">specialist</span>.
         </p>
+      </div>
+    </Section>
+  );
+}
+
+// ---------- 4. Start with an industry (D-42) ----------
+// The explorer has its own page now; one click here opens an industry there, so any checker is still
+// three clicks from the landing page (SPEC 1: industry → product type → checker).
+export function IndustryLinks({ core }: { core: CoreData }) {
+  const inds = sortIndustries(core.industries);
+  return (
+    <Section id="industries" label="Start with an industry">
+      <div className="container-x section-y">
+        <SectionHeader
+          eyebrow="Start with an industry"
+          title="Open an industry, **then a product type, then a checker**"
+          note={<>Each opens the explorer. Next-step industries show what data is still needed.</>}
+        />
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line list-none m-0 p-0">
+          {inds.map((i) => (
+            <li key={i.id} className="bg-white">
+              <a href={`/explore?industry=${i.id}`} className="group flex flex-col h-full p-5 lg:p-6 hover:bg-surface ease transition-colors">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="text-ink text-[18px] lg:text-[20px] leading-snug group-hover:text-accent-strong ease transition-colors">{i.name}</span>
+                  <span aria-hidden="true" className="text-muted group-hover:text-ink">
+                    ↗
+                  </span>
+                </span>
+                <span className="mt-auto pt-5 flex items-center justify-between gap-3">
+                  <DepthTag depth={i.depth} />
+                  <span className="t-mono !text-[13px] text-muted">{i.nCheckers != null ? `${formatInt(i.nCheckers)} checkers` : "—"}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

@@ -421,3 +421,30 @@ remain.
     Notes on a clicked element keep the picker.
   - **No category picker at all (builder request, 2026-11-27).** Notes on a clicked element are also
     saved as "Unsorted", and Claude sorts every note.
+- **D-42: five pages instead of one long page (builder feedback F-001, 2026-11-27).** This changes
+  SPEC §4 ("Routing: none. One page") and §8; both now point here. The builder asked for "the right
+  balance between number of pages and the content in each page".
+  - **Pages:**
+
+    | Page | Sections |
+    |---|---|
+    | Overview `/` | hero with the four findings, key numbers, how to read this, start with an industry |
+    | Explore `/explore` | explorer |
+    | Where to sell `/where-to-sell` | pain, platform deals, who to call first |
+    | Market `/market` | market model, charts |
+    | Method `/method` | method, open questions, about |
+
+    Each page ends with a link to the next one. The footer and disclaimer appear on every page.
+  - **The 2-minute requirement still holds:**
+    - The Overview carries all four findings.
+    - The new "Start with an industry" strip opens the explorer on that industry, so any checker is
+      still three clicks from the landing page: industry → product type → checker. This is
+      e2e-tested.
+  - **How it works:**
+    - Still fully static, with no router library. `lib/route.ts` maps section ids to pages and sends
+      internal links through `history.pushState`.
+    - Old one-page links (`/?industry=x#explore`, `/#method`, `/?group=…`) are redirected to the page
+      that now holds them.
+    - Findings' deep links point at pages (`/explore?industry=…`).
+    - `vercel.json` rewrites the four paths to `index.html`.
+    - Copy that said "below" or "on this page" now names the page.

@@ -52,7 +52,7 @@ export function Pain({ core }: { core: CoreData }) {
             <>
               Thresholds: ≤ {a.capacity_pain_max_checkers} checkers = capacity pain; ≥ {a.competition_pain_min_checkers} = competition pain.
               Change them in the{" "}
-              <a href="#m-pain" className="underline underline-offset-2 hover:text-white">
+              <a href="/method#m-pain" className="underline underline-offset-2 hover:text-white">
                 market model notes
               </a>
               .
@@ -66,7 +66,7 @@ export function Pain({ core }: { core: CoreData }) {
               <div key={col.type} className={cx("p-6 lg:p-10 flex flex-col", ci === 1 && "border-t lg:border-t-0 lg:border-l border-dark-line")}>
                 <div className="flex items-center gap-3">
                   <PainTag pain={col.type} dark />
-                  <InfoTip dark label={`About ${c.title.toLowerCase()}`} source={{ label: "Thresholds (Method §4)", url: "#m-pain" }} date={core.meta.snapshotDate}>
+                  <InfoTip dark label={`About ${c.title.toLowerCase()}`} source={{ label: "Thresholds (Method §4)", url: "/method#m-pain" }} date={core.meta.snapshotDate}>
                     {col.type === "capacity"
                       ? `Product types with ${a.capacity_pain_max_checkers} or fewer approved checkers.`
                       : `Product types with ${a.competition_pain_min_checkers} or more approved checkers.`}
@@ -174,7 +174,7 @@ export function PlatformDeals({ core }: { core: CoreData }) {
         />
         <dl className="grid grid-cols-1 md:grid-cols-3 border border-line m-0 mb-10">
           {[
-            { k: "Groups spanning 3+ industries", v: formatInt(n3), tip: "Parent groups with checkers in three or more industries on this page." },
+            { k: "Groups spanning 3+ industries", v: formatInt(n3), tip: "Parent groups with checkers in three or more industries in this map." },
             { k: "Groups in 5+ countries", v: formatInt(n5), tip: "Parent groups with checkers in five or more countries." },
             {
               k: "Largest platform deal",
@@ -263,7 +263,7 @@ function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; cor
       </div>
       {best && (
         <LinkButton
-          href="#explore"
+          href="/explore"
           onClick={(e) => {
             e.preventDefault();
             const ind = best.industryIds[0];
@@ -364,7 +364,7 @@ export function Targets({ core }: { core: CoreData }) {
         <p className="mt-6 text-[14px] text-muted prose-measure">
           Customer names aren't public, so some of these may already be customers. This list is a starting point, not a verdict.
           Seamflow's pipeline data would sharpen it in minutes.{" "}
-          <a href="#m-score" className="underline underline-offset-2">
+          <a href="/method#m-score" className="underline underline-offset-2">
             How the score works
           </a>
           .

@@ -1,5 +1,6 @@
 // URL is the only state store (SPEC 12): no localStorage, no cookies.
 import { useCallback, useSyncExternalStore } from "react";
+import { navigate, pageForId } from "./route";
 
 export const URL_KEYS = [
   "industry",
@@ -58,9 +59,11 @@ function snapshot(): UrlState {
 function subscribe(cb: () => void): () => void {
   window.addEventListener(EVENT, cb);
   window.addEventListener("popstate", cb);
+  window.addEventListener("routechange", cb); // a page link can carry new query params
   return () => {
     window.removeEventListener(EVENT, cb);
     window.removeEventListener("popstate", cb);
+    window.removeEventListener("routechange", cb);
   };
 }
 
@@ -77,5 +80,12 @@ export function useUrlState(): [UrlState, (patch: UrlPatch) => void] {
 }
 
 export function scrollToId(id: string): void {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  // The section is on another page (D-42): go there, keeping the URL state; the App scrolls to it.
+  const page = pageForId(id);
+  if (page) navigate(`${page}${window.location.search}#${id}`);
 }

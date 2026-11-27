@@ -70,7 +70,7 @@ export function InfoTip({ children, source, date, label = "More information", da
           {(source || date) && (
             <span className={cx("block mt-3 pt-3 border-t text-[12px]", dark ? "border-dark-line text-dark-muted" : "border-line text-muted")}>
               {source && (
-                <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:no-underline">
+                <a href={source.url} {...(/^https?:/.test(source.url) ? { target: "_blank", rel: "noreferrer" } : {})} className="underline underline-offset-2 hover:no-underline">
                   {source.label}
                 </a>
               )}

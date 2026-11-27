@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import aboutJson from "../content/about.json";
 import type { CoreData } from "../lib/data";
-import { useHeavyWhenNear, useData } from "../lib/data";
+import { useHeavyWhenNear } from "../lib/data";
 import { eurParts, formatDate, formatEur, formatInt, formatPct, formatRange, DEPTH_LABEL, LEGAL_LABEL } from "../lib/format";
 import { applySliders, marketModel, platformDeal, presetSliders, SLIDER_BOUNDS, type Preset, type SliderState } from "../lib/market";
 import { setUrl, useUrlState } from "../lib/url";
@@ -68,7 +68,7 @@ export function Market({ core }: { core: CoreData }) {
         title={title}
         body={body}
         info={
-          <InfoTip dark label={`About: ${title}`} source={{ label: "Market model (Method §6)", url: "#m-market" }} date={core.meta.snapshotDate} align="right">
+          <InfoTip dark label={`About: ${title}`} source={{ label: "Market model (Method §6)", url: "/method#m-market" }} date={core.meta.snapshotDate} align="right">
             Estimate built from the assumptions on this page. Mid shown; low–high underneath.
           </InfoTip>
         }
@@ -168,7 +168,7 @@ export function Market({ core }: { core: CoreData }) {
           <p className="t-mono !text-[12px] text-dark-muted">
             value = Σ checkers × experts[size band] × price · slice = top 2 industries × 3-yr share
           </p>
-          <a href="#m-market" className="t-eyebrow !text-[12px] text-accent hover:text-white">
+          <a href="/method#m-market" className="t-eyebrow !text-[12px] text-accent hover:text-white">
             See full method ↓
           </a>
         </div>
@@ -588,7 +588,6 @@ interface About {
 
 export function AboutSection() {
   const about = aboutJson as About;
-  const { core } = useData();
   return (
     <Section id="about" label="About">
       <div className="container-x">
@@ -623,7 +622,6 @@ export function AboutSection() {
           </div>
         </div>
       </div>
-      <Footer snapshot={core?.meta.snapshotDate} />
     </Section>
   );
 }
@@ -641,7 +639,7 @@ export function Footer({ snapshot }: { snapshot?: string }) {
             <p className="t-eyebrow !text-[11px] mb-3">Sources</p>
             <p>
               Official public registers. Full list in{" "}
-              <a href="#m-sources" className="underline underline-offset-2 hover:text-ink">
+              <a href="/method#m-sources" className="underline underline-offset-2 hover:text-ink">
                 Method
               </a>
               .

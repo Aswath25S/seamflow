@@ -13,9 +13,9 @@ Spec: [SPEC.md](SPEC.md). Decisions and gaps: [docs/DECISIONS.md](docs/DECISIONS
 ## Run it
 
 ```sh
-# web
-cd web && npm install
-npm run dev            # http://localhost:5173
+# web: run from the repo root (each script forwards to web/; running inside web/ also works)
+npm install            # installs web/ dependencies
+npm run dev            # http://localhost:5173 (add `-- --host` to open it on your phone)
 npm test               # unit tests (market model, Python parity, search, URL state)
 npm run e2e            # Playwright smoke tests at 375 px and 1440 px
 npm run screenshots    # writes docs/screenshots/
@@ -52,7 +52,7 @@ These need a person and are not done:
   (`BUILDER_EMAIL`, `BUILDER_LINKEDIN`; copy `.env.example`); a row with no value is hidden.
 - **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
   `noindex` header is included.
-- **Giving feedback:** run `cd web && npm run dev` (add `-- --host` to use your phone on the same Wi-Fi).
+- **Giving feedback:** run `npm run dev` from the repo root (add `-- --host` to use your phone on the same Wi-Fi).
   Press **Feedback** (bottom right), click the part of the page you mean, pick a kind and write the note.
   Notes go to `feedback/FEEDBACK.md`; tell Claude "feedback ready". Replies appear under **Notes**.
 - **Checks only a person can do:**

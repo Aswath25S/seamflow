@@ -92,8 +92,35 @@ export function render(notes) {
   ].join("\n");
 }
 
-// `node web/feedback/store.mjs` re-renders FEEDBACK.md.
+/** Close a note with a short reply saying what changed. */
+export function resolve(id, reply) {
+  const notes = load();
+  const n = notes.find((x) => x.id === id);
+  if (!n) throw new Error(`no note ${id}`);
+  if (!String(reply ?? "").trim()) throw new Error("a reply saying what changed is required");
+  n.status = "done";
+  n.reply = String(reply).trim();
+  n.resolved = new Date().toISOString();
+  save(notes);
+  return n;
+}
+
+// CLI:
+//   node web/feedback/store.mjs                 re-render FEEDBACK.md
+//   node web/feedback/store.mjs open            list open notes; exit 1 if there are any
+//   node web/feedback/store.mjs done F-001 "…"  close a note with a reply
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  rerender();
-  console.log(`Rendered ${MD_FILE} (${load().length} notes).`);
+  const [cmd, id, ...rest] = process.argv.slice(2);
+  if (cmd === "open") {
+    const open = load().filter((x) => x.status !== "done");
+    for (const x of open) console.log(`${x.id} · ${x.kind} · ${x.target?.section || "page"} · ${x.note.split("\n")[0].slice(0, 100)}`);
+    console.log(`${open.length} open note(s).`);
+    process.exit(open.length ? 1 : 0);
+  } else if (cmd === "done") {
+    const n = resolve(id, rest.join(" "));
+    console.log(`${n.id} done.`);
+  } else {
+    rerender();
+    console.log(`Rendered ${MD_FILE} (${load().length} notes).`);
+  }
 }

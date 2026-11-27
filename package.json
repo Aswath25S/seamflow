@@ -13,6 +13,8 @@
     "screenshots": "npm --prefix web run screenshots",
     "og": "npm --prefix web run og",
     "mock": "npm --prefix web run mock",
-    "feedback:md": "npm --prefix web run feedback:md"
+    "feedback:md": "npm --prefix web run feedback:md",
+    "feedback:open": "npm --prefix web run feedback:open",
+    "feedback:done": "npm --prefix web run feedback:done --"
   }
 }

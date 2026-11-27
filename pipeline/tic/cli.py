@@ -170,7 +170,8 @@ def check() -> None:
     if ds.checkers:
         items = checks_mod.spot_check(ds, rows=rows)
         out = CLEAN_DIR / "spot_check.md"
-        out.write_text(checks_mod.spot_check_markdown(items, ds.snapshot), encoding="utf-8")
+        ticked = checks_mod.ticked_names(out.read_text(encoding="utf-8")) if out.exists() else set()
+        out.write_text(checks_mod.spot_check_markdown(items, ds.snapshot, ticked), encoding="utf-8")
         typer.echo(f"\nSpot-check these 15 against NANDO (fixed sample; details in {out.relative_to(REPO_ROOT)})")
         for i, s in enumerate(items, 1):
             typer.echo(f"  {i:>2}. [ ] {s['name']} · NB {s['nb']} · {s['country']} · {s['industries']} · "

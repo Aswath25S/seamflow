@@ -51,15 +51,15 @@ def spot_check(ds: Dataset, n: int = 15, seed: int = 20261126,
         return hashlib.sha256(f"{seed}:{c['name']}".encode()).hexdigest()
 
     pt_name = {p["id"]: p["name"] for p in ds.product_types}
-    laws: dict[str, set[str]] = {}
+    laws: dict[str, dict[str, str]] = {}  # nb -> {law: NANDO notification url}
     for r in rows or []:
         if r.nb_number:
-            laws.setdefault(r.nb_number, set()).add(r.legislation_code)
+            laws.setdefault(r.nb_number, {}).setdefault(r.legislation_code, r.source_url)
     sample = sorted(ds.checkers, key=key)[:n]
     return [{"name": c["name"], "nb": c["nbNumber"] or "—", "country": c["country"],
              "industries": ", ".join(c["industryIds"]), "product_types": str(len(c["productTypeIds"])),
              "product_type_names": [pt_name.get(p, p) for p in c["productTypeIds"]],
-             "laws": sorted(laws.get(c["nbNumber"] or "", set())),
+             "laws": dict(sorted(laws.get(c["nbNumber"] or "", {}).items())),
              "url": c["sourceUrl"]} for c in sample]
 
 
@@ -77,20 +77,30 @@ def completeness_check(rows: list[NandoRow]) -> Check:
     return ("Medical notifications read in full (both NANDO tables)", not bad, ", ".join(bad[:8]))
 
 
-def spot_check_markdown(items: list[dict[str, Any]], snapshot: str) -> str:
+_TICKED = re.compile(r"^## \d+\. \[[xX]\] (.+)$", re.M)
+
+
+def ticked_names(previous: str) -> set[str]:
+    """Bodies already ticked in an earlier spot_check.md, so a rerun keeps the builder's ticks."""
+    return {m.group(1).strip() for m in _TICKED.finditer(previous)}
+
+
+def spot_check_markdown(items: list[dict[str, Any]], snapshot: str, ticked: set[str] = frozenset()) -> str:
     out = ["# Spot-check: 15 checkers against NANDO", "",
-           f"Data snapshot {snapshot}. Written by `tic check`; the same 15 every run.", "",
-           "For each body, open the NANDO link and check that:",
-           "- the name, NB number and country are the same;",
-           "- the laws listed are the ones NANDO shows for the body as a notified body (\"NB\");",
-           "- NANDO's \"Notified items\" fit the product types listed here.", "",
+           f"Data snapshot {snapshot}. Written by `tic check`; the same 15 every run, and ticks are kept.", "",
+           "For each body, open each law's NANDO link (one page per law) and check that:",
+           "- the name, NB number and country at the top of the page are the same as here;",
+           "- the page is about that law, and the body is a notified body (\"NB\") under it;",
+           "- the product lines in NANDO's tables fit the product types listed here.", "",
+           "NANDO fills its tables a few seconds after the page opens: wait for the rows before reading or printing.", "",
            "Tick the box when it matches. If not, note what differs.", ""]
     for i, s in enumerate(items, 1):
-        out += [f"## {i}. [ ] {s['name']}", "",
+        box = "x" if s["name"] in ticked else " "
+        out += [f"## {i}. [{box}] {s['name']}", "",
                 f"- NB {s['nb']} · {s['country']} · {s['industries']}",
-                f"- Laws: {', '.join(s['laws']) or '—'}",
                 f"- Product types ({s['product_types']}): {'; '.join(s['product_type_names']) or '—'}",
-                f"- NANDO: {s['url']}", ""]
+                "- Laws, each with its NANDO page:",
+                *[f"  - {law}: {url}" for law, url in s['laws'].items()], ""]
     return "\n".join(out)
 
 

@@ -105,3 +105,13 @@ def test_completeness_check_flags_a_missing_medical_table() -> None:
     assert completeness_check(full)[1] is True
     ok, detail = completeness_check(full + half)[1:]
     assert ok is False and "NB 0002 2017/745" in detail
+
+
+def test_spot_check_keeps_ticks() -> None:
+    from tic.checks import spot_check_markdown, ticked_names
+
+    items = [{"name": n, "nb": "0001", "country": "DE", "industries": "x", "product_types": "1",
+              "product_type_names": ["T"], "laws": {"2014/32/EU": "https://example.org/n/1"}} for n in ("A Body", "B Body")]
+    first = spot_check_markdown(items, "2026-11-26").replace("## 1. [ ] A Body", "## 1. [x] A Body")
+    again = spot_check_markdown(items, "2026-11-27", ticked_names(first))
+    assert "## 1. [x] A Body" in again and "## 2. [ ] B Body" in again

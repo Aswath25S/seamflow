@@ -74,9 +74,15 @@ def test_seed_product_type_map_loads() -> None:
     assert all(pt.codes or pt.prefixes or pt.patterns or pt.id in fallback_only for pt in seeds.product_types)
     assert seeds.scope_fallback["2014/68/EU"] == "en_pressure_equipment"
     pts = {pt.id: pt for pt in seeds.product_types}
-    assert match("", "electrical", seeds.product_types, "- Category 2 equipment", "2014/34/EU").id == "elec_atex_unstated"
+    # sub-lines carry their heading (D-40), so gas vs dust comes from it
+    assert match("", "electrical", seeds.product_types, "Group II gas non-electrical: - Protective systems", "2014/34/EU").id == "elec_atex_gas"
+    assert match("", "electrical", seeds.product_types, "Group II dust electrical: - Category 2 equipment", "2014/34/EU").id == "elec_atex_dust"
     assert match("", "electrical", seeds.product_types, "- Category M1 equipment", "2014/34/EU").id == "elec_atex_mining"
-    assert "elec_atex_gas" in pts["elec_atex_unstated"].unless_any_of
+    assert "elec_atex_unstated" not in pts
+    # a Group II category line with no heading on the page is not guessed
+    from tic.transform.product_types import ignored
+    assert ignored("", "- Category 2 equipment", "2014/34/EU", seeds.ignore_scope)
+    assert not ignored("", "Group II gas electrical: - Components", "2014/34/EU", seeds.ignore_scope)
     # pattern-based types are limited to their own law, so keywords can't leak across laws
     assert all(pt.legislations for pt in seeds.product_types if pt.patterns)
 

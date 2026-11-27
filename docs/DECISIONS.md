@@ -360,5 +360,39 @@ remain.
   - **Guard:** `tic check` fails if any saved notification has procedure-like lines and was not read
     from the scope tables only ("Scope lines read from NANDO's scope tables only"), with a unit test.
   - **Builder spot-check:** bodies 1–10 checked against NANDO page prints on 2026-11-27. All match
-    after this fix. #4's first print was taken before NANDO filled its table, which takes about 3
+    after this fix; 11–15 see D-40. #4's first print was taken before NANDO filled its table, which takes about 3
     seconds; the second print matches.
+- **D-40 — Open the NB row, and keep sub-line headings (2026-11-27).** Found by the builder's hand
+  spot-check (#11 VVUU, #14 TÜV Italia). Two crawler bugs:
+  - **Wrong role opened.**
+    - 46 bodies are listed under PED as both RTPO and NB. The crawler clicked the first row, which
+      for TÜV Italia was the RTPO notification.
+    - It now opens the NB row when there is one, and records which role it opened (`rowType`).
+    - All 46 PED notifications were re-opened from the body page and are now NB.
+    - TÜV Italia's NB page also says "ALL", so its product types are unchanged; only its link changes.
+  - **Sub-line headings lost.**
+    - ATEX, GAR and Lifts pages put lines such as "- Protective systems" or "- Category 2 equipment"
+      under a full-width heading row ("Group II gas non-electrical:"). The crawler skipped heading
+      rows, so gas vs dust was lost.
+    - VVUU's only ATEX line was "- Protective systems", which was ignored, so VVUU showed no ATEX
+      product type.
+    - Sub-lines are now saved with their heading ("Group II gas non-electrical: - Protective
+      systems") and map by it.
+    - 69 notifications were re-read. Together with the PED re-opens, that was 115 notifications in
+      161 page loads.
+  - **Effect:**
+    - 25 checkers changed. 23 move from "Explosion-proof equipment: gas or dust (not stated which)"
+      to their real gas and/or dust types; VVUU gains gas and dust. No checker lost a real product
+      type.
+  - **"Not stated which" type removed.**
+    - After the fix, only one body (SGS North America, 3015) still has Group II category lines with
+      no heading. It lists them alone, so NANDO doesn't say gas or dust.
+    - That leftover type became a 1-checker "Tightest bottleneck", a data gap rather than a market
+      fact. So the type is removed and those three lines are ignored, not guessed.
+    - SGS North America keeps its mining type from its M1/M2 lines.
+    - 43 product types (electrical 7). The bottleneck finding is again self-learning machinery
+      (3 checkers).
+    - Market mid €164M → €167M (range €44.2M–€596M), because the corrected checkers hold more
+      product types.
+  - **Builder spot-check complete:** all 15 bodies checked against NANDO page prints on 2026-11-27,
+    and all match after D-39 and D-40.

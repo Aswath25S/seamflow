@@ -21,7 +21,7 @@ ignore:
   - {legislations: ["2017/745"], prefixes: ["MDT", "MDS"], why: "MDR horizontal codes: manufacturing technologies (MDT) and device characteristics such as sterile or with medicinal substances (MDS); almost every body holds them, so they don't separate product families."}
   - {legislations: ["2017/746"], prefixes: ["IVT", "IVP", "IVD"], why: "IVDR horizontal codes: manufacturing technologies (IVT) and scientific know-how (IVP, IVD)."}
   - {legislations: ["2017/746"], prefixes: ["IVS 1004", "IVS 1005", "IVS 1006", "IVS 1007", "IVS 1010"], why: "IVDR device characteristics (tissue-derived, sterile, calibrators, control materials, software-controlled): horizontal, like MDR's MDS codes."}
-  - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(components|protective systems|safety devices)"], why: "ATEX sub-lines (category lines map: M1/M2 to mining, 1-3 to gas or dust)."}
+  - {legislations: ["2014/34/EU"], patterns: ["^-\\s*(components|protective systems|safety devices)", "^-\\s*category [123] equipment$"], why: "ATEX sub-lines with no Group heading on the page (D-40). Lines under a heading are saved as 'Group II gas …: - …' and map by the heading. A Group II category with no heading doesn't say gas or dust, so it isn't guessed; M1/M2 lines still map to mining."}
   - {legislations: ["2014/34/EU"], patterns: ["\\(module [a-z0-9]+\\)$"], why: "ATEX conformity-assessment procedures (modules B to G), not product families."}
   - {legislations: ["2010/35/EU"], patterns: ["^(conformity assessment activities|exceptional checks|intermediate inspections|periodic inspections|reassessment of conformity)$"], why: "TPED inspection activities, not product families."}
   - {patterns: ["^(EU )?type[- ]examination$", "^all$", "^-$"], why: "Procedure names or placeholders, not products."}
@@ -81,10 +81,6 @@ product_types:
      patterns: ["group ii gas", "\\bgas\\b"]}
   - {id: elec_atex_dust, industry_id: electrical, name: "Explosion-proof equipment: dust atmospheres", legal_basis: ATEX, legislations: ["2014/34/EU"],
      patterns: ["group ii dust", "\\bdust\\b"]}
-  # 26 ATEX notifications list "- Category 1/2/3 equipment" (Group II) with no gas/dust heading. We don't
-  # guess which; a checker that also has an explicit gas or dust type doesn't get this one.
-  - {id: elec_atex_unstated, industry_id: electrical, name: "Explosion-proof equipment: gas or dust (not stated which)", legal_basis: ATEX, legislations: ["2014/34/EU"],
-     patterns: ["^-\\s*category [123]\\b"], unless_any_of: [elec_atex_gas, elec_atex_dust]}
 
   # ---------- energy: 7 ----------
   - {id: en_pressure_equipment, industry_id: energy, name: Pressure equipment & assemblies, legal_basis: PED, legislations: ["2014/68/EU"],

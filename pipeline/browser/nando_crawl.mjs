@@ -100,12 +100,17 @@ const itemRows = async (medical = false) => {
       })),
     };
   }));
+  // Sub-lines ("- Protective systems", "- Category 2 equipment") sit under a full-width heading row
+  // ("Group II gas non-electrical:"). Keep the heading with the line, or gas vs dust is lost (D-40).
   const items = [];
   for (const t of tables) {
     if (!ITEM_TABLES.has(t.heading)) { otherTables.add(t.heading || "(no heading)"); continue; }
+    let heading = "";
     for (const r of t.rows) {
-      if (r.colspan || !r.first) continue;
-      if (!items.includes(r.first)) items.push(r.first);
+      if (r.colspan) { heading = r.first.replace(/^[-\s]+/, ""); continue; }
+      if (!r.first) continue;
+      const line = /^-/.test(r.first) && heading ? `${heading} ${r.first}` : r.first;
+      if (!items.includes(line)) items.push(line);
     }
   }
   return items;
@@ -115,6 +120,8 @@ const otherTables = new Set();
 // Lines that look like procedure names: possibly read from a sub-contracting table before D-39.
 const PROCEDURE_LIKE = /^(EU[ -]?type[ -]?examination|(Conformity|Quality assurance|Supervised|Internal production|Full quality|Unit verification|Product verification|Approval of|Acknowledgement|Assessment of|Re-?assessment|Verification|Production quality|Product quality|EU-type|Module [A-H]|Design examination|Testing|Periodic|Intermediate|Exceptional|Initial inspection|Type examination)\b)/i;
 const needsTableReread = (n) => n.url && !n.itemTables && n.items.some((i) => PROCEDURE_LIKE.test(i.trim()));
+// Read before D-40: sub-lines saved without their heading.
+const needsHeadings = (n) => n.url && !n.headings && n.items.some((i) => /^-/.test(i.trim()));
 const isMedical = (legName) => /2017\/74[56]/.test(legName);
 // A notification that looks incompletely read: no lines, or a medical page missing one of its two tables.
 const incomplete = (n) => {
@@ -125,7 +132,19 @@ const incomplete = (n) => {
   return false;
 };
 
-const lawCell = (leg) => page.locator("table tbody td").getByText(leg.name, { exact: false }).first();
+// A body can be listed under one law more than once, e.g. as RTPO and as NB under PED. Open the NB
+// row when there is one (DECISIONS D-40); otherwise the first row for the law.
+let lastRowType = null; // body type of the row lawCell picked
+const lawCell = async (leg) => {
+  const any = page.locator("table tbody td").getByText(leg.name, { exact: false });
+  await any.first().waitFor({ timeout: 15_000 }).catch(() => {}); // the body page renders its rows late
+  const nbRow = page.locator("table tbody tr")
+    .filter({ has: page.locator("td:first-child", { hasText: /^\s*NB\s*$/ }) })
+    .filter({ hasText: leg.name });
+  if ((await nbRow.count()) > 0) { lastRowType = "NB"; return nbRow.first().locator("td").getByText(leg.name, { exact: false }).first(); }
+  lastRowType = (await any.count()) ? "other" : null;
+  return any.first();
+};
 
 const firstHref = () => page.$eval("table tbody tr a", (a) => a.getAttribute("href")).catch(() => null);
 
@@ -241,8 +260,7 @@ for (const b of bodies.values()) {
   const notifications = [];
   const covered = [];
   for (const leg of wanted) {
-    const text = lawCell(leg);
-    await text.waitFor({ timeout: 15_000 }).catch(() => {}); // the body page renders its rows late
+    const text = await lawCell(leg);
     if ((await text.count()) === 0) {
       notifications.push({ legislation: leg.name, legislationId: leg.id, url: null, items: [], note: "not listed on the body page" });
       covered.push(leg.id);
@@ -255,8 +273,9 @@ for (const b of bodies.values()) {
       await go(listUrl);
       continue;
     }
+    const rowType = lastRowType;
     const items = await itemRows(isMedical(leg.name));
-    notifications.push({ legislation: leg.name, legislationId: leg.id, url, items, itemTables: true });
+    notifications.push({ legislation: leg.name, legislationId: leg.id, url, items, itemTables: true, headings: true, rowType });
     covered.push(leg.id);
     if (leg !== wanted[wanted.length - 1]) await go(listUrl);
   }
@@ -267,6 +286,13 @@ for (const b of bodies.values()) {
 }
 
 // ---------- 4. refill: notifications saved with no lines (read before the table rendered) ----------
+// Body/law pairs where NANDO lists the body under more than one role (e.g. RTPO and NB under PED).
+const multiRole = new Set();
+for (const t of targets) {
+  const leg = legFor(t.code);
+  const list = leg && load(`bodies_${leg.id}.json`);
+  for (const b of list?.bodies ?? []) if (b.types.length > 1 && b.types.includes("NB")) multiRole.add(`${b.orgRef}|${leg.id}`);
+}
 let refilled = 0;
 for (const b of bodies.values()) {
   const file = `scope_${safe(b.orgRef)}.json`;
@@ -274,16 +300,17 @@ for (const b of bodies.values()) {
   if (!prev) continue;
   let changed = false;
   for (const n of prev.notifications) {
-    if (!((incomplete(n) && !n.rechecked2) || needsTableReread(n))) continue;
-    if (!n.url) {
-      // first pass did not find the law on the body page; look again, waiting for the rows
+    const reopen = !n.url || (multiRole.has(`${b.orgRef}|${n.legislationId}`) && !n.rowType);
+    if (!((incomplete(n) && !n.rechecked2) || needsTableReread(n) || needsHeadings(n) || reopen)) continue;
+    if (reopen) {
+      // open the law from the body page: not found on the first pass, or listed under more roles than NB (D-40)
       await go(prev.listUrl);
-      const text = lawCell(legs.find((l) => l.id === n.legislationId));
-      await text.waitFor({ timeout: 15_000 }).catch(() => {});
+      const text = await lawCell(legs.find((l) => l.id === n.legislationId));
       if ((await text.count()) === 0) { n.rechecked2 = today; changed = true; console.log(`  ${prev.name}: ${n.legislation} still not listed`); continue; }
       try { await click(text); } catch (e) { console.log(`  ${prev.name}: could not click ${n.legislation} (${e.message.split("\n")[0]})`); continue; }
       if (!/\/notifications\/\d+/.test(page.url())) { console.log(`  ${prev.name}: ${n.legislation} did not open`); continue; }
       n.url = page.url();
+      n.rowType = lastRowType;
       delete n.note;
     } else {
       await go(n.url);
@@ -293,6 +320,7 @@ for (const b of bodies.values()) {
     console.log(`  ${prev.name}: ${n.legislation.slice(0, 30)} -> ${n.items.length} lines (was ${before})`);
     n.rechecked2 = today; // read with the stable wait; what's left is NANDO's own answer
     n.itemTables = true; // read from the scope tables only (D-39)
+    n.headings = true; // sub-lines carry their heading (D-40)
     changed = true;
     refilled++;
   }

@@ -416,3 +416,6 @@ remain.
     - The UI uses inline styles, so no CSS leaks into the site.
     - It hides itself under automation (`navigator.webdriver`), so tests and screenshots are unchanged.
     - `feedback/` is git-ignored: the notes are the builder's own working notes.
+  - **Whole-page notes have no category picker (builder request, 2026-11-27).** They are saved as
+    "Unsorted", and Claude gives each one a category from what it says (`npm run feedback:kind`).
+    Notes on a clicked element keep the picker.

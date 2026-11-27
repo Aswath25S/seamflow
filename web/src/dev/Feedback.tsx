@@ -172,7 +172,8 @@ function FeedbackTool() {
       const r = await fetch("/__feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, note: text, target, page: pageInfo() }),
+        // whole-page notes have no kind: Claude sorts them (feedback:kind)
+        body: JSON.stringify({ kind: target ? kind : null, note: text, target, page: pageInfo() }),
       });
       const body = await r.json();
       if (!r.ok) throw new Error(body.error ?? r.statusText);
@@ -237,13 +238,19 @@ function FeedbackTool() {
               <div style={{ marginTop: 4, color: "var(--ink-2, #333)" }}>“{target.text.slice(0, 140)}”</div>
             </div>
           )}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
-            {KINDS.map((k) => (
-              <button key={k} type="button" aria-pressed={kind === k} style={{ ...btn(kind === k), minHeight: 30, padding: "4px 10px" }} onClick={() => setKind(k)}>
-                {k}
-              </button>
-            ))}
-          </div>
+          {target ? (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+              {KINDS.map((k) => (
+                <button key={k} type="button" aria-pressed={kind === k} style={{ ...btn(kind === k), minHeight: 30, padding: "4px 10px" }} onClick={() => setKind(k)}>
+                  {k}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div style={{ fontSize: 12, color: "var(--muted, #666)", marginBottom: 10 }}>
+              Write it as it comes; Claude sorts it into the right category.
+            </div>
+          )}
           <textarea
             ref={area}
             value={text}

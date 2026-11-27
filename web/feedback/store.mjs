@@ -9,6 +9,7 @@ const JSON_FILE = join(DIR, "notes.json");
 const MD_FILE = join(DIR, "FEEDBACK.md");
 
 export const KINDS = ["Bug", "Wrong data", "Copy", "Design", "Idea", "Question"];
+export const UNSORTED = "Unsorted";
 
 export function load() {
   if (!existsSync(JSON_FILE)) return [];
@@ -34,7 +35,8 @@ export function add(input) {
     id: `F-${String(n).padStart(3, "0")}`,
     created: new Date().toISOString(),
     status: "open",
-    kind: KINDS.includes(input.kind) ? input.kind : "Idea",
+    // Whole-page notes come without a kind; Claude sorts them (`kind` command below).
+    kind: KINDS.includes(input.kind) ? input.kind : UNSORTED,
     note: clip(note, 4000),
     page: {
       url: clip(String(input.page?.url ?? ""), 500),
@@ -105,13 +107,28 @@ export function resolve(id, reply) {
   return n;
 }
 
+/** Give a note its category (whole-page notes arrive Unsorted). */
+export function setKind(id, kind) {
+  if (!KINDS.includes(kind)) throw new Error(`kind must be one of: ${KINDS.join(", ")}`);
+  const notes = load();
+  const n = notes.find((x) => x.id === id);
+  if (!n) throw new Error(`no note ${id}`);
+  n.kind = kind;
+  save(notes);
+  return n;
+}
+
 // CLI:
 //   node web/feedback/store.mjs                 re-render FEEDBACK.md
 //   node web/feedback/store.mjs open            list open notes; exit 1 if there are any
+//   node web/feedback/store.mjs kind F-001 Copy set a note's category
 //   node web/feedback/store.mjs done F-001 "…"  close a note with a reply
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [cmd, id, ...rest] = process.argv.slice(2);
-  if (cmd === "open") {
+  if (cmd === "kind") {
+    const n = setKind(id, rest.join(" "));
+    console.log(`${n.id} is ${n.kind}.`);
+  } else if (cmd === "open") {
     const open = load().filter((x) => x.status !== "done");
     for (const x of open) console.log(`${x.id} · ${x.kind} · ${x.target?.section || "page"} · ${x.note.split("\n")[0].slice(0, 100)}`);
     console.log(`${open.length} open note(s).`);

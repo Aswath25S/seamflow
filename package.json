@@ -15,6 +15,7 @@
     "mock": "npm --prefix web run mock",
     "feedback:md": "npm --prefix web run feedback:md",
     "feedback:open": "npm --prefix web run feedback:open",
-    "feedback:done": "npm --prefix web run feedback:done --"
+    "feedback:done": "npm --prefix web run feedback:done --",
+    "feedback:kind": "npm --prefix web run feedback:kind --"
   }
 }

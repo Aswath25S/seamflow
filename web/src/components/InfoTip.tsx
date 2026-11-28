@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { formatDate } from "../lib/format";
 import { GLOSSARY, type GlossaryKey } from "../lib/glossary";
+import { usePresence } from "./motion";
 import { cx } from "./primitives";
 
 export interface InfoTipProps {
@@ -15,6 +16,7 @@ export interface InfoTipProps {
 
 export function InfoTip({ children, source, date, label = "More information", dark, align = "left" }: InfoTipProps) {
   const [open, setOpen] = useState(false);
+  const tip = usePresence(open, 220);
   const id = useId();
   const wrap = useRef<HTMLSpanElement>(null);
 
@@ -56,12 +58,13 @@ export function InfoTip({ children, source, date, label = "More information", da
       >
         ⓘ
       </button>
-      {open && (
+      {tip.mounted && (
         <span
           role="tooltip"
           id={id}
+          data-shown={tip.shown || undefined}
           className={cx(
-            "absolute z-40 top-full mt-2 w-[min(300px,calc(100vw-40px))] p-4 text-left text-[14px] leading-snug normal-case tracking-normal font-normal shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
+            "pop absolute z-40 top-full mt-2 w-[min(300px,calc(100vw-40px))] p-4 text-left text-[14px] leading-snug normal-case tracking-normal font-normal shadow-[0_8px_30px_rgba(0,0,0,0.12)]",
             align === "right" ? "right-0" : "left-0",
             dark ? "bg-dark-card text-[#d4d4d8] border border-dark-line" : "bg-white text-ink-2 border border-line",
           )}

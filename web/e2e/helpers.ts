@@ -1,12 +1,14 @@
 import type { Page } from "@playwright/test";
 
-// The site's pages and the sections on each (D-42; mirrors src/lib/route.ts).
+// The site's pages and the sections on each (D-43; mirrors src/lib/route.ts).
 export const PAGES: { path: string; sections: string[] }[] = [
   { path: "/", sections: ["top", "numbers", "how", "industries"] },
-  { path: "/explore", sections: ["explore"] },
-  { path: "/where-to-sell", sections: ["pain", "groups", "targets"] },
+  { path: "/checkers", sections: ["explore"] },
+  { path: "/pain", sections: ["pain"] },
+  { path: "/targets", sections: ["targets", "groups"] },
   { path: "/market", sections: ["market", "charts"] },
-  { path: "/method", sections: ["method", "questions", "about"] },
+  { path: "/method", sections: ["method", "questions"] },
+  { path: "/about", sections: ["about"] },
 ];
 export const SECTIONS = PAGES.flatMap((p) => p.sections);
 

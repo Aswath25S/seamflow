@@ -8,7 +8,7 @@ test("capture screenshots", async ({ page }, info) => {
   let n = 0;
   for (const p of PAGES) {
     await loadPage(page, p.path);
-    await page.addStyleTag({ content: "header{position:static !important}" });
+    await page.addStyleTag({ content: ".site-nav{position:static !important}" });
     const name = p.path === "/" ? "overview" : p.path.slice(1);
     await page.screenshot({ path: `${OUT}/${tag}-page-${name}-full.png`, fullPage: true });
     for (const id of p.sections) {
@@ -19,8 +19,8 @@ test("capture screenshots", async ({ page }, info) => {
     }
   }
   // Explorer opened three levels deep.
-  await page.goto("/explore?industry=medical");
-  await page.addStyleTag({ content: "header{position:static !important}" });
+  await page.goto("/checkers?industry=medical");
+  await page.addStyleTag({ content: ".site-nav{position:static !important}" });
   await page.locator("#ind-panel-medical").getByRole("button", { name: /View checkers/ }).filter({ hasNotText: /(^|[^0-9])0 checkers/ }).first().click();
   await page.locator("#ind-panel-medical li button[aria-expanded]").first().click();
   await page.locator("#explore").screenshot({ path: `${OUT}/${tag}-explore-open.png` });

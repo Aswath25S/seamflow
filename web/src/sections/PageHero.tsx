@@ -1,0 +1,88 @@
+// Every page after the Overview opens with the same block, as in the builder's hyphenate project
+// (feedback F-002, F-008; DECISIONS D-43): the page name as a tag, a headline that states a finding
+// computed from the data (never a generic title), one line of context and the snapshot.
+import aboutJson from "../content/about.json";
+import type { CoreData } from "../lib/data";
+import { formatDate, formatEur, formatInt } from "../lib/format";
+import { pageFor } from "../lib/route";
+import { Accent } from "../components/primitives";
+import { TOP_TARGETS } from "./Middle";
+import { marketTotal } from "./Top";
+
+type Head = { title: string; intro: string };
+
+function plural(n: number, one: string, many: string) {
+  return n === 1 ? one : many;
+}
+
+export function pageHead(path: string, core: CoreData): Head | null {
+  const { meta, productTypes, assumptions } = core;
+  const capMax = assumptions.capacity_pain_max_checkers;
+  const compMin = assumptions.competition_pain_min_checkers;
+  switch (path) {
+    case "/checkers": {
+      const withData = core.industries.filter((i) => i.depth !== "next").length;
+      return {
+        title: `**${formatInt(meta.counts.checkers)} approved checkers** in ${withData} industries, down to the product type`,
+        intro: "Open an industry, then a product type, then a checker. Each checker comes with a target score, the reasons behind it and the questions to ask.",
+      };
+    }
+    case "/pain": {
+      const cap = productTypes.filter((p) => p.painType === "capacity").length;
+      const comp = productTypes.filter((p) => p.painType === "competition").length;
+      return {
+        title: `${cap} product ${plural(cap, "type has", "types have")} ${capMax} or fewer approved checkers; **${comp} have ${compMin} or more**`,
+        intro: "Few checkers means queues: capacity pain. Many checkers chasing the same manufacturers means competition pain. Both are reasons to review faster.",
+      };
+    }
+    case "/targets":
+      return {
+        title: `**${TOP_TARGETS} checkers to call first**, and the groups where one deal covers many`,
+        intro: `Ranked from ${formatInt(meta.counts.checkers)} checkers and ${formatInt(meta.counts.groups)} parent groups, each with the reasons and the first-call questions.`,
+      };
+    case "/market": {
+      const total = marketTotal(core);
+      return {
+        title: `About **${formatEur(total.mid)} a year**, between ${formatEur(total.low)} and ${formatEur(total.high)}`,
+        intro: "An estimate, not a count: approved checkers × reviewers per checker × price per reviewer. Every assumption is labelled and you can change it here.",
+      };
+    }
+    case "/method":
+      return {
+        title: `Every number comes from **${meta.sources.length} public sources** or a labelled assumption`,
+        intro: "Where the data comes from, how it was turned into product types, groups and scores, and what it can't tell you yet.",
+      };
+    case "/about": {
+      const about = aboutJson as { name: string; role: string };
+      return {
+        title: `Built by ${about.name} for the **${about.role}** role at Seamflow`,
+        intro: "Why this map exists, and how to get in touch.",
+      };
+    }
+    default:
+      return null;
+  }
+}
+
+export function PageHero({ path, core }: { path: string; core: CoreData }) {
+  const head = pageHead(path, core);
+  if (!head) return null;
+  const page = pageFor(path);
+  return (
+    <section aria-labelledby="page-title" className="bg-bg border-b border-line">
+      <div className="container-x">
+        <div className="border-x border-line px-5 lg:px-10 pt-14 lg:pt-20 pb-12 lg:pb-16">
+          <span className="inline-flex items-center h-7 px-3 bg-accent-soft text-accent-strong t-eyebrow !text-[12px]">{page.label}</span>
+          <h1 id="page-title" className="t-page mt-6 max-w-[22ch]">
+            <Accent text={head.title} />
+          </h1>
+          <p className="mt-6 text-[17px] lg:text-[18px] leading-relaxed text-ink-2 prose-measure">{head.intro}</p>
+          <p className="mt-6 t-mono !text-[12px] text-muted uppercase tracking-[0.08em]">
+            Snapshot {formatDate(core.meta.snapshotDate)} · Official public registers · Estimates labelled
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+

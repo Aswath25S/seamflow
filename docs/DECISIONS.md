@@ -448,3 +448,52 @@ remain.
     - Findings' deep links point at pages (`/explore?industry=…`).
     - `vercel.json` rewrites the four paths to `index.html`.
     - Copy that said "below" or "on this page" now names the page.
+- **D-43: seven pages and a floating black nav, modelled on the builder's other projects (feedback
+  F-002, F-007, F-008, 2026-11-28).** Replaces D-42's five pages. The builder pointed to hyphenate
+  (main reference), forus, neosigma and sunday, which a read-only survey summarised.
+  - **Pages:** Overview `/`, Checkers `/checkers`, Pain `/pain`, Targets `/targets`, Market
+    `/market`, Method `/method`, About `/about`.
+    - Like hyphenate (Overview, Leads, Gaps, Roles & Savings, Method, About), with one short noun per
+      page and Method and About last, plus our explorer.
+    - Targets holds "who to call first" and the platform deals; Pain stands alone, like hyphenate's
+      Gaps.
+    - `/explore` and `/where-to-sell` still work: they redirect, and an anchor such as
+      `/where-to-sell#pain` picks the right page.
+  - **Page headline:** every page after the Overview opens with the same block, as in all four
+    references:
+    - the page name as a tag;
+    - a headline that states a finding computed from the data, never a generic title (hyphenate's
+      rule), e.g. "1 product type has 5 or fewer approved checkers; 35 have 20 or more";
+    - one line of context and the snapshot line.
+
+    The Targets headline and the list share one constant (15).
+  - **Nav (F-007: white bar on a white first section):**
+    - It is now a floating black bar, inset from the edges with a shadow: hyphenate's floating card
+      in sunday's black.
+    - The current page is a filled accent tag, as in hyphenate.
+    - Download CSV is the only button; About is a page in the nav.
+  - **Page cross-fade:** page changes cross-fade (View Transitions: 160 ms out, 300 ms in) while the
+    nav stays still, as in forus, neosigma and sunday. Off under reduced motion.
+- **D-44: finding cards, spacing, title size and motion (feedback F-003 to F-006, F-009, 2026-11-28).**
+  - **F-003, finding cards:** the four cards used one gradient each and looked the same. Each now
+    shows a small picture drawn from its own numbers:
+    - market estimate per industry, with the biggest highlighted;
+    - 3 of 240 seats filled for the bottleneck (orange, capacity);
+    - 227 of 240 for the most crowded (blue, competition);
+    - a hub with the group's 10 checkers.
+
+    The pictures are decorative (aria-hidden), because the headline states the number.
+  - **F-004, missing space:** there is now space between the hero's findings row and the black
+    Key numbers section.
+  - **F-005, title size:** the hero title is one step smaller: 40/54/68 px, down from 44/64/88 px.
+  - **F-006, F-009, abrupt open and close:** every dropdown now opens and closes with one shared
+    animation (grid rows 0fr → 1fr plus opacity, 320 ms, as in all four reference projects). That
+    covers:
+    - explorer industries and checkers;
+    - targets;
+    - "Why this score?";
+    - open questions.
+
+    Closing panels keep their content while they fold, and content swapped in the explorer fades in.
+    Tooltips, search results, the group side panel and the mobile menu fade or slide in and out.
+    Reduced motion turns all of it off.

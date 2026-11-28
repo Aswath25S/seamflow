@@ -1,17 +1,29 @@
-// Pages (DECISIONS D-42). The site is split into five pages, chosen with the builder (feedback F-001).
+// Pages (DECISIONS D-42, D-43). The site is split into pages, chosen with the builder (feedback F-001, F-002, F-008).
 // Still fully static: Vercel rewrites these paths to index.html, and the dev/preview servers do the same.
-// Each section keeps its id, so `#targets` from anywhere opens /where-to-sell#targets.
+// Each section keeps its id, so `#groups` from anywhere opens /targets#groups.
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 export type PageDef = { path: string; label: string; blurb: string; sections: string[] };
 
+// Seven pages, modelled on the builder's hyphenate project (feedback F-002, F-008; DECISIONS D-43):
+// one short noun per page, Method and About last.
 export const PAGES: PageDef[] = [
   { path: "/", label: "Overview", blurb: "What this is, the four findings and the key numbers", sections: ["top", "numbers", "how", "industries"] },
-  { path: "/explore", label: "Explore", blurb: "Every industry, product type and checker", sections: ["explore"] },
-  { path: "/where-to-sell", label: "Where to sell", blurb: "Where the pain is, the biggest platform deals and who to call first", sections: ["pain", "groups", "targets"] },
-  { path: "/market", label: "Market", blurb: "Market size by industry, with assumptions you can change, and charts", sections: ["market", "charts"] },
-  { path: "/method", label: "Method", blurb: "Sources, method, limits, open questions and about", sections: ["method", "questions", "about"] },
+  { path: "/checkers", label: "Checkers", blurb: "Every industry, product type and approved checker", sections: ["explore"] },
+  { path: "/pain", label: "Pain", blurb: "Where checkers are scarce, and where they crowd", sections: ["pain"] },
+  { path: "/targets", label: "Targets", blurb: "Who to call first, and the biggest group-wide deals", sections: ["targets", "groups"] },
+  { path: "/market", label: "Market", blurb: "Market size by industry, with assumptions you can change", sections: ["market", "charts"] },
+  { path: "/method", label: "Method", blurb: "Sources, method, limits and open questions", sections: ["method", "questions"] },
+  { path: "/about", label: "About", blurb: "Who built this, and why", sections: ["about"] },
 ];
+
+/** Paths used by earlier versions of the site, kept working (D-42 → D-43). */
+const OLD_PATHS: Record<string, string> = { "/explore": "/checkers", "/where-to-sell": "/targets" };
+export function oldPathTarget(pathname: string): string | null {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return OLD_PATHS[p] ?? null;
+}
 
 export const SITE_TITLE = "TIC Market Map";
 
@@ -50,7 +62,7 @@ export function usePath(): string {
   return useSyncExternalStore(subscribe, () => normalisePath(window.location.pathname), () => "/");
 }
 
-/** Go to an internal URL ("/explore?industry=x#explore"). The App scrolls to the hash, or to the top. */
+/** Go to an internal URL ("/checkers?industry=x"). The App scrolls to the hash, or to the top. */
 export function navigate(to: string, { replace = false }: { replace?: boolean } = {}): void {
   const url = new URL(to, window.location.href);
   const next = `${url.pathname}${url.search}${url.hash}`;
@@ -58,15 +70,23 @@ export function navigate(to: string, { replace = false }: { replace?: boolean } 
     window.dispatchEvent(new Event(EVENT));
     return;
   }
-  if (replace) history.replaceState(null, "", next);
-  else history.pushState(null, "", next);
-  window.dispatchEvent(new Event(EVENT));
+  const pageChanges = normalisePath(url.pathname) !== normalisePath(window.location.pathname);
+  const go = () => {
+    if (replace) history.replaceState(null, "", next);
+    else history.pushState(null, "", next);
+    flushSync(() => window.dispatchEvent(new Event(EVENT)));
+  };
+  // Page changes cross-fade (feedback F-002/F-008, as in the builder's other projects); the nav stays still.
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (pageChanges && !replace && doc.startViewTransition && !reduce) doc.startViewTransition(go);
+  else go();
 }
 
 /**
  * Where an in-page link should go, or null to let the browser handle it.
- * "#targets" → "/where-to-sell?…#targets" when that section is on another page;
- * "?industry=x#explore" and "/explore?…" → that page.
+ * "#groups" → "/targets?…#groups" when that section is on another page;
+ * "?industry=x#explore" → "/checkers?industry=x#explore"; old paths ("/explore?…") → their new page.
  */
 export function resolveHref(href: string, loc: { pathname: string; search: string } = window.location): string | null {
   if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//")) return null; // external, mailto:, …
@@ -83,7 +103,10 @@ export function resolveHref(href: string, loc: { pathname: string; search: strin
   if (href.startsWith("/")) {
     const path = href.split(/[?#]/)[0];
     if (path.startsWith("/data/") || path.includes(".")) return null; // files: CSV, JSON, images
-    return href;
+    const moved = oldPathTarget(path);
+    if (!moved) return href;
+    const hash = href.includes("#") ? href.slice(href.indexOf("#") + 1) : "";
+    return ((hash && pageForId(hash)) || moved) + href.slice(path.length);
   }
   return null;
 }

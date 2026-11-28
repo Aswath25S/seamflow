@@ -1,5 +1,6 @@
 // Sections 5–7: Where the pain is, Platform deals, Who to call first.
 import { useMemo, useRef, useState } from "react";
+import { Collapse } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
 import { countryName, formatInt, formatRange, groupLabel, SIZE_LABEL, TYPE_LABEL } from "../lib/format";
@@ -16,6 +17,9 @@ function openInExplorer(industry: string, product?: string | null, checker?: str
   setUrl({ industry, product: product ?? null, checker: checker ?? null, group: null });
   scrollToId("explore");
 }
+
+/** How many checkers the Targets list shows (also used in the Targets page headline). */
+export const TOP_TARGETS = 15;
 
 // ---------- 5. Where the pain is ----------
 const PAIN_COPY: Record<Exclude<PainType, "none">, { title: string; copy: string; post: { label: string; url: string } }> = {
@@ -263,7 +267,7 @@ function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; cor
       </div>
       {best && (
         <LinkButton
-          href="/explore"
+          href="/checkers"
           onClick={(e) => {
             e.preventDefault();
             const ind = best.industryIds[0];
@@ -296,7 +300,7 @@ export function Targets({ core }: { core: CoreData }) {
     .filter((c) => !url.f_size || c.sizeBand === url.f_size)
     .filter((c) => !(hasUk && url.uk === "1") || c.ukApproved === true)
     .sort((a, b) => b.targetScore - a.targetScore || a.name.localeCompare(b.name))
-    .slice(0, 15);
+    .slice(0, TOP_TARGETS);
   const anyFilter = !!(url.f_industry || url.f_country || url.f_type || url.f_size || url.uk);
 
   const select = (key: "f_industry" | "f_country" | "f_type" | "f_size", label: string, options: { value: string; label: string }[]) => (
@@ -320,7 +324,7 @@ export function Targets({ core }: { core: CoreData }) {
   return (
     <Section id="targets" label="Who to call first" sectionRef={ref}>
       <div className="container-x section-y">
-        <SectionHeader eyebrow="Who to call first" title="15 starting points, **with the questions to ask**" />
+        <SectionHeader eyebrow="Who to call first" title={`${TOP_TARGETS} starting points, **with the questions to ask**`} />
         <div className="flex flex-wrap items-stretch mb-6 pl-px pt-px">
           {select("f_industry", "Industry", core.industries.filter((i) => i.depth === "full").map((i) => ({ value: i.id, label: i.name })))}
           {select("f_country", "Country", countries.map((c) => ({ value: c, label: countryName(c) })))}
@@ -378,7 +382,7 @@ function TargetRow({ c, rank, meta }: { c: Checker; rank: number; meta: string }
   const [open, setOpen] = useState(false);
   const id = `tgt-${c.id}`;
   return (
-    <li className={cx(open && "bg-surface")}>
+    <li className={cx("ease transition-colors", open && "bg-surface")}>
       <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 px-5 lg:px-6 py-5 lg:py-7">
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} className="group flex-1 min-w-0 text-left flex gap-4 items-baseline">
           <span className="t-mono text-muted w-7 shrink-0">{String(rank).padStart(2, "0")}</span>
@@ -394,8 +398,8 @@ function TargetRow({ c, rank, meta }: { c: Checker; rank: number; meta: string }
           </span>
         </div>
       </div>
-      {open && (
-        <div id={id} className="px-5 lg:px-6 pb-8 lg:pl-[68px]">
+      <Collapse open={open} id={id}>
+        <div className="px-5 lg:px-6 pb-8 lg:pl-[68px]">
           <div className="bg-black p-4 lg:p-6 max-w-3xl">
             <UiCardStatus
               title={`${c.name.toLowerCase().replace(/\s+/g, "_")}.brief`}
@@ -410,7 +414,7 @@ function TargetRow({ c, rank, meta }: { c: Checker; rank: number; meta: string }
             </a>
           </div>
         </div>
-      )}
+      </Collapse>
     </li>
   );
 }

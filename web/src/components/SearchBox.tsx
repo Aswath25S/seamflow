@@ -3,6 +3,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import { search } from "../lib/search";
 import { countryName } from "../lib/format";
 import type { Checker, Group } from "../types";
+import { usePresence } from "./motion";
 import { cx } from "./primitives";
 
 type Result = { kind: "checker"; item: Checker } | { kind: "group"; item: Group };
@@ -40,6 +41,7 @@ export function SearchBox({
     ...results.groups.map((item) => ({ kind: "group" as const, item })),
   ];
   const open = focused && query.trim().length > 0;
+  const list = usePresence(open, 220);
 
   function pick(r: Result) {
     onPick(r);
@@ -126,8 +128,8 @@ export function SearchBox({
           </button>
         )}
       </div>
-      {open && (
-        <ul id={`${id}-list`} role="listbox" className="absolute z-30 left-0 right-0 mt-px bg-white border border-line shadow-[0_8px_30px_rgba(0,0,0,0.08)] max-h-[360px] overflow-auto list-none m-0 p-0 pb-2">
+      {list.mounted && (
+        <ul id={`${id}-list`} role="listbox" data-shown={list.shown || undefined} className="pop absolute z-30 left-0 right-0 mt-px bg-white border border-line shadow-[0_8px_30px_rgba(0,0,0,0.08)] max-h-[360px] overflow-auto list-none m-0 p-0 pb-2">
           {flat.length === 0 ? (
             <li className="px-4 py-4 text-[14px] text-muted">No checkers match. Clear the search to see all.</li>
           ) : (

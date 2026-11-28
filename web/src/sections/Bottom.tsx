@@ -1,5 +1,6 @@
 // Sections 8–12: Market size, Charts, Method, Open questions, About + footer.
 import { useMemo, useRef, useState } from "react";
+import { Collapse } from "../components/motion";
 import aboutJson from "../content/about.json";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
@@ -542,7 +543,7 @@ export function OpenQuestions({ core }: { core: CoreData }) {
           {qs.map((q, i) => {
             const isOpen = open === i;
             return (
-              <li key={q.question} className={cx(isOpen && "bg-surface")}>
+              <li key={q.question} className={cx("ease transition-colors", isOpen && "bg-surface")}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -555,8 +556,8 @@ export function OpenQuestions({ core }: { core: CoreData }) {
                     Why it matters <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
                   </span>
                 </button>
-                {isOpen && (
-                  <div id={`oq-${i}`} className="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 lg:px-6 pb-8 text-[15px] text-ink-2">
+                <Collapse open={isOpen} id={`oq-${i}`}>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 px-5 lg:px-6 pb-8 text-[15px] text-ink-2">
                     <div>
                       <p className="t-eyebrow !text-[11px] text-muted mb-2">Why it matters</p>
                       <p>{q.whyItMatters}</p>
@@ -566,7 +567,7 @@ export function OpenQuestions({ core }: { core: CoreData }) {
                       <p>{q.whatWouldSettleIt}</p>
                     </div>
                   </div>
-                )}
+                </Collapse>
               </li>
             );
           })}

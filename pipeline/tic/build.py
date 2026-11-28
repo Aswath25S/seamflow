@@ -325,7 +325,7 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
     """Builder-written cards win (findings.yaml). Otherwise write them from the data."""
     if seeds.findings:
         return [{"eyebrow": f["eyebrow"], "headline": f["headline"], "body": f["body"],
-                 "deepLink": f.get("deep_link") or f.get("deepLink") or "/explore"} for f in seeds.findings]
+                 "deepLink": f.get("deep_link") or f.get("deepLink") or "/checkers"} for f in seeds.findings]
     out: list[dict[str, str]] = []
     by_ind = sorted(market["byIndustry"], key=lambda r: (-r["value"]["mid"], r["id"]))
     if by_ind:
@@ -336,7 +336,7 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
             "headline": f"{top['name']}: about {eur(top['value']['mid'])} a year",
             "body": (f"Estimate, range {eur_range(top['value'])}. Built from {plural(ind['nCheckers'] or 0, 'approved checker')} "
                      "× assumed reviewers × assumed price."),
-            "deepLink": f"/explore?industry={top['id']}",
+            "deepLink": f"/checkers?industry={top['id']}",
         })
     cap = sorted((p for p in product_types if p["painType"] == "capacity"), key=lambda p: (p["nCheckers"], p["id"]))
     if cap:
@@ -353,7 +353,7 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
             "eyebrow": "Tightest bottleneck",
             "headline": f"{plural(p['nCheckers'], 'approved checker')} for {_lower_first(p['name'])}",
             "body": " ".join([f"{ind_name}, {p['legalBasis']}.", share, *notes[:1]]),
-            "deepLink": f"/explore?industry={p['industryId']}&product={p['id']}",
+            "deepLink": f"/checkers?industry={p['industryId']}&product={p['id']}",
         })
     comp = sorted((p for p in product_types if p["painType"] == "competition"), key=lambda p: (-p["nCheckers"], p["id"]))
     if comp:
@@ -363,7 +363,7 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
             "eyebrow": "Most crowded",
             "headline": f"{plural(p['nCheckers'], 'approved checker')} for {_lower_first(p['name'])}",
             "body": f"{ind_name}, {p['legalBasis']}. The most checkers competing for the same manufacturers.",
-            "deepLink": f"/explore?industry={p['industryId']}&product={p['id']}",
+            "deepLink": f"/checkers?industry={p['industryId']}&product={p['id']}",
         })
     if groups:
         g = sorted(groups, key=lambda g: (-g["platformDealEur"]["mid"], g["id"]))[0]
@@ -372,6 +372,6 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
             "headline": f"{g['name']}: {plural(g['nCheckers'], 'checker')} in {plural(len(g['countries']), 'country', 'countries')}",
             "body": (f"Across {plural(len(g['industryIds']), 'industry', 'industries')}. "
                      f"Platform-deal estimate {eur_range(g['platformDealEur'])} a year."),
-            "deepLink": f"/where-to-sell?group={g['id']}#groups",
+            "deepLink": f"/targets?group={g['id']}#groups",
         })
     return out

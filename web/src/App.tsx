@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { DataProvider, useData, type CoreData } from "./lib/data";
 import { parse } from "./lib/url";
-import { SITE_TITLE, installLinkHandler, navigate, pageFor, pageForId, scrollWhenReady, usePath } from "./lib/route";
+import { SITE_TITLE, installLinkHandler, navigate, oldPathTarget, pageFor, pageForId, scrollWhenReady, usePath } from "./lib/route";
 import { Nav } from "./components/Nav";
 import { MockBanner } from "./components/misc";
 import { NextPage } from "./components/NextPage";
@@ -9,18 +9,20 @@ import { Hero, HowToRead, IndustryLinks, KeyNumbers } from "./sections/Top";
 import { Explorer } from "./sections/Explorer";
 import { Pain, PlatformDeals, Targets } from "./sections/Middle";
 import { AboutSection, Charts, Footer, Market, Method, OpenQuestions } from "./sections/Bottom";
+import { PageHero } from "./sections/PageHero";
 
-// Five pages (DECISIONS D-42); sections keep their ids, so anchors and shared links still work.
+// Seven pages (DECISIONS D-43); sections keep their ids, so anchors and shared links still work.
 function PageSections({ path, core }: { path: string; core: CoreData }) {
   switch (path) {
-    case "/explore":
+    case "/checkers":
       return <Explorer core={core} />;
-    case "/where-to-sell":
+    case "/pain":
+      return <Pain core={core} />;
+    case "/targets":
       return (
         <>
-          <Pain core={core} />
-          <PlatformDeals core={core} />
           <Targets core={core} />
+          <PlatformDeals core={core} />
         </>
       );
     case "/market":
@@ -35,9 +37,10 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
         <>
           <Method core={core} />
           <OpenQuestions core={core} />
-          <AboutSection />
         </>
       );
+    case "/about":
+      return <AboutSection />;
     default:
       return (
         <>
@@ -50,9 +53,15 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
   }
 }
 
-/** Old one-page links (`/?industry=x#explore`, `/#method`) open the page that now holds them. */
+/** Links from earlier versions open the page that now holds them: one-page links (`/?industry=x#explore`,
+ *  `/#method`) and the D-42 paths (`/explore`, `/where-to-sell`). */
 function legacyTarget(): string | null {
   const { pathname, search, hash } = window.location;
+  const moved = oldPathTarget(pathname);
+  if (moved) {
+    const page = hash ? pageForId(hash.slice(1)) : null;
+    return `${page ?? moved}${search}${hash}`;
+  }
   if (pathname.replace(/\/+$/, "") !== "") return null;
   if (hash) {
     const page = pageForId(hash.slice(1));
@@ -81,8 +90,9 @@ function Page() {
     document.title = page.path === "/" ? SITE_TITLE : `${page.label} · ${SITE_TITLE}`;
   }, [page]);
 
-  // On every page change (and once the data is in): go to the #section, or to the top.
-  useEffect(() => {
+  // On every page change (and once the data is in): go to the #section, or to the top. A layout effect,
+  // so the reset happens inside the page cross-fade rather than after it.
+  useLayoutEffect(() => {
     if (!core) return;
     const hash = window.location.hash.slice(1);
     if (hash) scrollWhenReady(hash);
@@ -109,6 +119,7 @@ function Page() {
           </div>
         ) : (
           <>
+            <PageHero path={path} core={core} />
             <PageSections path={path} core={core} />
             <NextPage path={path} />
           </>

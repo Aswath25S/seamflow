@@ -1,5 +1,6 @@
 // Slider, TocBox, GradientTile, Sheet, MockBanner.
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { usePresence } from "./motion";
 import { Tag, cx } from "./primitives";
 
 // ---------- Slider ----------
@@ -94,10 +95,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const returnTo = useRef<HTMLElement | null>(null);
   const id = useId();
 
+  const sheet = usePresence(open);
   useEffect(() => {
     if (!open) return;
     returnTo.current = document.activeElement as HTMLElement | null;
-    panel.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -110,17 +111,22 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (open && sheet.mounted) panel.current?.focus();
+  }, [open, sheet.mounted]);
+
+  if (!sheet.mounted) return null;
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
+      <div className="sheet-backdrop absolute inset-0 bg-black/40" data-shown={sheet.shown || undefined} onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}
+        data-shown={sheet.shown || undefined}
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
         tabIndex={-1}
-        className="absolute bg-white outline-none overflow-auto inset-x-0 bottom-0 max-h-[85vh] border-t border-line lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[520px] lg:max-h-none lg:border-t-0 lg:border-l"
+        className="sheet-panel absolute bg-white outline-none overflow-auto inset-x-0 bottom-0 max-h-[85vh] border-t border-line lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[520px] lg:max-h-none lg:border-t-0 lg:border-l"
       >
         <div className="sticky top-0 bg-white border-b border-line flex items-center justify-between px-6 h-16">
           <h3 id={id} className="text-ink text-[18px] font-medium truncate">

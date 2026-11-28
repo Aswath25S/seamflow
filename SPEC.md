@@ -164,7 +164,7 @@ Expect roughly **51 MDR** and **19 IVDR** notified bodies (EU Council document, 
 - Vite + React 18 + TypeScript + Tailwind CSS.
 - ECharts via `echarts-for-react`, for the overview treemap and the heatmap only. Everything else is plain HTML/CSS, which matches the design better.
 - Routing: none. One page with anchors; state lives in URL query params.
-  - **Changed 2026-11-27 by the builder (DECISIONS D-42):** five pages (Overview, Explore, Where to sell, Market, Method), static, with no router library; state still lives in URL query params.
+  - **Changed 2026-11-27/28 by the builder (DECISIONS D-42, D-43):** seven pages (Overview, Checkers, Pain, Targets, Market, Method, About), static, with no router library; state still lives in URL query params.
 
 **Fonts** (self-hosted with `@fontsource`, no Google Fonts requests)
 - Display/body: **Geist Sans**, or **Inter Tight** as fallback.
@@ -448,7 +448,7 @@ Each chart has a title, one-line takeaway, source and snapshot date.
 
 ## 8. Page structure (one scrolling page)
 
-> **Changed 2026-11-27 by the builder (DECISIONS D-42):** the sections below are now spread over five pages. Section order and content are unchanged.
+> **Changed 2026-11-27/28 by the builder (DECISIONS D-42, D-43):** the sections below are now spread over seven pages, each opening with a page headline. Section content is unchanged.
 
 | # | Section (anchor) | Background | Design pattern (section 9) |
 |---|---|---|---|

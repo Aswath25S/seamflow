@@ -1,6 +1,7 @@
 // Section 4: Explorer. Industry -> product type -> checker in three clicks or fewer.
 // URL state: ?industry=…&product=…&checker=…&q=…
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Collapse, FadeIn } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
 import { countryName, formatDate, formatInt, formatRange, groupLabel, plural } from "../lib/format";
@@ -127,16 +128,18 @@ export function Explorer({ core }: { core: CoreData }) {
                       controls={panelId}
                       onToggle={() => openIndustry(open ? null : i.id)}
                     />
-                    {open && (
-                      <div id={panelId}>
-                        <IndustrySummary ind={i} date={core.meta.snapshotDate} />
-                        {i.depth === "full" && !pt && (
+                    <Collapse open={open} id={panelId}>
+                      <IndustrySummary ind={i} date={core.meta.snapshotDate} />
+                      {i.depth === "full" && !pt && (
+                        <FadeIn key="products">
                           <ProductList
                             pts={sortProductTypes(core.productTypes.filter((p) => p.industryId === i.id))}
                             onOpen={openProduct}
                           />
-                        )}
-                        {i.depth === "full" && pt && (
+                        </FadeIn>
+                      )}
+                      {i.depth === "full" && pt && (
+                        <FadeIn key={`checkers-${pt.id}`}>
                           <CheckerList
                             pt={pt}
                             checkers={heavy?.checkers ?? null}
@@ -144,11 +147,11 @@ export function Explorer({ core }: { core: CoreData }) {
                             openId={url.checker}
                             onBack={() => openProduct(null)}
                           />
-                        )}
-                        {i.depth === "count" && <CountOnly ind={i} />}
-                        {i.depth === "next" && <NextStep ind={i} />}
-                      </div>
-                    )}
+                        </FadeIn>
+                      )}
+                      {i.depth === "count" && <CountOnly ind={i} />}
+                      {i.depth === "next" && <NextStep ind={i} />}
+                    </Collapse>
                   </div>
                 );
               })}
@@ -307,7 +310,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
     setUrl({ checker: open ? null : c.id });
   };
   return (
-    <li ref={li} className={cx(open && "bg-surface")}>
+    <li ref={li} className={cx("ease transition-colors", open && "bg-surface")}>
       <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 px-5 lg:px-6 py-5 lg:py-7">
         <button type="button" onClick={toggle} aria-expanded={open} aria-controls={panelId} className="group text-left flex-1 min-w-0">
           <span className="t-row block group-hover:text-accent-strong ease transition-colors">{c.name}</span>
@@ -333,8 +336,8 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
           </a>
         </div>
       </div>
-      {open && (
-        <div id={panelId} className="px-5 lg:px-6 pb-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <Collapse open={open} id={panelId}>
+        <div className="px-5 lg:px-6 pb-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div>
             <p className="t-eyebrow !text-[11px] text-muted mb-2">Why this score</p>
             <ScoreTable breakdown={c.scoreBreakdown} />
@@ -360,7 +363,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
             </ol>
           </div>
         </div>
-      )}
+      </Collapse>
     </li>
   );
 }

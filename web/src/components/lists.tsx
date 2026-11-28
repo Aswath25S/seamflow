@@ -1,5 +1,6 @@
 // CategoryBar, ListRow, Breadcrumb, ScoreBar (ref 02).
 import { useState, type ReactNode } from "react";
+import { Collapse } from "./motion";
 import type { ScoreFactor } from "../types";
 import { cx } from "./primitives";
 
@@ -156,7 +157,9 @@ export function ScoreBar({ score, breakdown, dark }: { score: number; breakdown?
           >
             Why this score?
           </button>
-          {open && <ScoreTable breakdown={breakdown} dark={dark} />}
+          <Collapse open={open}>
+            <ScoreTable breakdown={breakdown} dark={dark} />
+          </Collapse>
         </>
       )}
     </div>

@@ -7,7 +7,7 @@ import { add, ZERO } from "../lib/market";
 import type { Range } from "../types";
 import { ConnectedPanels } from "../components/ConnectedPanels";
 import { InfoTip, Term } from "../components/InfoTip";
-import { GradientTile } from "../components/misc";
+import { FindingFigure } from "../components/FindingFigure";
 import { Accent, DepthTag, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
 import { sortIndustries } from "./Explorer";
 import { StatCell, StatStrip } from "../components/StatStrip";
@@ -21,17 +21,17 @@ export function marketTotal(core: CoreData): Range {
 
 // ---------- 1. Hero ----------
 const TWO_MINUTES = [
-  { href: "/explore", n: "01", label: "Every industry, product type and checker" },
-  { href: "/where-to-sell#pain", n: "02", label: "Where the pain is: queues and crowding" },
-  { href: "/where-to-sell#groups", n: "03", label: "The biggest group-wide platform deals" },
-  { href: "/where-to-sell#targets", n: "04", label: "Who to call first, and what to ask" },
+  { href: "/checkers", n: "01", label: "Every industry, product type and checker" },
+  { href: "/pain", n: "02", label: "Where the pain is: queues and crowding" },
+  { href: "/targets#groups", n: "03", label: "The biggest group-wide platform deals" },
+  { href: "/targets", n: "04", label: "Who to call first, and what to ask" },
 ];
 
 export function Hero({ core }: { core: CoreData }) {
   const date = formatDate(core.meta.snapshotDate);
   return (
     <section id="top" aria-label="Introduction" className="bg-bg">
-      <div className="container-x">
+      <div className="container-x pb-16 lg:pb-24">
         <div className="grid grid-cols-4 lg:grid-cols-12 border-x border-line">
           <div className="col-span-4 lg:col-span-7 lg:border-r border-line px-5 lg:px-10 pt-14 lg:pt-24 pb-12 lg:pb-20">
             <Eyebrow className="mb-6">Independent analysis · Data snapshot {date}</Eyebrow>
@@ -43,7 +43,7 @@ export function Hero({ core }: { core: CoreData }) {
               registers, with the numbers behind where to sell next.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center [&>*+*]:-mt-px sm:[&>*+*]:mt-0 sm:[&>*+*]:-ml-px">
-              <LinkButton href="/explore" variant="primary">
+              <LinkButton href="/checkers" variant="primary">
                 Explore the map
               </LinkButton>
               <LinkButton href="/method" variant="secondary">
@@ -74,7 +74,7 @@ export function Hero({ core }: { core: CoreData }) {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line list-none m-0 p-0 mb-0">
           {core.findings.map((f, i) => (
             <li key={i} className={cx("flex flex-col border-line", i > 0 && "border-t sm:border-t-0", i % 2 === 1 && "sm:border-l", i >= 2 && "sm:border-t lg:border-t-0", i === 2 && "lg:border-l")}>
-              <GradientTile variant={i} className="h-[140px]" label={String(i + 1).padStart(2, "0")} />
+              <FindingFigure finding={f} core={core} label={String(i + 1).padStart(2, "0")} />
               <div className="p-5 lg:p-6 flex flex-col flex-1">
                 <Eyebrow className="!text-[12px]">{f.eyebrow}</Eyebrow>
                 <h3 className="text-ink text-[22px] lg:text-[24px] leading-tight tracking-[-0.01em] mt-3">{f.headline}</h3>
@@ -271,7 +271,7 @@ export function IndustryLinks({ core }: { core: CoreData }) {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line list-none m-0 p-0">
           {inds.map((i) => (
             <li key={i.id} className="bg-white">
-              <a href={`/explore?industry=${i.id}`} className="group flex flex-col h-full p-5 lg:p-6 hover:bg-surface ease transition-colors">
+              <a href={`/checkers?industry=${i.id}`} className="group flex flex-col h-full p-5 lg:p-6 hover:bg-surface ease transition-colors">
                 <span className="flex items-start justify-between gap-3">
                   <span className="text-ink text-[18px] lg:text-[20px] leading-snug group-hover:text-accent-strong ease transition-colors">{i.name}</span>
                   <span aria-hidden="true" className="text-muted group-hover:text-ink">

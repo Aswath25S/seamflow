@@ -7,6 +7,7 @@ test("every page renders its sections, the next-page link and the footer with th
     await loadPage(page, p.path);
     for (const id of p.sections) await expect(page.locator(`#${id}`)).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Next page" })).toBeVisible();
+    await expect(page.locator("h1")).toHaveCount(1); // one headline per page (D-43)
     await expect(page.locator("footer").getByText("Not affiliated with or endorsed by Seamflow")).toBeVisible();
     await expect(page.getByRole("status").filter({ hasText: "Mock data" })).toHaveCount(isMock ? 1 : 0);
     await expect(page.locator("img[src*='seamflow' i]")).toHaveCount(0);
@@ -17,10 +18,12 @@ test("pages: nav moves between them, the title and URL follow, back works, direc
   await page.goto("/");
   await page.locator("#top").waitFor();
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("link", { name: /Where to sell/ }).first().click();
-  await expect(page).toHaveURL(/\/where-to-sell$/);
-  await expect(page.locator("#pain")).toBeVisible();
-  await expect(page).toHaveTitle(/Where to sell/);
+  const links = isMobile ? page.locator("#mobile-menu") : page.getByRole("navigation", { name: "Pages" });
+  await links.getByRole("link", { name: /Targets$/ }).click();
+  await expect(page).toHaveURL(/\/targets$/);
+  await expect(page.locator("#targets")).toBeVisible();
+  await expect(page).toHaveTitle(/Targets/);
+  await expect(page.locator("h1")).toContainText(/\d/); // the page headline states a number from the data
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("#top")).toBeVisible();
@@ -42,7 +45,7 @@ test("every key number has an ⓘ with its source and date", async ({ page }) =>
 test("search finds a checker and opens it", async ({ page }) => {
   const checkers = (await (await page.request.get("/data/checkers.json")).json()).data as { id: string; name: string }[];
   const target = checkers.find((c) => c.name.length > 8)!;
-  await loadPage(page, "/explore");
+  await loadPage(page, "/checkers");
   const box = page.getByRole("combobox").first();
   await box.fill(target.name.slice(0, 12));
   await expect(page.getByRole("option").first()).toBeVisible();
@@ -53,10 +56,10 @@ test("search finds a checker and opens it", async ({ page }) => {
 test("shared URLs restore the group panel and the market sliders, old one-page links included", async ({ page }) => {
   const groups = (await (await page.request.get("/data/groups.json")).json()).data as { id: string; name: string; nCheckers: number }[];
   const g = groups.sort((a, b) => b.nCheckers - a.nCheckers)[0];
-  for (const url of [`/where-to-sell?group=${g.id}`, `/?group=${g.id}`]) {
+  for (const url of [`/targets?group=${g.id}`, `/?group=${g.id}`, `/where-to-sell?group=${g.id}`]) {
     await page.goto(url);
     await expect(page.getByRole("dialog")).toContainText(g.name);
-    await expect(page).toHaveURL(/\/where-to-sell\?group=/);
+    await expect(page).toHaveURL(/\/targets\?group=/);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
@@ -68,7 +71,7 @@ test("shared URLs restore the group panel and the market sliders, old one-page l
 test("from the landing page: industry → product type → checker in three clicks", async ({ page }) => {
   await loadPage(page, "/");
   await page.locator("#industries").getByRole("link", { name: /Medical devices/ }).click(); // 1
-  await expect(page).toHaveURL(/\/explore\?industry=medical/);
+  await expect(page).toHaveURL(/\/checkers\?industry=medical/);
   await page.locator("#ind-panel-medical").getByRole("button", { name: /View checkers/ }).filter({ hasNotText: /(^|[^0-9])0 checkers/ }).first().click(); // 2
   await page.locator("#ind-panel-medical li button[aria-expanded]").first().click(); // 3
   await expect(page.locator("#ind-panel-medical [id^='chk-']").first()).toBeVisible();
@@ -76,11 +79,11 @@ test("from the landing page: industry → product type → checker in three clic
 });
 
 test("a shared URL restores the explorer view (new and old links)", async ({ page }) => {
-  for (const url of ["/explore?industry=machinery&product=mach_lifts", "/?industry=machinery&product=mach_lifts"]) {
+  for (const url of ["/checkers?industry=machinery&product=mach_lifts", "/?industry=machinery&product=mach_lifts", "/explore?industry=machinery&product=mach_lifts"]) {
     await page.goto(url);
     await expect(page.getByText("← Back to product types")).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Lifts");
-    await expect(page).toHaveURL(/\/explore\?/);
+    await expect(page).toHaveURL(/\/checkers\?/);
   }
 });
 

@@ -46,7 +46,7 @@ product_types:
   - {id: ivd_self_near_patient, industry_id: medical, name: "Self-tests, near-patient tests, companion diagnostics & instruments", legal_basis: IVDR, codes: ["IVS 1001", "IVS 1002", "IVS 1003", "IVS 1008"]}
 
   # ---------- machinery: 10 ----------
-  - {id: mach_ai_safety, industry_id: machinery, name: Machines and safety components with self-learning behaviour, legal_basis: Machinery Reg, legislations: ["2023/1230"],
+  - {id: mach_ai_safety, industry_id: machinery, name: "Self-learning (AI) machines and safety components", legal_basis: Machinery Reg, legislations: ["2023/1230"],
      patterns: ["self-evolving", "machine learning", "fully or partially self"]}
   - {id: mach_woodworking, industry_id: machinery, name: Woodworking & cutting machines, legal_basis: Machinery, legislations: ["2006/42/EC", "2023/1230"],
      patterns: ["\\bsaws?\\b", "sawing", "planing", "thickness", "tenoning", "spindle moulding", "chainsaw", "woodworking", "working with wood"]}

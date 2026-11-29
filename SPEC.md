@@ -126,6 +126,7 @@ Seamflow's CEO (Konstantin Klingler), co-founder (Yusufhan Kircova) and Chief of
 ## 3. Industries, sources and depth
 
 Depth is honest about what fits in 3 days. Every industry shows a depth badge: `FULL DETAIL`, `COUNT ONLY` or `NEXT STEP`.
+> **Changed 2026-11-28 by the builder (DECISIONS D-45):** the site shows only industries with data. COUNT ONLY industries without an entered count and NEXT STEP industries are left out; Method names them in one line under limits.
 
 | id | Industry (UI name) | Sub-sectors (tooltip) | Checkers come from | Legally required? | Depth |
 |---|---|---|---|---|---|
@@ -167,6 +168,7 @@ Expect roughly **51 MDR** and **19 IVDR** notified bodies (EU Council document, 
   - **Changed 2026-11-27/28 by the builder (DECISIONS D-42, D-43):** seven pages (Overview, Checkers, Pain, Targets, Market, Method, About), static, with no router library; state still lives in URL query params.
 
 **Fonts** (self-hosted with `@fontsource`, no Google Fonts requests)
+> **Changed 2026-11-28 by the builder (DECISIONS D-45):** titles (page headlines, section titles) use Instrument Serif, self-hosted with `@fontsource`; body text is unchanged.
 - Display/body: **Geist Sans**, or **Inter Tight** as fallback.
 - Mono: **Geist Mono**, or **JetBrains Mono** as fallback.
 - Both are free, open-licence and close to the screenshots' geometric grotesk.

@@ -334,25 +334,19 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
         out.append({
             "eyebrow": "Biggest industry",
             "headline": f"{top['name']}: about {eur(top['value']['mid'])} a year",
-            "body": (f"Estimate, range {eur_range(top['value'])}. Built from {plural(ind['nCheckers'] or 0, 'approved checker')} "
-                     "× assumed reviewers × assumed price."),
+            "body": f"Estimated from {plural(ind['nCheckers'] or 0, 'approved checker')}. Range {eur_range(top['value'])}.",
             "deepLink": f"/checkers?industry={top['id']}",
         })
     cap = sorted((p for p in product_types if p["painType"] == "capacity"), key=lambda p: (p["nCheckers"], p["id"]))
     if cap:
         p = cap[0]
-        ind_name = next(i["name"] for i in industries if i["id"] == p["industryId"])
-        n_cap = len(cap)
-        limit = seeds.assumptions['capacity_pain_max_checkers']
-        share = (f"The only product type with {limit} or fewer approved checkers." if n_cap == 1 else
-                 f"One of {n_cap} product types with {limit} or fewer approved checkers.")
         seed_pt = next((s for s in seeds.product_types if s.id == p["id"]), None)
         notes = [leg.note for ind in seeds.industries for leg in ind.legislations
                  if leg.note and seed_pt is not None and leg.code in (seed_pt.legislations or [])]
         out.append({
             "eyebrow": "Tightest bottleneck",
-            "headline": f"{plural(p['nCheckers'], 'approved checker')} for {_lower_first(p['name'])}",
-            "body": " ".join([f"{ind_name}, {p['legalBasis']}.", share, *notes[:1]]),
+            "headline": f"Only {plural(p['nCheckers'], 'checker')} for {_lower_first(p['name'])}",
+            "body": " ".join(["Few checkers means long queues.", *notes[:1]]),
             "deepLink": f"/checkers?industry={p['industryId']}&product={p['id']}",
         })
     comp = sorted((p for p in product_types if p["painType"] == "competition"), key=lambda p: (-p["nCheckers"], p["id"]))
@@ -368,10 +362,10 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
     if groups:
         g = sorted(groups, key=lambda g: (-g["platformDealEur"]["mid"], g["id"]))[0]
         out.append({
-            "eyebrow": "Biggest platform deal",
-            "headline": f"{g['name']}: {plural(g['nCheckers'], 'checker')} in {plural(len(g['countries']), 'country', 'countries')}",
-            "body": (f"Across {plural(len(g['industryIds']), 'industry', 'industries')}. "
-                     f"Platform-deal estimate {eur_range(g['platformDealEur'])} a year."),
+            "eyebrow": "Biggest group deal",
+            "headline": f"{g['name']}: one deal, {plural(g['nCheckers'], 'checker')} in {plural(len(g['countries']), 'country', 'countries')}",
+            "body": (f"One contract with the parent group could cover all of them, across "
+                     f"{plural(len(g['industryIds']), 'industry', 'industries')}. Estimate: {eur_range(g['platformDealEur'])} a year."),
             "deepLink": f"/targets?group={g['id']}#groups",
         })
     return out

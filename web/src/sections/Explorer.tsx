@@ -505,7 +505,7 @@ function IndustryTreemap({
         }}
       />
       <p className="px-4 py-3 border-t border-line text-[13px] text-muted">
-        Tiles are clickable. Dashed tiles are NEXT STEP industries: no data yet, so no number. Snapshot {formatDate(date)}.
+        Tiles are clickable. Snapshot {formatDate(date)}.
       </p>
     </div>
   );

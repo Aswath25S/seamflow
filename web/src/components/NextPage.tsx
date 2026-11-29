@@ -13,7 +13,7 @@ export function NextPage({ path }: { path: string }) {
         >
           <span className="lg:col-span-3 t-eyebrow text-muted mb-3 lg:mb-0">{last ? "Back to the start" : "Next"}</span>
           <span className="lg:col-span-8">
-            <span className="block text-ink text-[28px] lg:text-[40px] leading-tight tracking-[-0.02em] group-hover:text-accent-strong ease transition-colors">
+            <span className="block t-title text-[32px] lg:text-[46px] leading-tight group-hover:text-accent-strong ease transition-colors">
               {next.label}
             </span>
             <span className="block mt-2 text-[16px] text-ink-2">{next.blurb}</span>

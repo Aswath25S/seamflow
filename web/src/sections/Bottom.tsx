@@ -4,7 +4,7 @@ import { Collapse } from "../components/motion";
 import aboutJson from "../content/about.json";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
-import { eurParts, formatDate, formatEur, formatInt, formatPct, formatRange, DEPTH_LABEL, LEGAL_LABEL } from "../lib/format";
+import { eurParts, formatDate, formatEur, formatInt, formatPct, formatRange, LEGAL_LABEL } from "../lib/format";
 import { applySliders, marketModel, platformDeal, presetSliders, SLIDER_BOUNDS, type Preset, type SliderState } from "../lib/market";
 import { setUrl, useUrlState } from "../lib/url";
 import type { Charts as ChartsData, ChartMeta } from "../types";
@@ -128,7 +128,7 @@ export function Market({ core }: { core: CoreData }) {
           </div>
         </div>
         <StatStrip cols={4}>
-          {cell("01", "Total per year", result?.total, <>All industries with data: <em>full detail and count only</em>.</>)}
+          {cell("01", "Total per year", result?.total, <>All <em>{core.industries.length} industries</em> on this site.</>)}
           {cell("02", "Core per year", result?.core, <>Industries <em>Seamflow lists today</em>.</>, true)}
           {cell("03", "Upside per year", result?.upside, <>Other regulated products: <em>beyond Seamflow's list</em>.</>)}
           {cell("04", "3-year slice (annual)", result?.slice3yr, <>Share of the <em>two biggest industries</em>{sliceNames ? ` (${sliceNames})` : ""}.</>, true)}
@@ -466,13 +466,12 @@ export function Method({ core }: { core: CoreData }) {
             </table>
 
             <H3 id="m-depth" n={7}>
-              Depth by industry
+              Industries covered
             </H3>
             <table className={tableCls}>
               <thead>
                 <tr>
                   <th>Industry</th>
-                  <th>Depth</th>
                   <th>Legal status</th>
                   <th>Checkers</th>
                 </tr>
@@ -481,7 +480,6 @@ export function Method({ core }: { core: CoreData }) {
                 {core.industries.map((i) => (
                   <tr key={i.id}>
                     <td>{i.name}</td>
-                    <td>{DEPTH_LABEL[i.depth]}</td>
                     <td>{LEGAL_LABEL[i.legallyRequired]}</td>
                     <td className="t-mono !text-[13px]">{formatInt(i.nCheckers)}</td>
                   </tr>
@@ -498,6 +496,11 @@ export function Method({ core }: { core: CoreData }) {
               <li>Sizes are banded estimates.</li>
               <li>Prices are assumptions.</li>
               <li>There is no customer data.</li>
+              <li>
+                Not covered: management systems, food safety, automotive, aerospace & defence and AI assurance. Their checkers are
+                listed by national accreditation bodies and type-approval authorities rather than one EU register, and weren't collected
+                for this snapshot.
+              </li>
               <li>This is a one-time snapshot, taken {formatDate(core.meta.snapshotDate)}.</li>
             </ul>
 

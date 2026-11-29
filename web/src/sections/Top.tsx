@@ -8,7 +8,7 @@ import type { Range } from "../types";
 import { ConnectedPanels } from "../components/ConnectedPanels";
 import { InfoTip, Term } from "../components/InfoTip";
 import { FindingFigure } from "../components/FindingFigure";
-import { Accent, DepthTag, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
+import { Accent, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
 import { sortIndustries } from "./Explorer";
 import { StatCell, StatStrip } from "../components/StatStrip";
 import { UiCardCode, UiCardList, UiCardStatus } from "../components/UiCard";
@@ -20,6 +20,11 @@ export function marketTotal(core: CoreData): Range {
 }
 
 // ---------- 1. Hero ----------
+/** Label colour of a finding card (feedback F-014): orange for a capacity bottleneck, the accent otherwise. */
+function findingColor(f: { deepLink: string; eyebrow: string }): string {
+  return /bottleneck/i.test(f.eyebrow) ? "var(--capacity)" : "var(--accent-strong)";
+}
+
 const TWO_MINUTES = [
   { href: "/checkers", n: "01", label: "Every industry, product type and checker" },
   { href: "/pain", n: "02", label: "Where the pain is: queues and crowding" },
@@ -52,7 +57,8 @@ export function Hero({ core }: { core: CoreData }) {
             </div>
           </div>
           <div className="col-span-4 lg:col-span-5 border-t lg:border-t-0 border-line flex flex-col">
-            <p className="t-eyebrow text-muted px-5 lg:px-8 pt-8 lg:pt-24 pb-4">In 2 minutes you'll see</p>
+            <h2 className="sr-only">Go straight to</h2>
+            <div aria-hidden="true" className="pt-8 lg:pt-[118px]" />
             <ol className="list-none m-0 p-0 border-t border-line divide-y divide-line">
               {TWO_MINUTES.map((it) => (
                 <li key={it.href}>
@@ -76,8 +82,11 @@ export function Hero({ core }: { core: CoreData }) {
             <li key={i} className={cx("flex flex-col border-line", i > 0 && "border-t sm:border-t-0", i % 2 === 1 && "sm:border-l", i >= 2 && "sm:border-t lg:border-t-0", i === 2 && "lg:border-l")}>
               <FindingFigure finding={f} core={core} label={String(i + 1).padStart(2, "0")} />
               <div className="p-5 lg:p-6 flex flex-col flex-1">
-                <Eyebrow className="!text-[12px]">{f.eyebrow}</Eyebrow>
-                <h3 className="text-ink text-[22px] lg:text-[24px] leading-tight tracking-[-0.01em] mt-3">{f.headline}</h3>
+                <p className="t-eyebrow !text-[12px] flex items-center gap-2" style={{ color: findingColor(f) }}>
+                  <span aria-hidden="true" className="w-2 h-2 shrink-0" style={{ background: findingColor(f) }} />
+                  {f.eyebrow}
+                </p>
+                <h3 className="t-title text-[26px] lg:text-[28px] leading-[1.08] mt-3">{f.headline}</h3>
                 <p className="text-[15px] leading-snug text-ink-2 mt-3">{f.body}</p>
                 <a href={f.deepLink} className="mt-auto pt-6 t-eyebrow !text-[12px] text-accent-strong hover:text-ink self-start">
                   See it <span aria-hidden="true">↗</span>
@@ -117,7 +126,7 @@ export function KeyNumbers({ core }: { core: CoreData }) {
           <StatCell index="01" value={meta.counts.checkers} title="Approved checkers" body={<>Organisations <em>found in the registers</em> for the industries in this map.</>} info={tip("Checkers with at least one active notification or accreditation in scope, counted from the registers.")} />
           <StatCell alt index="02" value={meta.counts.productTypes} title="Product types" body={<>Official scope codes <em>translated into plain English</em>.</>} info={tip("Product families checkers are approved for, grouped from official scope codes (at most 12 per industry).")} />
           <StatCell index="03" value={meta.counts.groups} title="Parent groups" body={<>Owners behind the checkers: <em>one deal can cover many</em>.</>} info={tip("Companies owning one or more checkers. Independent checkers count as their own group.")} />
-          <StatCell alt index="04" value={meta.counts.industries} title="Industries covered" body={<>With counts today; <em>three more</em> marked as next step.</>} info={tip("Industries with FULL DETAIL or COUNT ONLY data. NEXT STEP industries have no numbers.")} />
+          <StatCell alt index="04" value={meta.counts.industries} title="Industries covered" body={<>Each with <em>every approved checker</em> from the official EU register.</>} info={tip("Industries with checker-level data from NANDO. Industries without public data are not shown (Method §8).")} />
           <StatCell
             index="05"
             value={total.mid / divisor}
@@ -238,8 +247,7 @@ export function HowToRead({ core }: { core: CoreData }) {
         />
         <p className="mt-10 text-[15px] leading-relaxed text-dark-muted prose-measure">
           <span className="text-white">Badges: </span>
-          depth (<span className="text-white">Full detail</span> · <span className="text-white">Count only</span> ·{" "}
-          <span className="text-white">Next step</span>) says how far the data goes; legal status says whether a certificate is{" "}
+          legal status says whether a certificate is{" "}
           <Term k="legallyRequired" dark>
             legally required
           </Term>{" "}
@@ -266,11 +274,11 @@ export function IndustryLinks({ core }: { core: CoreData }) {
         <SectionHeader
           eyebrow="Start with an industry"
           title="Open an industry, **then a product type, then a checker**"
-          note={<>Each opens the explorer. Next-step industries show what data is still needed.</>}
+          note={<>Each opens the explorer on that industry.</>}
         />
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line list-none m-0 p-0">
           {inds.map((i) => (
-            <li key={i.id} className="bg-white">
+            <li key={i.id} className="bg-white sm:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1">
               <a href={`/checkers?industry=${i.id}`} className="group flex flex-col h-full p-5 lg:p-6 hover:bg-surface ease transition-colors">
                 <span className="flex items-start justify-between gap-3">
                   <span className="text-ink text-[18px] lg:text-[20px] leading-snug group-hover:text-accent-strong ease transition-colors">{i.name}</span>
@@ -278,9 +286,9 @@ export function IndustryLinks({ core }: { core: CoreData }) {
                     ↗
                   </span>
                 </span>
-                <span className="mt-auto pt-5 flex items-center justify-between gap-3">
-                  <DepthTag depth={i.depth} />
-                  <span className="t-mono !text-[13px] text-muted">{i.nCheckers != null ? `${formatInt(i.nCheckers)} checkers` : "—"}</span>
+                <span className="mt-auto pt-6 flex flex-col gap-1 whitespace-nowrap">
+                  <span className="t-mono !text-[13px] text-ink">{i.nCheckers != null ? `${formatInt(i.nCheckers)} checkers` : "—"}</span>
+                  <span className="t-mono !text-[13px] text-muted">{i.nProductTypes != null ? `${i.nProductTypes} product types` : ""}</span>
                 </span>
               </a>
             </li>

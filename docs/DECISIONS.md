@@ -497,3 +497,34 @@ remain.
     Closing panels keep their content while they fold, and content swapped in the explorer fades in.
     Tooltips, search results, the group side panel and the mobile menu fade or slide in and out.
     Reduced motion turns all of it off.
+- **D-45: builder feedback F-010 to F-018 (2026-11-28).**
+  - **F-018, the five industries without data are removed** (the builder chose this over grouping
+    them as "not covered yet"):
+    - `tic export` now writes only industries with data to `industries.json`. Management systems
+      and food were COUNT ONLY with no count entered; automotive, aerospace and AI assurance were
+      NEXT STEP.
+    - The pipeline still knows about them, so entering accreditation counts later can bring them
+      back.
+    - Method §7 is now "Industries covered", and §8 limits names the five in one line, saying why.
+      Copy that mentioned next-step industries was updated.
+    - Each Overview industry card now shows its product-type count in place of the
+      always-"FULL DETAIL" tag.
+  - **F-011, title font:** titles are now Instrument Serif (the builder's pick of four),
+    self-hosted. That covers page headlines, section titles, the hero, finding cards and "Next"
+    links. Highlighted phrases are set in its italic, and body text stays Geist.
+  - **F-013, hero title:** another step smaller: 40/50/58 px, down from 40/54/68.
+  - **F-010, nav colour:** the floating nav is black over white sections and turns white over black
+    ones, checked once per frame while scrolling, with a 300 ms colour change.
+  - **F-012:** the "In 2 minutes you'll see" label is removed. The list keeps its place, and a hidden
+    heading remains for screen readers.
+  - **F-014, finding labels:** finding-card labels are coloured to match their picture: orange for
+    the capacity bottleneck, accent blue otherwise, each with a small square marker.
+  - **F-015, F-017, finding copy:** finding cards are shorter and plainer.
+    - Bottleneck: "Only 3 checkers for self-learning (AI) machines and safety components" plus
+      "Few checkers means long queues…". The product type was renamed from "Machines and safety
+      components with self-learning behaviour".
+    - Group deal: "TÜV SÜD: one deal, 10 checkers in 9 countries" plus "One contract with the
+      parent group could cover all of them…".
+    - Biggest industry: shorter body.
+    - Every headline number still passes `tic verify`.
+  - **F-016** ("This is cool", on the Most crowded card): kept as it is.

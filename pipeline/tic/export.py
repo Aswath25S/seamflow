@@ -58,7 +58,9 @@ def write_web(ds: Dataset, out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
     files = {
         "meta.json": ds.meta,
-        "industries.json": ds.industries,
+        # Only industries with data reach the site (builder decision F-018, DECISIONS D-45): COUNT ONLY
+        # industries without an entered count and NEXT STEP industries are left out.
+        "industries.json": [i for i in ds.industries if i["depth"] != "next" and i["nCheckers"] is not None],
         "product_types.json": ds.product_types,
         "checkers.json": ds.checkers,
         "groups.json": ds.groups,

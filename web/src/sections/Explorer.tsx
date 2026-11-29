@@ -3,6 +3,7 @@
 // URL state: ?industry=…&product=…&checker=…&q=…
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckerDetail } from "../components/CheckerDetail";
+import { FilterSelect } from "../components/FilterSelect";
 import { Collapse, FadeIn } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
@@ -12,7 +13,7 @@ import type { Checker, Group, Industry, ProductType } from "../types";
 import { EChart } from "../components/EChart";
 import { InfoTip, Term } from "../components/InfoTip";
 import { ScoreBar } from "../components/lists";
-import { EstimateTag, LegalTag, Section, SectionHeader, Tag, Toggle, TypeTag, cx } from "../components/primitives";
+import { EstimateTag, LegalTag, PainTag, Section, SectionHeader, Tag, Toggle, TypeTag, cx } from "../components/primitives";
 import { SearchBox } from "../components/SearchBox";
 
 const depthOrder = { full: 0, count: 1, next: 2 } as const;
@@ -219,40 +220,23 @@ function IndustrySummary({ ind, date }: { ind: Industry; date: string }) {
   );
 }
 
-// ---------- product types: one row of buttons (F-027) ----------
-const PAIN_DOT = { capacity: "var(--capacity)", competition: "var(--competition)", none: "#c4c9d4" } as const;
+// ---------- product types: one dropdown (F-027, F-033), in the same style as the Targets filters ----------
+const PAIN_WORD = { capacity: " · scarce", competition: " · crowded", none: "" } as const;
 
 function ProductButtons({ pts, total, selected, onPick }: { pts: ProductType[]; total: number; selected: string | null; onPick: (id: string | null) => void }) {
-  const chip = (active: boolean) =>
-    cx(
-      "inline-flex items-center gap-2 h-9 px-3 border text-[14px] ease transition-colors",
-      active ? "bg-black text-white border-black" : "bg-white text-ink border-line hover:border-ink",
-    );
+  const current = pts.find((p) => p.id === selected);
   return (
-    <div className="border border-line border-t-0 bg-white px-5 lg:px-6 py-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-3">
-        <p className="t-eyebrow !text-[11px] text-muted">Product types</p>
-        <p className="text-[12px] text-muted flex flex-wrap gap-x-4">
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="w-2 h-2" style={{ background: PAIN_DOT.capacity }} /> Scarce: few checkers
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true" className="w-2 h-2" style={{ background: PAIN_DOT.competition }} /> Crowded: many checkers
-          </span>
-        </p>
+    <div className="border border-line border-t-0 bg-white px-5 lg:px-6 py-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="w-full lg:w-[520px] border border-line">
+        <FilterSelect
+          label="Product type"
+          value={selected ?? ""}
+          onChange={onPick}
+          allLabel={`All product types (${formatInt(total)})`}
+          options={pts.map((p) => ({ value: p.id, label: `${p.name} (${formatInt(p.nCheckers)})${PAIN_WORD[p.painType]}` }))}
+        />
       </div>
-      <div role="group" aria-label="Product types" className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={!selected} onClick={() => onPick(null)} className={chip(!selected)}>
-          All <span className="t-mono !text-[12px] opacity-70">{formatInt(total)}</span>
-        </button>
-        {pts.map((p) => (
-          <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => onPick(p.id)} className={chip(selected === p.id)}>
-            <span aria-hidden="true" className="w-2 h-2 shrink-0" style={{ background: PAIN_DOT[p.painType] }} />
-            {p.name}
-            <span className="t-mono !text-[12px] opacity-70">{formatInt(p.nCheckers)}</span>
-          </button>
-        ))}
-      </div>
+      {current && current.painType !== "none" && <PainTag pain={current.painType} />}
     </div>
   );
 }
@@ -322,14 +306,18 @@ function CheckerTable({
 export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName: string; startOpen?: boolean }) {
   const [open, setOpen] = useState(!!startOpen);
   const li = useRef<HTMLLIElement>(null);
+  const clicked = useRef(false);
   const panelId = `chk-${c.id}`;
   useEffect(() => {
-    if (startOpen) {
-      setOpen(true);
-      li.current?.scrollIntoView({ block: "center" });
-    }
+    if (!startOpen) return;
+    setOpen(true);
+    // Scroll only when the checker was opened from a link or a search, not by clicking this row:
+    // a click must not move the page (feedback F-034).
+    if (!clicked.current) li.current?.scrollIntoView({ block: "center" });
+    clicked.current = false;
   }, [startOpen]);
   const toggle = () => {
+    clicked.current = true;
     setOpen((o) => !o);
     setUrl({ checker: open ? null : c.id });
   };
@@ -366,7 +354,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
         </span>
       </button>
       <Collapse open={open} id={panelId}>
-        <CheckerDetail c={c} className="px-5 lg:px-6 pb-8 pt-2" />
+        <CheckerDetail c={c} questions={false} className="px-5 lg:px-6 pb-8 pt-2" />
       </Collapse>
     </li>
   );

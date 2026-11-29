@@ -26,7 +26,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(checkers|scarce-crowded|targets|market|method|about|explore|where-to-sell|pain)",
+      "source": "/:page(checkers|hotspots|targets|market|method|about|explore|where-to-sell|pain|scarce-crowded)",
       "destination": "/index.html"
     }
   ]

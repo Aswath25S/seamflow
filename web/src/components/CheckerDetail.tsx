@@ -4,9 +4,14 @@ import type { Checker } from "../types";
 import { ScoreTable } from "./lists";
 import { cx } from "./primitives";
 
-export function CheckerDetail({ c, className }: { c: Checker; className?: string }) {
+export function CheckerDetail({ c, className, questions = true }: { c: Checker; className?: string; questions?: boolean }) {
+  const record = (
+    <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="inline-block mt-5 t-eyebrow !text-[12px] text-accent-strong hover:text-ink">
+      Official record ↗
+    </a>
+  );
   return (
-    <div className={cx("grid grid-cols-1 lg:grid-cols-3 gap-8", className)}>
+    <div className={cx("grid grid-cols-1 gap-8", questions ? "lg:grid-cols-3" : "lg:grid-cols-2", className)}>
       <div>
         <p className="t-eyebrow !text-[11px] text-muted mb-2">Why this score</p>
         <ScoreTable breakdown={c.scoreBreakdown} />
@@ -20,7 +25,9 @@ export function CheckerDetail({ c, className }: { c: Checker; className?: string
             </li>
           ))}
         </ul>
+        {!questions && record}
       </div>
+      {questions && (
       <div>
         <p className="t-eyebrow !text-[11px] text-muted mb-3">First-call questions</p>
         <ol className="list-none m-0 p-0 flex flex-col gap-3 text-[15px] text-ink-2">
@@ -30,10 +37,9 @@ export function CheckerDetail({ c, className }: { c: Checker; className?: string
             </li>
           ))}
         </ol>
-        <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="inline-block mt-5 t-eyebrow !text-[12px] text-accent-strong hover:text-ink">
-          Official record ↗
-        </a>
+        {record}
       </div>
+      )}
     </div>
   );
 }

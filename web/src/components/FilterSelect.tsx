@@ -24,6 +24,7 @@ export function FilterSelect({
     <label className="relative flex flex-col bg-white hover:bg-surface ease transition-colors cursor-pointer">
       <span className="t-eyebrow !text-[11px] text-muted px-4 pt-3">{label}</span>
       <select
+        aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value || null)}
         className="h-11 pl-4 pr-10 bg-transparent text-ink text-[15px] outline-none appearance-none cursor-pointer truncate"

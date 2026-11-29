@@ -576,3 +576,19 @@ remain.
     €167M a year", with the low–high range in the intro.
   - **F-025:** the bottleneck note now reads "The new EU Machinery Regulation only applies from 20
     January 2027, so few checkers have been approved under it yet."
+- **D-48: builder feedback F-033 to F-036 (2026-11-28).**
+  - **F-036:** "Scarce & crowded" is now "Hotspots" (the builder's pick of four), at `/hotspots`.
+    `/scarce-crowded` and `/pain` redirect.
+  - **F-033:** the product-type buttons on Checkers are one dropdown in the shared `FilterSelect`
+    style.
+    - Options read "Name (count) · scarce/crowded", and the selected type shows its tag.
+    - The filter dropdowns now carry an explicit accessible name.
+  - **F-034, page jump:**
+    - Opening a checker row wrote `checker=` to the URL, and the table treated that like a shared
+      link and scrolled the row to the centre.
+    - Now only a shared link or a search pick scrolls. A click opens the row in place, and the page
+      and row positions are unchanged, measured with animation on.
+    - An e2e test covers it.
+  - **F-035:** the Checkers page's checker details drop "First-call questions" and keep "Official
+    record". Targets keeps the questions, because that page answers SPEC's "who do we call first,
+    and what do we ask".

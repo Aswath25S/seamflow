@@ -21,7 +21,9 @@ test("capture screenshots", async ({ page }, info) => {
   // Explorer opened three levels deep.
   await page.goto("/checkers?industry=medical");
   await page.addStyleTag({ content: ".site-nav{position:static !important}" });
-  await page.getByRole("group", { name: "Product types" }).getByRole("button").nth(1).click();
+  await page.getByLabel("Product type", { exact: true }).selectOption({ index: 1 });
   await page.locator("#checker-table li button[aria-expanded]").first().click();
+  await page.locator("#checker-table [id^='chk-']").first().waitFor();
+  await page.waitForTimeout(200);
   await page.locator("#explore").screenshot({ path: `${OUT}/${tag}-explore-open.png` });
 });

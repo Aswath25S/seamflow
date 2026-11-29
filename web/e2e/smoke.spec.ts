@@ -73,17 +73,29 @@ test("from the landing page: industry → product type → checker in three clic
   await page.locator("#industries").getByRole("link", { name: /Medical devices/ }).click(); // 1
   await expect(page).toHaveURL(/\/checkers\?industry=medical/);
   await expect(page.getByRole("tab", { name: /Medical devices/ })).toHaveAttribute("aria-selected", "true");
-  await page.getByRole("group", { name: "Product types" }).getByRole("button").nth(1).click(); // 2
+  await page.getByLabel("Product type", { exact: true }).selectOption({ index: 1 }); // 2
   await page.locator("#checker-table li button[aria-expanded]").first().click(); // 3
   await expect(page.locator("#checker-table [id^='chk-']").first()).toBeVisible();
   await expect(page).toHaveURL(/industry=medical&product=.+&checker=nb_/);
+});
+
+test("opening a checker row doesn't move the page (F-034)", async ({ page }) => {
+  await page.goto("/checkers?industry=medical");
+  const row = page.locator("#checker-table li button[aria-expanded]").nth(2);
+  await row.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const before = await page.evaluate(() => window.scrollY);
+  await row.click();
+  await expect(row).toHaveAttribute("aria-expanded", "true");
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
 test("a shared URL restores the explorer view (new and old links)", async ({ page }) => {
   for (const url of ["/checkers?industry=machinery&product=mach_lifts", "/?industry=machinery&product=mach_lifts", "/explore?industry=machinery&product=mach_lifts"]) {
     await page.goto(url);
     await expect(page.getByRole("tab", { name: /Machinery/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("button", { name: /^Lifts\b/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByLabel("Product type", { exact: true })).toHaveValue("mach_lifts");
     await expect(page.locator("#checker-table")).toContainText("Lifts");
     await expect(page).toHaveURL(/\/checkers\?/);
   }

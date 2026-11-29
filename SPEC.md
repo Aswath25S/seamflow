@@ -168,7 +168,6 @@ Expect roughly **51 MDR** and **19 IVDR** notified bodies (EU Council document, 
   - **Changed 2026-11-27/28 by the builder (DECISIONS D-42, D-43):** seven pages (Overview, Checkers, Pain, Targets, Market, Method, About), static, with no router library; state still lives in URL query params.
 
 **Fonts** (self-hosted with `@fontsource`, no Google Fonts requests)
-> **Changed 2026-11-28 by the builder (DECISIONS D-45):** titles (page headlines, section titles) use Instrument Serif, self-hosted with `@fontsource`; body text is unchanged.
 - Display/body: **Geist Sans**, or **Inter Tight** as fallback.
 - Mono: **Geist Mono**, or **JetBrains Mono** as fallback.
 - Both are free, open-licence and close to the screenshots' geometric grotesk.

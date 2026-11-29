@@ -52,6 +52,7 @@ class ProductTypeSeed:
     patterns: list[str] = field(default_factory=list)  # case-insensitive regexes on the scope text
     legislations: list[str] = field(default_factory=list)  # if set, only lines from these laws
     unless_any_of: list[str] = field(default_factory=list)  # dropped from a checker that has any of these
+    short_name: str = ""  # optional plain short form for headlines (feedback F-021)
 
 
 @dataclass(frozen=True)
@@ -185,6 +186,7 @@ def load_product_types(path: Path, industries: list[IndustrySeed]) -> list[Produ
                 patterns=[_valid_regex(p) for p in raw.get("patterns") or []],
                 legislations=list(raw.get("legislations") or []),
                 unless_any_of=list(raw.get("unless_any_of") or []),
+                short_name=str(raw.get("short_name") or ""),
             )
         )
     bad = [(pt.id, u) for pt in out for u in pt.unless_any_of if u not in seen]

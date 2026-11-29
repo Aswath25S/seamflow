@@ -345,7 +345,7 @@ def _findings(seeds: Seeds, industries: list[dict], product_types: list[dict], g
                  if leg.note and seed_pt is not None and leg.code in (seed_pt.legislations or [])]
         out.append({
             "eyebrow": "Tightest bottleneck",
-            "headline": f"Only {plural(p['nCheckers'], 'checker')} for {_lower_first(p['name'])}",
+            "headline": f"Only {plural(p['nCheckers'], 'checker')} for {seed_pt.short_name if seed_pt and seed_pt.short_name else _lower_first(p['name'])}",
             "body": " ".join(["Few checkers means long queues.", *notes[:1]]),
             "deepLink": f"/checkers?industry={p['industryId']}&product={p['id']}",
         })

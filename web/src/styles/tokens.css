@@ -29,6 +29,5 @@
 
   /* fonts */
   --font-sans: "Geist Sans", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif; /* titles (feedback F-011) */
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

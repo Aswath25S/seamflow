@@ -4,8 +4,6 @@ import "@fontsource/geist-sans/400.css";
 import "@fontsource/geist-sans/500.css";
 import "@fontsource/geist-sans/600.css";
 import "@fontsource/geist-mono/400.css";
-import "@fontsource/instrument-serif/latin-400.css"; // titles (feedback F-011)
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./styles/index.css";
 import { App } from "./App";
 

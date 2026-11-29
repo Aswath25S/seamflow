@@ -2,6 +2,10 @@
 @import "./tokens.css";
 
 /* Tailwind theme wired to the tokens so utilities like bg-ink / border-line work. */
+@theme {
+  --breakpoint-wide: 87.5rem; /* 1400 px, in rem so it sorts after sm/md/lg/xl. Findings row: four across only from here (feedback F-021) */
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-ink: var(--ink);
@@ -76,15 +80,14 @@ a { color: inherit; }
 .section-dark .hair { border-color: var(--dark-line); }
 
 /* ---------- type ---------- */
-/* Titles use Instrument Serif (feedback F-011); highlighted phrases in its italic. Hero one more step smaller (F-013). */
-.t-display, .t-page, .t-h2, .t-title {
-  font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; color: var(--ink);
+/* Titles in Geist Sans (the Instrument Serif trial was reverted: feedback F-019, F-020). Hero kept smaller (F-005, F-013). */
+.t-display, .t-page, .t-h2 {
+  font-weight: 500; letter-spacing: -0.03em; color: var(--ink);
 }
-.t-display .accent-phrase, .t-page .accent-phrase, .t-h2 .accent-phrase, .t-title .accent-phrase { font-style: italic; }
-.t-display { font-size: 40px; line-height: 1.02; }
+.t-display { font-size: 40px; line-height: 1.04; letter-spacing: -0.035em; }
 /* Page headline (D-43): every page after the Overview opens with one; a finding, not a title. */
-.t-page { font-size: 36px; line-height: 1.04; }
-.t-h2 { font-size: 38px; line-height: 1.02; }
+.t-page { font-size: 34px; line-height: 1.06; }
+.t-h2 { font-size: 36px; line-height: 1.05; }
 .t-stat {
   --stat-max: 64px;
   font-size: min(var(--stat-max), 38cqw); /* cqw = the stat cell's width (container), else viewport */ font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: #fff;
@@ -99,13 +102,13 @@ a { color: inherit; }
 @media (min-width: 768px) {
   .t-display { font-size: 50px; }
   .t-page { font-size: 46px; }
-  .t-h2 { font-size: 50px; }
+  .t-h2 { font-size: 48px; }
   .t-stat { --stat-max: 88px; }
 }
 @media (min-width: 1280px) {
   .t-display { font-size: 58px; }
   .t-page { font-size: 56px; }
-  .t-h2 { font-size: 62px; }
+  .t-h2 { font-size: 64px; }
   .t-stat { --stat-max: 112px; }
   .t-unit { font-size: 32px; }
   .t-row { font-size: 30px; }

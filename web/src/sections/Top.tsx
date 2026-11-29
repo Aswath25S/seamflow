@@ -77,16 +77,17 @@ export function Hero({ core }: { core: CoreData }) {
           </div>
         </div>
         <h2 className="sr-only">Four findings</h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line list-none m-0 p-0 mb-0">
+        {/* Four across only from 1400 px; below that two by two, so titles stay short (feedback F-021). */}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 wide:grid-cols-4 border border-line list-none m-0 p-0 mb-0">
           {core.findings.map((f, i) => (
-            <li key={i} className={cx("flex flex-col border-line", i > 0 && "border-t sm:border-t-0", i % 2 === 1 && "sm:border-l", i >= 2 && "sm:border-t lg:border-t-0", i === 2 && "lg:border-l")}>
+            <li key={i} className={cx("flex flex-col border-line", i > 0 && "border-t sm:border-t-0", i % 2 === 1 && "sm:border-l", i >= 2 && "sm:border-t wide:border-t-0", i === 2 && "wide:border-l")}>
               <FindingFigure finding={f} core={core} label={String(i + 1).padStart(2, "0")} />
               <div className="p-5 lg:p-6 flex flex-col flex-1">
                 <p className="t-eyebrow !text-[12px] flex items-center gap-2" style={{ color: findingColor(f) }}>
                   <span aria-hidden="true" className="w-2 h-2 shrink-0" style={{ background: findingColor(f) }} />
                   {f.eyebrow}
                 </p>
-                <h3 className="t-title text-[26px] lg:text-[28px] leading-[1.08] mt-3">{f.headline}</h3>
+                <h3 className="text-ink text-[22px] lg:text-[24px] leading-tight tracking-[-0.01em] mt-3">{f.headline}</h3>
                 <p className="text-[15px] leading-snug text-ink-2 mt-3">{f.body}</p>
                 <a href={f.deepLink} className="mt-auto pt-6 t-eyebrow !text-[12px] text-accent-strong hover:text-ink self-start">
                   See it <span aria-hidden="true">↗</span>
@@ -124,9 +125,9 @@ export function KeyNumbers({ core }: { core: CoreData }) {
         />
         <StatStrip cols={5}>
           <StatCell index="01" value={meta.counts.checkers} title="Approved checkers" body={<>Organisations <em>found in the registers</em> for the industries in this map.</>} info={tip("Checkers with at least one active notification or accreditation in scope, counted from the registers.")} />
-          <StatCell alt index="02" value={meta.counts.productTypes} title="Product types" body={<>Official scope codes <em>translated into plain English</em>.</>} info={tip("Product families checkers are approved for, grouped from official scope codes (at most 12 per industry).")} />
+          <StatCell alt index="02" value={meta.counts.productTypes} title="Product types" body={<>What checkers are approved to certify, <em>like lifts, implants or gas appliances</em>.</>} info={tip("Product families checkers are approved for, grouped from official scope codes (at most 12 per industry).")} />
           <StatCell index="03" value={meta.counts.groups} title="Parent groups" body={<>Owners behind the checkers: <em>one deal can cover many</em>.</>} info={tip("Companies owning one or more checkers. Independent checkers count as their own group.")} />
-          <StatCell alt index="04" value={meta.counts.industries} title="Industries covered" body={<>Each with <em>every approved checker</em> from the official EU register.</>} info={tip("Industries with checker-level data from NANDO. Industries without public data are not shown (Method §8).")} />
+          <StatCell alt index="04" value={meta.counts.industries} title="Industries covered" body={<>Where the EU lists every approved checker: <em>machinery, energy, electrical, medical</em> and more.</>} info={tip("Industries with checker-level data from NANDO. Industries without public data are not shown (Method §8).")} />
           <StatCell
             index="05"
             value={total.mid / divisor}

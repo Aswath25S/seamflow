@@ -528,3 +528,20 @@ remain.
     - Biggest industry: shorter body.
     - Every headline number still passes `tic verify`.
   - **F-016** ("This is cool", on the Most crowded card): kept as it is.
+- **D-46: builder feedback F-019 to F-024 (2026-11-28).**
+  - **F-019, F-020: the font change is reverted.** The builder found Instrument Serif more cliché.
+    - Titles are back to Geist Sans 500. The package is uninstalled, and SPEC's pointer to it is
+      removed.
+    - The smaller hero size from F-005 and F-013 is kept: 40/50/58 px.
+  - **F-021, bottleneck title in two lines:**
+    - The product-type list takes an optional `short_name`, used only in finding headlines. The
+      bottleneck now reads "Only 3 checkers for self-learning (AI) machinery".
+    - The four finding cards sit two by two below 1400 px (a new `wide` breakpoint) and four across
+      above it. The bottleneck title is two lines or fewer at every width from 375 to 1512 px,
+      measured in a browser.
+  - **F-022, "What law?":** the note now names it: "The new EU Machinery Regulation applies from
+    20 January 2027…".
+  - **F-023:** "Product types" now reads "What checkers are approved to certify, like lifts, implants
+    or gas appliances". All three examples are real product types in the data.
+  - **F-024:** "Industries covered" now reads "Where the EU lists every approved checker: machinery,
+    energy, electrical, medical and more".

@@ -24,7 +24,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
       const withData = core.industries.filter((i) => i.depth !== "next").length;
       return {
         title: `**${formatInt(meta.counts.checkers)} approved checkers** in ${withData} industries, down to the product type`,
-        intro: "Open an industry, then a product type, then a checker. Each checker comes with a target score, the reasons behind it and the questions to ask.",
+        intro: "Pick an industry and a product type, then open any checker for its target score and the reasons behind it.",
       };
     }
     case "/bottlenecks": {
@@ -38,7 +38,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
     case "/targets":
       return {
         title: `**${TOP_TARGETS} checkers to call first**, and the groups where one deal covers many`,
-        intro: `Ranked from ${formatInt(meta.counts.checkers)} checkers and ${formatInt(meta.counts.groups)} parent groups, each with the reasons and the first-call questions.`,
+        intro: `Ranked from ${formatInt(meta.counts.checkers)} checkers and ${formatInt(meta.counts.groups)} parent groups, each with the reasons behind its score.`,
       };
     case "/market": {
       const total = marketTotal(core);

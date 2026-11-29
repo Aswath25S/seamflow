@@ -70,17 +70,11 @@ export function navigate(to: string, { replace = false }: { replace?: boolean } 
     window.dispatchEvent(new Event(EVENT));
     return;
   }
-  const pageChanges = normalisePath(url.pathname) !== normalisePath(window.location.pathname);
-  const go = () => {
-    if (replace) history.replaceState(null, "", next);
-    else history.pushState(null, "", next);
-    flushSync(() => window.dispatchEvent(new Event(EVENT)));
-  };
-  // Page changes cross-fade (feedback F-002/F-008, as in the builder's other projects); the nav stays still.
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (pageChanges && !replace && doc.startViewTransition && !reduce) doc.startViewTransition(go);
-  else go();
+  // No cross-fade snapshot of the old page (it showed the old page mid-scroll and doubled the nav's shadow:
+  // feedback F-037, F-040). The new page is put at the top before it paints and fades in (App).
+  if (replace) history.replaceState(null, "", next);
+  else history.pushState(null, "", next);
+  flushSync(() => window.dispatchEvent(new Event(EVENT)));
 }
 
 /**
@@ -130,7 +124,7 @@ export function installLinkHandler(): () => void {
 export function scrollWhenReady(id: string, smooth = false, tries = 40): void {
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
     return;
   }
   if (tries > 0) requestAnimationFrame(() => scrollWhenReady(id, smooth, tries - 1));

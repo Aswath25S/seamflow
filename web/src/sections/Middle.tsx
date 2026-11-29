@@ -309,7 +309,7 @@ export function Targets({ core }: { core: CoreData }) {
   return (
     <Section id="targets" label="Who to call first" sectionRef={ref}>
       <div className="container-x section-y">
-        <SectionHeader eyebrow="Who to call first" title={`${TOP_TARGETS} starting points, **with the questions to ask**`} />
+        <SectionHeader eyebrow="Who to call first" title={`${TOP_TARGETS} starting points, **ranked by fit**`} />
         <FilterRow>
           <FilterSelect label="Industry" value={url.f_industry ?? ""} onChange={(v) => setUrl({ f_industry: v })} options={core.industries.map((i) => ({ value: i.id, label: i.name }))} />
           <FilterSelect label="Country" value={url.f_country ?? ""} onChange={(v) => setUrl({ f_country: v })} options={countries.map((c) => ({ value: c, label: countryName(c) }))} />

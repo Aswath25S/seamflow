@@ -73,10 +73,33 @@ test("from the landing page: industry → product type → checker in three clic
   await page.locator("#industries").getByRole("link", { name: /Medical devices/ }).click(); // 1
   await expect(page).toHaveURL(/\/checkers\?industry=medical/);
   await expect(page.getByRole("tab", { name: /Medical devices/ })).toHaveAttribute("aria-selected", "true");
-  await page.getByLabel("Product type", { exact: true }).selectOption({ index: 1 }); // 2
+  await page.getByRole("combobox", { name: "Product type" }).click(); // 2
+  await page.getByRole("option").nth(1).click();
   await page.locator("#checker-table li button[aria-expanded]").first().click(); // 3
   await expect(page.locator("#checker-table [id^='chk-']").first()).toBeVisible();
   await expect(page).toHaveURL(/industry=medical&product=.+&checker=nb_/);
+});
+
+test("a page change starts at the top, even from far down another page (F-037)", async ({ page, isMobile }) => {
+  test.skip(isMobile, "desktop nav");
+  await page.goto("/method");
+  await page.locator("#method").waitFor();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+  await page.getByRole("navigation", { name: "Pages" }).getByRole("link", { name: "Targets" }).click();
+  await expect(page).toHaveURL(/\/targets$/);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("the filter dropdown works from the keyboard and shows its own list (F-038)", async ({ page }) => {
+  await page.goto("/targets");
+  const box = page.getByRole("combobox", { name: "Industry" });
+  await box.focus();
+  await page.keyboard.press("ArrowDown"); // opens
+  await expect(page.getByRole("listbox", { name: "Industry" })).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/f_industry=/);
+  await expect(page.getByRole("listbox", { name: "Industry" })).toHaveCount(0);
 });
 
 test("opening a checker row doesn't move the page (F-034)", async ({ page }) => {
@@ -95,7 +118,7 @@ test("a shared URL restores the explorer view (new and old links)", async ({ pag
   for (const url of ["/checkers?industry=machinery&product=mach_lifts", "/?industry=machinery&product=mach_lifts", "/explore?industry=machinery&product=mach_lifts"]) {
     await page.goto(url);
     await expect(page.getByRole("tab", { name: /Machinery/ })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByLabel("Product type", { exact: true })).toHaveValue("mach_lifts");
+    await expect(page.getByRole("combobox", { name: "Product type" })).toContainText("Lifts");
     await expect(page.locator("#checker-table")).toContainText("Lifts");
     await expect(page).toHaveURL(/\/checkers\?/);
   }

@@ -187,13 +187,3 @@ a { color: inherit; }
   .fade-in { animation: none; }
 }
 
-/* page cross-fade (feedback F-002/F-008, like the builder's other projects): content fades, the nav stays */
-.site-nav { view-transition-name: site-nav; }
-::view-transition-old(site-nav), ::view-transition-new(site-nav) { animation: none; }
-::view-transition-old(root) { animation: 160ms ease-in both page-out; }
-::view-transition-new(root) { animation: 300ms var(--ease-out) 60ms both page-in; }
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-}

@@ -96,7 +96,9 @@ function Page() {
     const hash = window.location.hash.slice(1);
     if (hash) scrollWhenReady(hash);
     else if (!first.current) {
-      window.scrollTo(0, 0);
+      // Instant, not smooth: the site's smooth scrolling (for anchors) made new pages glide up from
+      // mid-page (feedback F-037).
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       main.current?.focus({ preventScroll: true }); // screen readers start at the new page
     }
     first.current = false;
@@ -118,9 +120,12 @@ function Page() {
           </div>
         ) : (
           <>
-            <PageHero path={path} core={core} />
-            <PageSections path={path} core={core} />
-            <NextPage path={path} />
+            {/* Each page fades in from the top (F-037); the nav and footer stay still. */}
+            <div key={path} className="fade-in">
+              <PageHero path={path} core={core} />
+              <PageSections path={path} core={core} />
+              <NextPage path={path} />
+            </div>
           </>
         )}
       </main>

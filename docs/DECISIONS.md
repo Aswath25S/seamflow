@@ -594,3 +594,21 @@ remain.
     and what do we ask".
 - **D-49: "Hotspots" is now "Bottlenecks" (builder request, 2026-11-28).** The page is at `/bottlenecks`;
   `/hotspots`, `/scarce-crowded` and `/pain` redirect.
+- **D-50: builder feedback F-037 to F-040 (2026-11-28).**
+  - **F-037, F-040, page changes:** the View Transitions cross-fade from D-43 is removed.
+    - It snapshotted the old page mid-scroll, which showed during the fade, and drew the nav twice,
+      which doubled its shadow.
+    - A second cause of the "starts mid-page" effect: the site's `scroll-behavior: smooth` made the
+      reset to the top glide. Page changes now jump to the top instantly before painting, then the
+      new page fades in (280 ms). The nav and footer stay still.
+    - Traced frame by frame: scrollY is 0 from the first frame. An e2e test covers it.
+  - **F-038, dropdown list:** filter dropdowns are now a custom select-only combobox drawn in the
+    site's style, because a native `<select>` list is drawn by the operating system.
+    - The list is a white panel with a hairline border; the hovered option is shaded and the
+      selected one ticked. Counts show in mono, and product types keep their scarce or crowded dot.
+    - It supports arrows, Home/End, Enter, Escape and type-to-jump, with combobox and listbox
+      roles. An e2e test covers the keyboard.
+  - **F-039:** first-call questions are no longer shown anywhere. Targets keeps "Official record".
+    - Copy that promised questions is updated: the Targets headline is now "15 starting points,
+      ranked by fit", and the page intros and the Overview list changed to match.
+    - The questions stay in the data and the CSV, and the `tic check` rule still requires them.

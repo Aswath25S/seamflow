@@ -221,7 +221,7 @@ function IndustrySummary({ ind, date }: { ind: Industry; date: string }) {
 }
 
 // ---------- product types: one dropdown (F-027, F-033), in the same style as the Targets filters ----------
-const PAIN_WORD = { capacity: " · scarce", competition: " · crowded", none: "" } as const;
+const PAIN_DOT = { capacity: "var(--capacity)", competition: "var(--competition)", none: undefined } as const;
 
 function ProductButtons({ pts, total, selected, onPick }: { pts: ProductType[]; total: number; selected: string | null; onPick: (id: string | null) => void }) {
   const current = pts.find((p) => p.id === selected);
@@ -232,11 +232,20 @@ function ProductButtons({ pts, total, selected, onPick }: { pts: ProductType[]; 
           label="Product type"
           value={selected ?? ""}
           onChange={onPick}
-          allLabel={`All product types (${formatInt(total)})`}
-          options={pts.map((p) => ({ value: p.id, label: `${p.name} (${formatInt(p.nCheckers)})${PAIN_WORD[p.painType]}` }))}
+          allLabel="All product types"
+          allCount={total}
+          options={pts.map((p) => ({ value: p.id, label: p.name, count: p.nCheckers, dot: PAIN_DOT[p.painType] }))}
         />
       </div>
       {current && current.painType !== "none" && <PainTag pain={current.painType} />}
+      <p className="text-[12px] text-muted flex flex-wrap gap-x-4 lg:ml-auto">
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden="true" className="w-2 h-2" style={{ background: "var(--capacity)" }} /> Scarce: few checkers
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden="true" className="w-2 h-2" style={{ background: "var(--competition)" }} /> Crowded: many checkers
+        </span>
+      </p>
     </div>
   );
 }
@@ -354,7 +363,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
         </span>
       </button>
       <Collapse open={open} id={panelId}>
-        <CheckerDetail c={c} questions={false} className="px-5 lg:px-6 pb-8 pt-2" />
+        <CheckerDetail c={c} className="px-5 lg:px-6 pb-8 pt-2" />
       </Collapse>
     </li>
   );

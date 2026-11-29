@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from "react";
 import { CheckerDetail } from "../components/CheckerDetail";
 import { FilterRow, FilterSelect } from "../components/FilterSelect";
-import { Collapse } from "../components/motion";
+import { Collapse, FadeIn } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
 import { countryName, formatInt, formatRange, groupLabel, SIZE_LABEL, TYPE_LABEL } from "../lib/format";
@@ -12,7 +12,7 @@ import { Heatmap } from "../components/Heatmap";
 import { InfoTip, Term } from "../components/InfoTip";
 import { ScoreBar } from "../components/lists";
 import { Sheet } from "../components/misc";
-import { EstimateTag, LinkButton, PainTag, Section, SectionHeader, Tag, TypeTag, cx } from "../components/primitives";
+import { EstimateTag, LinkButton, PainTag, Section, SectionHeader, Tag, Toggle, TypeTag, cx } from "../components/primitives";
 
 function openInExplorer(industry: string, product?: string | null, checker?: string | null) {
   setUrl({ industry, product: product ?? null, checker: checker ?? null, group: null });
@@ -400,5 +400,32 @@ function TargetRow({ c, rank, industry, group }: { c: Checker; rank: number; ind
         <CheckerDetail c={c} className="px-5 lg:px-6 pb-8 pt-2 lg:pl-[calc(8.33%+1.5rem)]" />
       </Collapse>
     </li>
+  );
+}
+
+// ---------- Targets page: two views, like List / Map on Checkers (feedback F-041) ----------
+export function TargetsPage({ core }: { core: CoreData }) {
+  const [url] = useUrlState();
+  const wantsGroups = !url.view && (!!url.group || window.location.hash === "#groups");
+  const view: "targets" | "groups" = url.view === "groups" || wantsGroups ? "groups" : "targets";
+  return (
+    <>
+      <div className="bg-bg">
+        <div className="container-x">
+          <div className="border-x border-line px-5 lg:px-10 py-10 lg:py-12">
+            <Toggle
+              label="View"
+              value={view}
+              onChange={(v) => setUrl({ view: v, group: v === "groups" ? url.group : null })}
+              options={[
+                { value: "targets", label: "Who to call first" },
+                { value: "groups", label: "Platform deals" },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+      <FadeIn key={view}>{view === "targets" ? <Targets core={core} /> : <PlatformDeals core={core} />}</FadeIn>
+    </>
   );
 }

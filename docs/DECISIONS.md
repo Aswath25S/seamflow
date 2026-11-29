@@ -612,3 +612,10 @@ remain.
     - Copy that promised questions is updated: the Targets headline is now "15 starting points,
       ranked by fit", and the page intros and the Overview list changed to match.
     - The questions stay in the data and the CSV, and the `tic check` rule still requires them.
+- **D-51: the Targets page has two views (builder feedback F-041, 2026-11-28).**
+  - **How it works:** a toggle like List/Map on Checkers switches between "Who to call first" and
+    "Platform deals", with a fade.
+  - **URL:** the view lives in the URL (`view=targets|groups`). With no `view`, a `group=` link or
+    `#groups` opens the deals view, so the Overview link, the "Biggest group deal" finding and old
+    shared links still land on the deals.
+  - **Tests:** an e2e test covers the toggle and the `#groups` link.

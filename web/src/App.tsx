@@ -7,7 +7,7 @@ import { MockBanner } from "./components/misc";
 import { NextPage } from "./components/NextPage";
 import { Hero, IndustryLinks, KeyNumbers } from "./sections/Top";
 import { Explorer } from "./sections/Explorer";
-import { Pain, PlatformDeals, Targets } from "./sections/Middle";
+import { Pain, TargetsPage } from "./sections/Middle";
 import { AboutSection, Charts, Footer, Market, Method, OpenQuestions } from "./sections/Bottom";
 import { PageHero } from "./sections/PageHero";
 
@@ -19,12 +19,7 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
     case "/bottlenecks":
       return <Pain core={core} />;
     case "/targets":
-      return (
-        <>
-          <Targets core={core} />
-          <PlatformDeals core={core} />
-        </>
-      );
+      return <TargetsPage core={core} />; // two views: who to call first / platform deals (F-041)
     case "/market":
       return (
         <>

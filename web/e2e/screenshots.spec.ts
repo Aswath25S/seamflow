@@ -18,6 +18,11 @@ test("capture screenshots", async ({ page }, info) => {
       await el.screenshot({ path: `${OUT}/${tag}-${String(++n).padStart(2, "0")}-${id}.png` });
     }
   }
+  // Targets page, platform-deals view (F-041).
+  await page.goto("/targets?view=groups");
+  await page.locator("#groups").waitFor();
+  await page.addStyleTag({ content: ".site-nav{position:static !important}" });
+  await page.locator("#groups").screenshot({ path: `${OUT}/${tag}-targets-groups-view.png` });
   // Explorer opened three levels deep.
   await page.goto("/checkers?industry=medical");
   await page.addStyleTag({ content: ".site-nav{position:static !important}" });

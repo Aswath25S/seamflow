@@ -102,6 +102,19 @@ test("the filter dropdown works from the keyboard and shows its own list (F-038)
   await expect(page.getByRole("listbox", { name: "Industry" })).toHaveCount(0);
 });
 
+test("Targets has two views: who to call first and platform deals (F-041)", async ({ page }) => {
+  await page.goto("/targets");
+  await expect(page.locator("#targets")).toBeVisible();
+  await expect(page.locator("#groups")).toHaveCount(0);
+  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Platform deals" }).click();
+  await expect(page.locator("#groups")).toBeVisible();
+  await expect(page.locator("#targets")).toHaveCount(0);
+  await expect(page).toHaveURL(/view=groups/);
+  await page.goto("/#top");
+  await page.goto("/targets#groups"); // the Overview's 'platform deals' link
+  await expect(page.locator("#groups")).toBeVisible();
+});
+
 test("opening a checker row doesn't move the page (F-034)", async ({ page }) => {
   await page.goto("/checkers?industry=medical");
   const row = page.locator("#checker-table li button[aria-expanded]").nth(2);

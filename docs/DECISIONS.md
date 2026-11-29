@@ -592,3 +592,5 @@ remain.
   - **F-035:** the Checkers page's checker details drop "First-call questions" and keep "Official
     record". Targets keeps the questions, because that page answers SPEC's "who do we call first,
     and what do we ask".
+- **D-49: "Hotspots" is now "Bottlenecks" (builder request, 2026-11-28).** The page is at `/bottlenecks`;
+  `/hotspots`, `/scarce-crowded` and `/pain` redirect.

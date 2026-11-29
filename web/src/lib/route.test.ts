@@ -5,7 +5,7 @@ const at = (pathname: string, search = "") => ({ pathname, search });
 
 describe("pages (D-43)", () => {
   it("seven pages with short labels, Method and About last", () => {
-    expect(PAGES.map((p) => p.label)).toEqual(["Overview", "Checkers", "Hotspots", "Targets", "Market", "Method", "About"]);
+    expect(PAGES.map((p) => p.label)).toEqual(["Overview", "Checkers", "Bottlenecks", "Targets", "Market", "Method", "About"]);
   });
   it("every section belongs to exactly one page", () => {
     const ids = PAGES.flatMap((p) => p.sections);
@@ -41,9 +41,10 @@ describe("resolveHref", () => {
   });
   it("maps the earlier page paths, using the anchor when it names another page", () => {
     expect(resolveHref("/explore?industry=medical", at("/"))).toBe("/checkers?industry=medical");
-    expect(resolveHref("/where-to-sell#pain", at("/"))).toBe("/hotspots#pain");
-    expect(resolveHref("/pain", at("/"))).toBe("/hotspots");
-    expect(resolveHref("/scarce-crowded", at("/"))).toBe("/hotspots");
+    expect(resolveHref("/where-to-sell#pain", at("/"))).toBe("/bottlenecks#pain");
+    expect(resolveHref("/pain", at("/"))).toBe("/bottlenecks");
+    expect(resolveHref("/scarce-crowded", at("/"))).toBe("/bottlenecks");
+    expect(resolveHref("/hotspots", at("/"))).toBe("/bottlenecks");
     expect(resolveHref("/where-to-sell?group=x#groups", at("/"))).toBe("/targets?group=x#groups");
   });
   it("routes page paths but not files or external links", () => {

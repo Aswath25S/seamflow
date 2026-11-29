@@ -16,7 +16,7 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
   switch (path) {
     case "/checkers":
       return <Explorer core={core} />;
-    case "/hotspots":
+    case "/bottlenecks":
       return <Pain core={core} />;
     case "/targets":
       return (

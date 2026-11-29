@@ -27,7 +27,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
         intro: "Open an industry, then a product type, then a checker. Each checker comes with a target score, the reasons behind it and the questions to ask.",
       };
     }
-    case "/hotspots": {
+    case "/bottlenecks": {
       const cap = productTypes.filter((p) => p.painType === "capacity").length;
       const comp = productTypes.filter((p) => p.painType === "competition").length;
       return {

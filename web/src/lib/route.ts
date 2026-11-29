@@ -11,7 +11,7 @@ export type PageDef = { path: string; label: string; blurb: string; sections: st
 export const PAGES: PageDef[] = [
   { path: "/", label: "Overview", blurb: "What this is, the four findings and the key numbers", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", label: "Checkers", blurb: "Every industry, product type and approved checker", sections: ["explore"] },
-  { path: "/hotspots", label: "Hotspots", blurb: "Product types where checkers are scarce, and where they crowd", sections: ["pain"] },
+  { path: "/bottlenecks", label: "Bottlenecks", blurb: "Product types where checkers are scarce, and where they crowd", sections: ["pain"] },
   { path: "/targets", label: "Targets", blurb: "Who to call first, and the biggest group-wide deals", sections: ["targets", "groups"] },
   { path: "/market", label: "Market", blurb: "Market size by industry, with assumptions you can change", sections: ["market", "charts"] },
   { path: "/method", label: "Method", blurb: "Sources, method, limits and open questions", sections: ["method", "questions"] },
@@ -19,7 +19,7 @@ export const PAGES: PageDef[] = [
 ];
 
 /** Paths used by earlier versions of the site, kept working (D-42 → D-43). */
-const OLD_PATHS: Record<string, string> = { "/explore": "/checkers", "/where-to-sell": "/targets", "/pain": "/hotspots", "/scarce-crowded": "/hotspots" };
+const OLD_PATHS: Record<string, string> = { "/explore": "/checkers", "/where-to-sell": "/targets", "/pain": "/bottlenecks", "/scarce-crowded": "/bottlenecks", "/hotspots": "/bottlenecks" };
 export function oldPathTarget(pathname: string): string | null {
   const p = pathname.replace(/\/+$/, "") || "/";
   return OLD_PATHS[p] ?? null;

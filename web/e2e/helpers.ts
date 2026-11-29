@@ -4,7 +4,7 @@ import type { Page } from "@playwright/test";
 export const PAGES: { path: string; sections: string[] }[] = [
   { path: "/", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", sections: ["explore"] },
-  { path: "/hotspots", sections: ["pain"] },
+  { path: "/bottlenecks", sections: ["pain"] },
   { path: "/targets", sections: ["targets", "groups"] },
   { path: "/market", sections: ["market", "charts"] },
   { path: "/method", sections: ["method", "questions"] },

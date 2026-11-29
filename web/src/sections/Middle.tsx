@@ -1,4 +1,4 @@
-// Hotspots (the pain section), Platform deals, Who to call first.
+// Bottlenecks (the pain section), Platform deals, Who to call first.
 import { useMemo, useRef, useState } from "react";
 import { CheckerDetail } from "../components/CheckerDetail";
 import { FilterRow, FilterSelect } from "../components/FilterSelect";
@@ -47,11 +47,11 @@ export function Pain({ core }: { core: CoreData }) {
   ];
   const max = Math.max(1, ...pts.map((p) => p.nCheckers));
   return (
-    <Section id="pain" dark label="Hotspots: scarce and crowded product types">
+    <Section id="pain" dark label="Bottlenecks: scarce and crowded product types">
       <div className="container-x section-y">
         <SectionHeader
           dark
-          eyebrow="Hotspots"
+          eyebrow="Bottlenecks"
           title="Two kinds of pain, **two ways in**"
           note={
             <>

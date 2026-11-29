@@ -23,7 +23,7 @@ function findingColor(f: { deepLink: string; eyebrow: string }): string {
 
 const TWO_MINUTES = [
   { href: "/checkers", n: "01", label: "Every industry, product type and checker" },
-  { href: "/hotspots", n: "02", label: "Where checkers are scarce, and where they crowd" },
+  { href: "/bottlenecks", n: "02", label: "Where checkers are scarce, and where they crowd" },
   { href: "/targets#groups", n: "03", label: "The biggest group-wide platform deals" },
   { href: "/targets", n: "04", label: "Who to call first, and what to ask" },
 ];

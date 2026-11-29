@@ -587,42 +587,48 @@ interface About {
   why: string;
   email: string;
   linkedin: string;
+  github?: string;
   site: string;
 }
 
 export function AboutSection() {
   const about = aboutJson as About;
+  // The "why" text sits under the page title (PageHero); this section is contact only (feedback F-029).
+  const rows: [string, string, string | null][] = [
+    ["Name", about.name, null],
+    ["Email", about.email, about.email ? `mailto:${about.email}` : null],
+    ["LinkedIn", about.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), about.linkedin || null],
+    ["GitHub", (about.github ?? "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), about.github || null],
+    ["Portfolio", about.site.replace(/^https?:\/\//, ""), about.site],
+  ];
   return (
-    <Section id="about" label="About">
+    <Section id="about" label="Contact">
       <div className="container-x">
-        <div className="grid grid-cols-1 lg:grid-cols-2 border-x border-line">
-          <div className="px-5 lg:px-10 py-14 lg:py-20 lg:border-r border-line">
-            <p className="t-eyebrow text-muted mb-5">Why I built this</p>
-            <p className="text-ink text-[20px] lg:text-[24px] leading-snug tracking-[-0.01em]">{about.why}</p>
-            <p className="mt-6 text-[15px] text-muted">
-              For the <span className="text-ink">{about.role}</span> role at Seamflow.
-            </p>
-            <p className="mt-4 text-[13px] text-muted">{DISCLAIMER}</p>
-          </div>
-          <div className="px-5 lg:px-10 py-14 lg:py-20 border-t lg:border-t-0 border-line">
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-line">
+          <div className="lg:col-span-7 px-5 lg:px-10 py-14 lg:py-20 lg:border-r border-line">
             <p className="t-eyebrow text-muted mb-5">Contact</p>
             <dl className="m-0 divide-y divide-line border-y border-line text-[16px]">
-              {[
-                ["Name", about.name, null],
-                ["Email", about.email, about.email ? `mailto:${about.email}` : null],
-                ["LinkedIn", about.linkedin, about.linkedin || null],
-                ["Portfolio", about.site.replace(/^https?:\/\//, ""), about.site],
-              ]
+              {rows
                 .filter(([, v]) => !!v)
                 .map(([k, v, href]) => (
-                <div key={k} className="flex justify-between gap-4 py-4">
-                  <dt className="t-eyebrow !text-[12px] text-muted">{k}</dt>
-                  <dd className="m-0 text-ink text-right">
-                    {href ? <a href={href} className="underline underline-offset-4 hover:text-accent-strong">{v}</a> : v}
-                  </dd>
-                </div>
-              ))}
+                  <div key={k} className="flex justify-between gap-4 py-4">
+                    <dt className="t-eyebrow !text-[12px] text-muted">{k}</dt>
+                    <dd className="m-0 text-ink text-right break-all">
+                      {href ? (
+                        <a href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})} className="underline underline-offset-4 hover:text-accent-strong">
+                          {v}
+                        </a>
+                      ) : (
+                        v
+                      )}
+                    </dd>
+                  </div>
+                ))}
             </dl>
+          </div>
+          <div className="lg:col-span-5 px-5 lg:px-10 py-14 lg:py-20 border-t lg:border-t-0 border-line">
+            <p className="t-eyebrow text-muted mb-5">Disclaimer</p>
+            <p className="text-[15px] leading-relaxed text-ink-2">{DISCLAIMER}</p>
           </div>
         </div>
       </div>

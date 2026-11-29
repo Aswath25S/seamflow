@@ -1,9 +1,10 @@
 {
-  "_draft": "Written by `tic export` from .env in M4. The `why` paragraph is a placeholder for Aswath to rewrite.",
+  "_draft": "Written by `tic export` from .env. `why` is shown under the About page title; rewrite it freely.",
   "name": "Aswath Suresh",
   "role": "Special Projects",
-  "why": "DRAFT — Seamflow sells to the organisations that test, inspect and certify products, but there's no public map of who they are. I wanted to show how I'd find out: from official registers, with every number traceable and every guess labelled.",
-  "email": "",
-  "linkedin": "",
+  "why": "Seamflow sells to the organisations that test, inspect and certify products, but there's no public map of who they are. I wanted to show how I'd find out: from official registers, with every number traceable and every guess labelled.",
+  "email": "aswathsureshjhu@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/aswathsuresh25/",
+  "github": "https://github.com/Aswath25S",
   "site": "https://aswath.app"
 }

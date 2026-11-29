@@ -72,17 +72,19 @@ test("from the landing page: industry → product type → checker in three clic
   await loadPage(page, "/");
   await page.locator("#industries").getByRole("link", { name: /Medical devices/ }).click(); // 1
   await expect(page).toHaveURL(/\/checkers\?industry=medical/);
-  await page.locator("#ind-panel-medical").getByRole("button", { name: /View checkers/ }).filter({ hasNotText: /(^|[^0-9])0 checkers/ }).first().click(); // 2
-  await page.locator("#ind-panel-medical li button[aria-expanded]").first().click(); // 3
-  await expect(page.locator("#ind-panel-medical [id^='chk-']").first()).toBeVisible();
+  await expect(page.getByRole("tab", { name: /Medical devices/ })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("group", { name: "Product types" }).getByRole("button").nth(1).click(); // 2
+  await page.locator("#checker-table li button[aria-expanded]").first().click(); // 3
+  await expect(page.locator("#checker-table [id^='chk-']").first()).toBeVisible();
   await expect(page).toHaveURL(/industry=medical&product=.+&checker=nb_/);
 });
 
 test("a shared URL restores the explorer view (new and old links)", async ({ page }) => {
   for (const url of ["/checkers?industry=machinery&product=mach_lifts", "/?industry=machinery&product=mach_lifts", "/explore?industry=machinery&product=mach_lifts"]) {
     await page.goto(url);
-    await expect(page.getByText("← Back to product types")).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Lifts");
+    await expect(page.getByRole("tab", { name: /Machinery/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("button", { name: /^Lifts\b/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#checker-table")).toContainText("Lifts");
     await expect(page).toHaveURL(/\/checkers\?/);
   }
 });

@@ -545,3 +545,34 @@ remain.
     or gas appliances". All three examples are real product types in the data.
   - **F-024:** "Industries covered" now reads "Where the EU lists every approved checker: machinery,
     energy, electrical, medical and more".
+- **D-47: builder feedback F-025 to F-032 (2026-11-28).**
+  - **F-027, Checkers page:** the dropdown-in-dropdown explorer is replaced.
+    - The page now has five industry tabs, the industry summary, one row of product-type buttons
+      ("All" plus each type, with its count and a scarce or crowded colour dot), and one checker
+      table ranked by target score.
+    - Each table row opens the shared detail panel. The table shows 25 rows, then "Show all".
+    - URL state (`industry`, `product`, `checker`) is unchanged. The first industry shows until one
+      is chosen.
+    - Any checker is now two clicks from an Overview industry card.
+    - The map view is kept.
+  - **F-030, F-031, Targets:**
+    - The filters are one `FilterSelect` style: equal cells with a visible arrow. The UK lens is a
+      plain checkbox, and Reset is a text link.
+    - The list uses the same table layout as Checkers.
+    - Rows open the same `CheckerDetail` panel (score breakdown, reasons, first-call questions,
+      official record) instead of the black code-style card, and the nested "Why this score?"
+      dropdown is gone.
+  - **F-028:** "Pain" is now "Scarce & crowded" (`/scarce-crowded`; `/pain` redirects). The SPEC
+    glossary terms "capacity pain" and "competition pain" stay inside the page.
+  - **F-026:** the "How to read this" walkthrough is removed from the Overview. The site should
+    explain itself.
+  - **F-029, About:**
+    - The "why" paragraph sits under the page title, no longer marked DRAFT. The "Why I built this"
+      block is gone.
+    - Contact lists name, email, LinkedIn, GitHub (new `BUILDER_GITHUB`) and portfolio, from
+      `.env`.
+    - The crawler's User-Agent now always names the portfolio site, never the email.
+  - **F-032, Market headline:** now "If every approved checker bought, the market would be about
+    €167M a year", with the low–high range in the intro.
+  - **F-025:** the bottleneck note now reads "The new EU Machinery Regulation only applies from 20
+    January 2027, so few checkers have been approved under it yet."

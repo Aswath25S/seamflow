@@ -1,17 +1,13 @@
-// Overview page (D-42): Hero, Key numbers, How to read this, Start with an industry.
-import { useRef } from "react";
+// Overview page (D-42): Hero, Key numbers, Start with an industry (How to read this removed: feedback F-026).
 import type { CoreData } from "../lib/data";
-import { useHeavyWhenNear } from "../lib/data";
 import { eurParts, formatDate, formatInt, formatRange } from "../lib/format";
 import { add, ZERO } from "../lib/market";
 import type { Range } from "../types";
-import { ConnectedPanels } from "../components/ConnectedPanels";
-import { InfoTip, Term } from "../components/InfoTip";
+import { InfoTip } from "../components/InfoTip";
 import { FindingFigure } from "../components/FindingFigure";
-import { Accent, Eyebrow, LinkButton, Section, SectionHeader, Tag, cx } from "../components/primitives";
+import { Accent, Eyebrow, LinkButton, Section, SectionHeader, cx } from "../components/primitives";
 import { sortIndustries } from "./Explorer";
 import { StatCell, StatStrip } from "../components/StatStrip";
-import { UiCardCode, UiCardList, UiCardStatus } from "../components/UiCard";
 
 export function marketTotal(core: CoreData): Range {
   return core.industries
@@ -27,7 +23,7 @@ function findingColor(f: { deepLink: string; eyebrow: string }): string {
 
 const TWO_MINUTES = [
   { href: "/checkers", n: "01", label: "Every industry, product type and checker" },
-  { href: "/pain", n: "02", label: "Where the pain is: queues and crowding" },
+  { href: "/scarce-crowded", n: "02", label: "Where checkers are scarce, and where they crowd" },
   { href: "/targets#groups", n: "03", label: "The biggest group-wide platform deals" },
   { href: "/targets", n: "04", label: "Who to call first, and what to ask" },
 ];
@@ -141,124 +137,6 @@ export function KeyNumbers({ core }: { core: CoreData }) {
             info={tip("Estimate: Σ checkers × experts per size band × price per expert per year. Mid shown; low–high underneath.", true)}
           />
         </StatStrip>
-      </div>
-    </Section>
-  );
-}
-
-// ---------- 3. How to read this ----------
-export function HowToRead({ core }: { core: CoreData }) {
-  const ref = useRef<HTMLElement>(null);
-  const heavy = useHeavyWhenNear(ref);
-  const ind = core.industries.find((i) => i.id === "medical") ?? core.industries[0];
-  const pts = core.productTypes.filter((p) => p.industryId === ind.id).sort((a, b) => a.nCheckers - b.nCheckers);
-  const tightest = pts[0];
-  const shownPts = [...pts.slice(0, 1), ...[...pts].reverse().slice(0, 5)].slice(0, 6);
-  const laws = [...new Set(pts.map((p) => p.legalBasis))];
-
-  const checkersInInd = heavy?.checkers.filter((c) => c.industryIds.includes(ind.id)) ?? [];
-  const top = [...checkersInInd].sort((a, b) => b.targetScore - a.targetScore)[0];
-  const rank = top && heavy ? [...heavy.checkers].sort((a, b) => b.targetScore - a.targetScore).findIndex((c) => c.id === top.id) + 1 : 0;
-  const group = top && heavy?.groups.find((g) => g.id === top.parentGroupId);
-  const groupBig = heavy ? [...heavy.groups].sort((a, b) => b.platformDealEur.mid - a.platformDealEur.mid)[0] : undefined;
-  const g = group && group.nCheckers > 1 ? group : groupBig;
-
-  return (
-    <Section id="how" dark label="How to read this" sectionRef={ref}>
-      <div className="container-x section-y">
-        <SectionHeader dark eyebrow="How to read this" title="From industry to **the organisation to call**" />
-        <ConnectedPanels
-          panels={[
-            {
-              title: "Industry",
-              body: "Start with an industry. Each one shows how deep the data goes and whether certificates are legally required.",
-              card: (
-                <UiCardCode
-                  title="industry.json"
-                  tag={<Tag variant="dark-accent">Live</Tag>}
-                  lines={[
-                    `industry: "${ind.name}"`,
-                    `  law: [${laws.map((l) => `"${l}"`).join(", ")}]`,
-                    `  checkers: ${formatInt(ind.nCheckers)}`,
-                    `  depth: ${ind.depth === "full" ? "FULL DETAIL" : ind.depth === "count" ? "COUNT ONLY" : "NEXT STEP"}`,
-                  ]}
-                />
-              ),
-            },
-            {
-              title: "Product type",
-              body: "Each industry splits into product types. Few checkers means queues; many means competition.",
-              card: (
-                <UiCardList
-                  title="product_types"
-                  tag={<Tag variant="dark">{pts.length} types</Tag>}
-                  items={shownPts.map((p) => ({
-                    label: p.name,
-                    value: String(p.nCheckers),
-                    tag: p.id === tightest?.id ? <Tag variant="dark-accent">Capacity</Tag> : undefined,
-                  }))}
-                />
-              ),
-            },
-            {
-              title: "Checker",
-              body: "Each product type lists its approved checkers, with a target score and the questions to ask.",
-              card: (
-                <UiCardStatus
-                  title="checker"
-                  tag={<Tag variant="dark">Ready</Tag>}
-                  rows={
-                    top
-                      ? [
-                          { label: top.name, tag: top.legallyRequired ? "Legally required" : "Voluntary" },
-                          { label: heavy?.groups.find((x) => x.id === top.parentGroupId)?.name ?? "—", tag: top.checkerType === "global_group" ? "Global group" : top.checkerType === "regional" ? "Regional" : "Specialist" },
-                          { label: `Target score ${top.targetScore}`, tag: rank <= 15 ? "Top 15" : `#${rank}`, active: true },
-                        ]
-                      : [
-                          { label: "Loading…", tag: "—" },
-                          { label: "Loading…", tag: "—" },
-                          { label: "Loading…", tag: "—", active: true },
-                        ]
-                  }
-                />
-              ),
-            },
-            {
-              title: "Parent group",
-              body: "Checkers roll up into groups. One platform deal can cover every checker a group owns.",
-              card: (
-                <UiCardCode
-                  title="group.json"
-                  tag={<Tag variant="dark">Estimate</Tag>}
-                  lines={
-                    g
-                      ? [
-                          `group: "${g.name}"`,
-                          `  checkers: ${g.nCheckers}`,
-                          `  industries: ${g.industryIds.length}`,
-                          `  countries: ${g.countries.length}`,
-                          `  platform_deal: ${formatRange(g.platformDealEur)}`,
-                        ]
-                      : ["group: …"]
-                  }
-                />
-              ),
-            },
-          ]}
-        />
-        <p className="mt-10 text-[15px] leading-relaxed text-dark-muted prose-measure">
-          <span className="text-white">Badges: </span>
-          legal status says whether a certificate is{" "}
-          <Term k="legallyRequired" dark>
-            legally required
-          </Term>{" "}
-          or{" "}
-          <Term k="voluntary" dark>
-            voluntary
-          </Term>
-          ; type says whether a checker belongs to a <span className="text-white">global group</span>, a{" "}
-          <span className="text-white">regional</span> group or is a <span className="text-white">specialist</span>.
-        </p>
       </div>
     </Section>
   );

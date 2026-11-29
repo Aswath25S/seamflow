@@ -48,8 +48,9 @@ Inputs the builder maintains are listed in [data/seed/README.md](data/seed/READM
 
 These need a person and are not done:
 
-- **About text:** the "why I built this" paragraph is marked DRAFT. Contact details come from `.env`
-  (`BUILDER_EMAIL`, `BUILDER_LINKEDIN`; copy `.env.example`); a row with no value is hidden.
+- ~~**About text:**~~ done 2026-11-28: contact details are in `.env` (`BUILDER_EMAIL`, `BUILDER_LINKEDIN`,
+  `BUILDER_GITHUB`), and the "why" paragraph shows under the About page title. Rewrite it in
+  `web/src/content/about.json` any time.
 - **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
   `noindex` header is included.
 - **Giving feedback:** run `npm run dev` from the repo root (add `-- --host` to use your phone on the same Wi-Fi).

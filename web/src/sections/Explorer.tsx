@@ -1,6 +1,8 @@
-// Section 4: Explorer. Industry -> product type -> checker in three clicks or fewer.
+// Checkers page: industry tabs, product-type buttons and one ranked table (feedback F-027).
+// Industry -> product type -> checker in three clicks or fewer.
 // URL state: ?industry=…&product=…&checker=…&q=…
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CheckerDetail } from "../components/CheckerDetail";
 import { Collapse, FadeIn } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
@@ -9,8 +11,8 @@ import { scrollToId, setUrl, useUrlState } from "../lib/url";
 import type { Checker, Group, Industry, ProductType } from "../types";
 import { EChart } from "../components/EChart";
 import { InfoTip, Term } from "../components/InfoTip";
-import { Breadcrumb, CategoryBar, ListRow, RowList, ScoreBar, ScoreTable } from "../components/lists";
-import { DepthTag, EstimateTag, LegalTag, PainTag, Section, SectionHeader, Tag, Toggle, TypeTag, cx } from "../components/primitives";
+import { ScoreBar } from "../components/lists";
+import { EstimateTag, LegalTag, Section, SectionHeader, Tag, Toggle, TypeTag, cx } from "../components/primitives";
 import { SearchBox } from "../components/SearchBox";
 
 const depthOrder = { full: 0, count: 1, next: 2 } as const;
@@ -36,7 +38,9 @@ export function Explorer({ core }: { core: CoreData }) {
   const groupName = useCallback((id: string) => groupById.get(id)?.name ?? "—", [groupById]);
 
   const ind = industries.find((i) => i.id === url.industry);
-  const pt = core.productTypes.find((p) => p.id === url.product && p.industryId === ind?.id);
+  const active = ind ?? industries[0]; // the first industry is open until one is chosen
+  const pt = core.productTypes.find((p) => p.id === url.product && p.industryId === active.id);
+  const activePts = sortProductTypes(core.productTypes.filter((p) => p.industryId === active.id));
 
   const openIndustry = (id: string | null) => setUrl({ industry: id, product: null, checker: null });
   const openProduct = (id: string | null) => setUrl({ product: id, checker: null });
@@ -53,12 +57,6 @@ export function Explorer({ core }: { core: CoreData }) {
     setUrl({ industry: industryId, product: productId, checker: c.id, q: null });
     setView("list");
   }
-
-  const crumbs = [
-    { label: "All industries", onClick: () => openIndustry(null) },
-    ...(ind ? [{ label: ind.name, onClick: () => openProduct(null) }] : []),
-    ...(pt ? [{ label: pt.name }] : []),
-  ];
 
   return (
     <Section id="explore" label="Explorer" sectionRef={ref}>
@@ -114,47 +112,44 @@ export function Explorer({ core }: { core: CoreData }) {
           />
         ) : (
           <>
-            <Breadcrumb parts={crumbs} />
-            <div className="flex flex-col gap-px">
+            {/* Industries as tabs, then one table of checkers filtered by product type (feedback F-027):
+                no dropdown inside a dropdown. */}
+            <div role="tablist" aria-label="Industries" className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
               {industries.map((i) => {
-                const open = i.id === url.industry;
-                const panelId = `ind-panel-${i.id}`;
+                const selected = i.id === active.id;
                 return (
-                  <div key={i.id}>
-                    <CategoryBar
-                      label={i.name}
-                      count={i.depth === "next" ? "Next step" : plural(i.nCheckers, "checker")}
-                      expanded={open}
-                      controls={panelId}
-                      onToggle={() => openIndustry(open ? null : i.id)}
-                    />
-                    <Collapse open={open} id={panelId}>
-                      <IndustrySummary ind={i} date={core.meta.snapshotDate} />
-                      {i.depth === "full" && !pt && (
-                        <FadeIn key="products">
-                          <ProductList
-                            pts={sortProductTypes(core.productTypes.filter((p) => p.industryId === i.id))}
-                            onOpen={openProduct}
-                          />
-                        </FadeIn>
-                      )}
-                      {i.depth === "full" && pt && (
-                        <FadeIn key={`checkers-${pt.id}`}>
-                          <CheckerList
-                            pt={pt}
-                            checkers={heavy?.checkers ?? null}
-                            groupName={groupName}
-                            openId={url.checker}
-                            onBack={() => openProduct(null)}
-                          />
-                        </FadeIn>
-                      )}
-                      {i.depth === "count" && <CountOnly ind={i} />}
-                      {i.depth === "next" && <NextStep ind={i} />}
-                    </Collapse>
-                  </div>
+                  <button
+                    key={i.id}
+                    type="button"
+                    role="tab"
+                    id={`tab-${i.id}`}
+                    aria-selected={selected}
+                    aria-controls="industry-panel"
+                    onClick={() => openIndustry(i.id)}
+                    className={cx(
+                      "text-left px-4 lg:px-5 py-4 ease transition-colors [&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1",
+                      selected ? "bg-black text-white" : "bg-white text-ink hover:bg-surface",
+                    )}
+                  >
+                    <span className="block text-[15px] lg:text-[16px] font-medium leading-snug">{i.name}</span>
+                    <span className={cx("block mt-1 t-mono !text-[12px]", selected ? "text-accent" : "text-muted")}>{plural(i.nCheckers, "checker")}</span>
+                  </button>
                 );
               })}
+            </div>
+            <div id="industry-panel" role="tabpanel" aria-labelledby={`tab-${active.id}`}>
+              <FadeIn key={active.id}>
+                <IndustrySummary ind={active} date={core.meta.snapshotDate} />
+                <ProductButtons pts={activePts} total={active.nCheckers ?? 0} selected={pt?.id ?? null} onPick={openProduct} />
+                <CheckerTable
+                  key={`${active.id}-${pt?.id ?? "all"}`}
+                  ind={active}
+                  pt={pt ?? null}
+                  checkers={heavy?.checkers ?? null}
+                  groupName={groupName}
+                  openId={url.checker}
+                />
+              </FadeIn>
             </div>
           </>
         )}
@@ -172,7 +167,6 @@ function IndustrySummary({ ind, date }: { ind: Industry; date: string }) {
         <p className="text-ink text-[18px] lg:text-[20px] leading-snug">{ind.plainDescription}</p>
         <p className="text-[14px] text-muted mt-2">Includes: {ind.subSectors.join(" · ")}</p>
         <div className="flex flex-wrap gap-2 mt-4">
-          <DepthTag depth={ind.depth} />
           <LegalTag legal={ind.legallyRequired} />
         </div>
       </div>
@@ -225,71 +219,101 @@ function IndustrySummary({ ind, date }: { ind: Industry; date: string }) {
   );
 }
 
-// ---------- level 2: product types ----------
-function ProductList({ pts, onOpen }: { pts: ProductType[]; onOpen: (id: string) => void }) {
+// ---------- product types: one row of buttons (F-027) ----------
+const PAIN_DOT = { capacity: "var(--capacity)", competition: "var(--competition)", none: "#c4c9d4" } as const;
+
+function ProductButtons({ pts, total, selected, onPick }: { pts: ProductType[]; total: number; selected: string | null; onPick: (id: string | null) => void }) {
+  const chip = (active: boolean) =>
+    cx(
+      "inline-flex items-center gap-2 h-9 px-3 border text-[14px] ease transition-colors",
+      active ? "bg-black text-white border-black" : "bg-white text-ink border-line hover:border-ink",
+    );
   return (
-    <RowList>
-      {pts.map((p) => (
-        <ListRow
-          key={p.id}
-          title={p.name}
-          meta={
-            <>
-              {plural(p.nCheckers, "checker")} · {p.legalBasis}
-            </>
-          }
-          right={<PainTag pain={p.painType} />}
-          action="View checkers"
-          onClick={() => onOpen(p.id)}
-        />
-      ))}
-    </RowList>
+    <div className="border border-line border-t-0 bg-white px-5 lg:px-6 py-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-3">
+        <p className="t-eyebrow !text-[11px] text-muted">Product types</p>
+        <p className="text-[12px] text-muted flex flex-wrap gap-x-4">
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="w-2 h-2" style={{ background: PAIN_DOT.capacity }} /> Scarce: few checkers
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="w-2 h-2" style={{ background: PAIN_DOT.competition }} /> Crowded: many checkers
+          </span>
+        </p>
+      </div>
+      <div role="group" aria-label="Product types" className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={!selected} onClick={() => onPick(null)} className={chip(!selected)}>
+          All <span className="t-mono !text-[12px] opacity-70">{formatInt(total)}</span>
+        </button>
+        {pts.map((p) => (
+          <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => onPick(p.id)} className={chip(selected === p.id)}>
+            <span aria-hidden="true" className="w-2 h-2 shrink-0" style={{ background: PAIN_DOT[p.painType] }} />
+            {p.name}
+            <span className="t-mono !text-[12px] opacity-70">{formatInt(p.nCheckers)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
-// ---------- level 3: checkers ----------
-function CheckerList({
+// ---------- checkers: one table, ranked by target score (F-027) ----------
+const FIRST_ROWS = 25;
+
+function CheckerTable({
+  ind,
   pt,
   checkers,
   groupName,
   openId,
-  onBack,
 }: {
-  pt: ProductType;
+  ind: Industry;
+  pt: ProductType | null;
   checkers: Checker[] | null;
   groupName: (id: string) => string;
   openId?: string;
-  onBack: () => void;
 }) {
   const list = useMemo(
-    () => (checkers ?? []).filter((c) => c.productTypeIds.includes(pt.id)).sort((a, b) => b.targetScore - a.targetScore),
-    [checkers, pt.id],
+    () =>
+      (checkers ?? [])
+        .filter((c) => (pt ? c.productTypeIds.includes(pt.id) : c.industryIds.includes(ind.id)))
+        .sort((a, b) => b.targetScore - a.targetScore || a.name.localeCompare(b.name)),
+    [checkers, pt, ind.id],
   );
+  const openIndex = openId ? list.findIndex((c) => c.id === openId) : -1;
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll || openIndex >= FIRST_ROWS ? list : list.slice(0, FIRST_ROWS);
   return (
-    <div className="border border-line border-t-0 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 lg:px-6 py-4 border-b border-line">
-        <button type="button" onClick={onBack} className="t-eyebrow !text-[12px] text-accent-strong hover:text-ink">
-          ← Back to product types
-        </button>
-        <span className="flex items-center gap-3 t-eyebrow !text-[12px] text-muted">
-          {pt.name} · {plural(pt.nCheckers, "checker")} <PainTag pain={pt.painType} />
-        </span>
+    <div id="checker-table" className="border border-line border-t-0 bg-white">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 px-5 lg:px-6 py-4 border-b border-line">
+        <p className="text-ink text-[16px] font-medium">
+          {pt ? pt.name : `All ${ind.name.toLowerCase()} checkers`}
+        </p>
+        <p className="t-eyebrow !text-[12px] text-muted">
+          {plural(list.length, "checker")} · ranked by target score
+        </p>
+      </div>
+      <div aria-hidden="true" className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3 border-b border-line t-eyebrow !text-[11px] text-muted">
+        <span className="col-span-6">Checker</span>
+        <span className="col-span-2">Country</span>
+        <span className="col-span-2">Type</span>
+        <span className="col-span-2">Target score</span>
       </div>
       {!checkers ? (
         <p className="px-6 py-8 text-muted">Loading checkers…</p>
       ) : list.length === 0 ? (
-        <p className="px-6 py-8 text-muted">
-          No checkers match.{" "}
-          <button type="button" onClick={onBack} className="underline">
-            Back to all product types
-          </button>
-        </p>
+        <p className="px-6 py-8 text-muted">No checkers for this product type.</p>
       ) : (
         <ul className="list-none m-0 p-0 divide-y divide-line">
-          {list.map((c) => (
+          {shown.map((c) => (
             <CheckerRow key={c.id} c={c} groupName={groupName(c.parentGroupId)} startOpen={c.id === openId} />
           ))}
         </ul>
+      )}
+      {list.length > shown.length && (
+        <button type="button" onClick={() => setShowAll(true)} className="w-full border-t border-line px-6 py-4 t-eyebrow !text-[12px] text-accent-strong hover:bg-surface ease transition-colors">
+          Show all {formatInt(list.length)} checkers
+        </button>
       )}
     </div>
   );
@@ -309,122 +333,42 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
     setOpen((o) => !o);
     setUrl({ checker: open ? null : c.id });
   };
+  const group = groupLabel(c, groupName);
   return (
     <li ref={li} className={cx("ease transition-colors", open && "bg-surface")}>
-      <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 px-5 lg:px-6 py-5 lg:py-7">
-        <button type="button" onClick={toggle} aria-expanded={open} aria-controls={panelId} className="group text-left flex-1 min-w-0">
-          <span className="t-row block group-hover:text-accent-strong ease transition-colors">{c.name}</span>
-          <span className="t-eyebrow !text-[12px] text-muted block mt-2">
-            {countryName(c.country)}
-            {groupLabel(c, groupName) && <> · {groupLabel(c, groupName)}</>}
-            {c.nbNumber && <> · NB {c.nbNumber}</>}
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="group w-full text-left grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-center px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
+      >
+        <span className="lg:col-span-6 min-w-0">
+          <span className="block text-ink text-[17px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
+          <span className="block mt-1 text-[13px] text-muted">
+            {[group, c.nbNumber && `NB ${c.nbNumber}`].filter(Boolean).join(" · ") || "Independent"}
           </span>
-          <span className="flex flex-wrap gap-2 mt-3">
-            <TypeTag type={c.checkerType} />
-            <LegalTag legal={c.legallyRequired ? "yes" : "no"} />
-            {c.ukApproved === true && (
-              <span title="Its parent group also has a body on the UK conformity-assessment register for this industry">
-                <Tag variant="accent">UK</Tag>
-              </span>
-            )}
-          </span>
-        </button>
-        <div className="flex items-center gap-6 lg:shrink-0">
+        </span>
+        <span className="lg:col-span-2 text-[14px] text-ink-2">{countryName(c.country)}</span>
+        <span className="lg:col-span-2 flex flex-wrap gap-2">
+          <TypeTag type={c.checkerType} />
+          {c.ukApproved === true && (
+            <span title="Its parent group also has a body on the UK conformity-assessment register for this industry">
+              <Tag variant="accent">UK</Tag>
+            </span>
+          )}
+        </span>
+        <span className="lg:col-span-2 flex items-center gap-3">
           <ScoreBar score={c.targetScore} />
-          <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="t-eyebrow !text-[12px] text-muted hover:text-ink whitespace-nowrap">
-            Official record ↗
-          </a>
-        </div>
-      </div>
+          <span aria-hidden="true" className={cx("text-muted ease transition-transform", open && "rotate-45")}>
+            +
+          </span>
+        </span>
+      </button>
       <Collapse open={open} id={panelId}>
-        <div className="px-5 lg:px-6 pb-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div>
-            <p className="t-eyebrow !text-[11px] text-muted mb-2">Why this score</p>
-            <ScoreTable breakdown={c.scoreBreakdown} />
-          </div>
-          <div>
-            <p className="t-eyebrow !text-[11px] text-muted mb-3">Reasons</p>
-            <ul className="list-none m-0 p-0 flex flex-col gap-3 text-[15px] text-ink-2">
-              {c.scoreReasons.map((r) => (
-                <li key={r} className="border-l-2 border-line pl-3">
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="t-eyebrow !text-[11px] text-muted mb-3">First-call questions</p>
-            <ol className="list-none m-0 p-0 flex flex-col gap-3 text-[15px] text-ink-2">
-              {c.firstCallQuestions.map((q, i) => (
-                <li key={q} className={cx("border-l-2 pl-3", i === 0 ? "border-accent-strong" : "border-line")}>
-                  {q}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <CheckerDetail c={c} className="px-5 lg:px-6 pb-8 pt-2" />
       </Collapse>
     </li>
-  );
-}
-
-// ---------- COUNT ONLY / NEXT STEP ----------
-function CountOnly({ ind }: { ind: Industry }) {
-  const rows = ind.countBreakdown ?? [];
-  return (
-    <div className="border border-line border-t-0 bg-white px-5 lg:px-6 py-6">
-      <p className="text-[15px] text-ink-2 prose-measure">
-        <strong className="font-medium text-ink">Count only.</strong> These certificates are{" "}
-        <Term k="voluntary">voluntary</Term> and issued under{" "}
-        <Term k="accreditation">accreditation</Term>, not product law, so there is no EU-wide list of product scopes to break down.
-        Counts below come from national accreditation bodies.
-      </p>
-      {rows.length > 0 && (
-        <table className="mt-6 w-full max-w-xl border-collapse text-[15px]">
-          <thead>
-            <tr className="t-eyebrow !text-[11px] text-muted text-left">
-              <th className="py-2 font-medium">Country</th>
-              <th className="py-2 font-medium">Scheme</th>
-              <th className="py-2 font-medium text-right">Checkers</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={`${r.country}-${r.scheme}`} className="border-t border-line">
-                <td className="py-3">{countryName(r.country)}</td>
-                <td className="py-3">{r.scheme}</td>
-                <td className="py-3 text-right t-mono">{formatInt(r.n)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
-  );
-}
-
-function NextStep({ ind }: { ind: Industry }) {
-  return (
-    <div className="border border-line border-t-0 border-dashed bg-white px-5 lg:px-6 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div>
-        <p className="t-eyebrow !text-[11px] text-muted mb-2">Data needed</p>
-        <p className="text-[15px] text-ink-2">{ind.nextStep?.dataNeeded ?? "—"}</p>
-      </div>
-      <div>
-        <p className="t-eyebrow !text-[11px] text-muted mb-2">Where it lives</p>
-        <p className="text-[15px] text-ink-2">
-          {ind.nextStep?.whereItLives ?? "—"}
-          {ind.nextStep?.url && (
-            <>
-              {" "}
-              <a href={ind.nextStep.url} target="_blank" rel="noreferrer" className="underline">
-                Source ↗
-              </a>
-            </>
-          )}
-        </p>
-      </div>
-    </div>
   );
 }
 

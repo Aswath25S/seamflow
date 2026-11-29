@@ -95,6 +95,7 @@ def write_about(builder: Builder, path: Path = WEB_CONTENT_DIR / "about.json") -
         "why": current.get("why", ""),
         "email": builder.email,
         "linkedin": builder.linkedin,
+        "github": builder.github,
         "site": builder.site,
     }
     if "_draft" in current:

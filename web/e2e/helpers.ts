@@ -2,9 +2,9 @@ import type { Page } from "@playwright/test";
 
 // The site's pages and the sections on each (D-43; mirrors src/lib/route.ts).
 export const PAGES: { path: string; sections: string[] }[] = [
-  { path: "/", sections: ["top", "numbers", "how", "industries"] },
+  { path: "/", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", sections: ["explore"] },
-  { path: "/pain", sections: ["pain"] },
+  { path: "/scarce-crowded", sections: ["pain"] },
   { path: "/targets", sections: ["targets", "groups"] },
   { path: "/market", sections: ["market", "charts"] },
   { path: "/method", sections: ["method", "questions"] },

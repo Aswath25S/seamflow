@@ -5,7 +5,7 @@ import { SITE_TITLE, installLinkHandler, navigate, oldPathTarget, pageFor, pageF
 import { Nav } from "./components/Nav";
 import { MockBanner } from "./components/misc";
 import { NextPage } from "./components/NextPage";
-import { Hero, HowToRead, IndustryLinks, KeyNumbers } from "./sections/Top";
+import { Hero, IndustryLinks, KeyNumbers } from "./sections/Top";
 import { Explorer } from "./sections/Explorer";
 import { Pain, PlatformDeals, Targets } from "./sections/Middle";
 import { AboutSection, Charts, Footer, Market, Method, OpenQuestions } from "./sections/Bottom";
@@ -16,7 +16,7 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
   switch (path) {
     case "/checkers":
       return <Explorer core={core} />;
-    case "/pain":
+    case "/scarce-crowded":
       return <Pain core={core} />;
     case "/targets":
       return (
@@ -46,7 +46,6 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
         <>
           <Hero core={core} />
           <KeyNumbers core={core} />
-          <HowToRead core={core} />
           <IndustryLinks core={core} />
         </>
       );

@@ -27,7 +27,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
         intro: "Open an industry, then a product type, then a checker. Each checker comes with a target score, the reasons behind it and the questions to ask.",
       };
     }
-    case "/pain": {
+    case "/scarce-crowded": {
       const cap = productTypes.filter((p) => p.painType === "capacity").length;
       const comp = productTypes.filter((p) => p.painType === "competition").length;
       return {
@@ -43,8 +43,8 @@ export function pageHead(path: string, core: CoreData): Head | null {
     case "/market": {
       const total = marketTotal(core);
       return {
-        title: `About **${formatEur(total.mid)} a year**, between ${formatEur(total.low)} and ${formatEur(total.high)}`,
-        intro: "An estimate, not a count: approved checkers × reviewers per checker × price per reviewer. Every assumption is labelled and you can change it here.",
+        title: `If every approved checker bought, the market would be **about ${formatEur(total.mid)} a year**`,
+        intro: `An estimate, not a count: reviewers at each checker × a price per reviewer. With low or high assumptions it runs from ${formatEur(total.low)} to ${formatEur(total.high)}; change them below.`,
       };
     }
     case "/method":
@@ -53,10 +53,10 @@ export function pageHead(path: string, core: CoreData): Head | null {
         intro: "Where the data comes from, how it was turned into product types, groups and scores, and what it can't tell you yet.",
       };
     case "/about": {
-      const about = aboutJson as { name: string; role: string };
+      const about = aboutJson as { name: string; role: string; why: string };
       return {
         title: `Built by ${about.name} for the **${about.role}** role at Seamflow`,
-        intro: "Why this map exists, and how to get in touch.",
+        intro: about.why, // the "why" paragraph lives here now (feedback F-029)
       };
     }
     default:

@@ -1,5 +1,7 @@
-// Sections 5–7: Where the pain is, Platform deals, Who to call first.
+// Scarce & crowded (the pain section), Platform deals, Who to call first.
 import { useMemo, useRef, useState } from "react";
+import { CheckerDetail } from "../components/CheckerDetail";
+import { FilterRow, FilterSelect } from "../components/FilterSelect";
 import { Collapse } from "../components/motion";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
@@ -8,10 +10,9 @@ import { scrollToId, setUrl, useUrlState } from "../lib/url";
 import type { Checker, Group, PainType, ProductType } from "../types";
 import { Heatmap } from "../components/Heatmap";
 import { InfoTip, Term } from "../components/InfoTip";
-import { CategoryBar, ScoreBar } from "../components/lists";
+import { ScoreBar } from "../components/lists";
 import { Sheet } from "../components/misc";
 import { EstimateTag, LinkButton, PainTag, Section, SectionHeader, Tag, TypeTag, cx } from "../components/primitives";
-import { UiCardStatus } from "../components/UiCard";
 
 function openInExplorer(industry: string, product?: string | null, checker?: string | null) {
   setUrl({ industry, product: product ?? null, checker: checker ?? null, group: null });
@@ -46,11 +47,11 @@ export function Pain({ core }: { core: CoreData }) {
   ];
   const max = Math.max(1, ...pts.map((p) => p.nCheckers));
   return (
-    <Section id="pain" dark label="Where the pain is">
+    <Section id="pain" dark label="Scarce and crowded product types">
       <div className="container-x section-y">
         <SectionHeader
           dark
-          eyebrow="Where the pain is"
+          eyebrow="Scarce and crowded"
           title="Two kinds of pain, **two ways in**"
           note={
             <>
@@ -303,68 +304,58 @@ export function Targets({ core }: { core: CoreData }) {
     .slice(0, TOP_TARGETS);
   const anyFilter = !!(url.f_industry || url.f_country || url.f_type || url.f_size || url.uk);
 
-  const select = (key: "f_industry" | "f_country" | "f_type" | "f_size", label: string, options: { value: string; label: string }[]) => (
-    <label className="flex flex-col flex-1 min-w-[150px] border border-line -ml-px -mt-px first:ml-0">
-      <span className="t-eyebrow !text-[11px] text-muted px-3 pt-2">{label}</span>
-      <select
-        value={url[key] ?? ""}
-        onChange={(e) => setUrl({ [key]: e.target.value || null })}
-        className="h-10 px-3 bg-white text-ink text-[15px] outline-none appearance-none cursor-pointer"
-      >
-        <option value="">All</option>
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
+  const resetAll = () => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null });
 
   return (
     <Section id="targets" label="Who to call first" sectionRef={ref}>
       <div className="container-x section-y">
         <SectionHeader eyebrow="Who to call first" title={`${TOP_TARGETS} starting points, **with the questions to ask**`} />
-        <div className="flex flex-wrap items-stretch mb-6 pl-px pt-px">
-          {select("f_industry", "Industry", core.industries.filter((i) => i.depth === "full").map((i) => ({ value: i.id, label: i.name })))}
-          {select("f_country", "Country", countries.map((c) => ({ value: c, label: countryName(c) })))}
-          {select("f_type", "Checker type", Object.entries(TYPE_LABEL).map(([value, label]) => ({ value, label })))}
-          {select("f_size", "Size", (["XL", "L", "M", "S", "unknown"] as const).map((s) => ({ value: s, label: SIZE_LABEL[s] })))}
+        <FilterRow>
+          <FilterSelect label="Industry" value={url.f_industry ?? ""} onChange={(v) => setUrl({ f_industry: v })} options={core.industries.map((i) => ({ value: i.id, label: i.name }))} />
+          <FilterSelect label="Country" value={url.f_country ?? ""} onChange={(v) => setUrl({ f_country: v })} options={countries.map((c) => ({ value: c, label: countryName(c) }))} />
+          <FilterSelect label="Checker type" value={url.f_type ?? ""} onChange={(v) => setUrl({ f_type: v })} options={Object.entries(TYPE_LABEL).map(([value, label]) => ({ value, label }))} />
+          <FilterSelect label="Size" value={url.f_size ?? ""} onChange={(v) => setUrl({ f_size: v })} options={(["XL", "L", "M", "S", "unknown"] as const).map((s) => ({ value: s, label: SIZE_LABEL[s] }))} />
+        </FilterRow>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-3 mb-6 min-h-8">
           {hasUk && (
-            <button
-              type="button"
-              aria-pressed={url.uk === "1"}
-              onClick={() => setUrl({ uk: url.uk === "1" ? null : "1" })}
-              className={cx("-ml-px -mt-px px-5 min-h-[62px] t-eyebrow !text-[12px] border", url.uk === "1" ? "bg-black text-white border-black" : "bg-white text-ink border-line")}
-            >
-              UK lens
-            </button>
+            <label className="inline-flex items-center gap-2 text-[14px] text-ink-2 cursor-pointer">
+              <input type="checkbox" checked={url.uk === "1"} onChange={() => setUrl({ uk: url.uk === "1" ? null : "1" })} className="accent-[var(--accent-strong)] w-4 h-4" />
+              Only groups also on the UK register
+            </label>
           )}
           {anyFilter && (
-            <button
-              type="button"
-              onClick={() => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null })}
-              className="-ml-px -mt-px px-5 min-h-[62px] t-eyebrow !text-[12px] border border-line text-accent-strong"
-            >
-              Reset
+            <button type="button" onClick={resetAll} className="t-eyebrow !text-[12px] text-accent-strong hover:text-ink">
+              Reset filters
             </button>
           )}
         </div>
-        <CategoryBar label="Top targets" count={`${filtered.length} shown`} />
-        <ul className="list-none m-0 p-0 border border-line border-t-0 divide-y divide-line">
-          {!heavy && <li className="px-6 py-8 text-muted">Loading…</li>}
-          {heavy && filtered.length === 0 && (
-            <li className="px-6 py-8 text-muted">
-              No checkers match.{" "}
-              <button type="button" className="underline" onClick={() => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null })}>
-                Reset the filters
-              </button>
-            </li>
-          )}
-          {filtered.map((c, i) => (
-            <TargetRow key={c.id} c={c} rank={i + 1} meta={[indName(c.industryIds[0]), countryName(c.country), groupLabel(c, groupName(c.parentGroupId))].filter(Boolean).join(" · ")} />
-          ))}
-        </ul>
+        <div className="border border-line bg-white">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 px-5 lg:px-6 py-4 border-b border-line">
+            <p className="text-ink text-[16px] font-medium">Top targets</p>
+            <p className="t-eyebrow !text-[12px] text-muted">{filtered.length} shown · ranked by target score</p>
+          </div>
+          <div aria-hidden="true" className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3 border-b border-line t-eyebrow !text-[11px] text-muted">
+            <span className="col-span-1">#</span>
+            <span className="col-span-5">Checker</span>
+            <span className="col-span-2">Industry</span>
+            <span className="col-span-2">Country</span>
+            <span className="col-span-2">Target score</span>
+          </div>
+          <ul className="list-none m-0 p-0 divide-y divide-line">
+            {!heavy && <li className="px-6 py-8 text-muted">Loading…</li>}
+            {heavy && filtered.length === 0 && (
+              <li className="px-6 py-8 text-muted">
+                No checkers match.{" "}
+                <button type="button" className="underline" onClick={resetAll}>
+                  Reset the filters
+                </button>
+              </li>
+            )}
+            {filtered.map((c, i) => (
+              <TargetRow key={c.id} c={c} rank={i + 1} industry={indName(c.industryIds[0])} group={groupLabel(c, groupName(c.parentGroupId))} />
+            ))}
+          </ul>
+        </div>
         <p className="mt-6 text-[14px] text-muted prose-measure">
           Customer names aren't public, so some of these may already be customers. This list is a starting point, not a verdict.
           Seamflow's pipeline data would sharpen it in minutes.{" "}
@@ -378,42 +369,35 @@ export function Targets({ core }: { core: CoreData }) {
   );
 }
 
-function TargetRow({ c, rank, meta }: { c: Checker; rank: number; meta: string }) {
+function TargetRow({ c, rank, industry, group }: { c: Checker; rank: number; industry: string; group: string }) {
   const [open, setOpen] = useState(false);
   const id = `tgt-${c.id}`;
+  // Same row layout as the Checkers table (feedback F-031).
   return (
     <li className={cx("ease transition-colors", open && "bg-surface")}>
-      <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 px-5 lg:px-6 py-5 lg:py-7">
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} className="group flex-1 min-w-0 text-left flex gap-4 items-baseline">
-          <span className="t-mono text-muted w-7 shrink-0">{String(rank).padStart(2, "0")}</span>
-          <span className="min-w-0">
-            <span className="t-row block group-hover:text-accent-strong ease transition-colors">{c.name}</span>
-            <span className="t-eyebrow !text-[12px] text-muted block mt-2">{meta}</span>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={id}
+        className="group w-full text-left grid grid-cols-[2.5rem_1fr] lg:grid-cols-12 gap-x-4 gap-y-2 lg:gap-6 items-center px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
+      >
+        <span className="lg:col-span-1 t-mono text-muted row-span-3 lg:row-span-1 self-start lg:self-center pt-0.5 lg:pt-0">{String(rank).padStart(2, "0")}</span>
+        <span className="lg:col-span-5 min-w-0">
+          <span className="block text-ink text-[17px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
+          <span className="block mt-1 text-[13px] text-muted">{[group, c.nbNumber && `NB ${c.nbNumber}`].filter(Boolean).join(" · ") || "Independent"}</span>
+        </span>
+        <span className="lg:col-span-2 text-[14px] text-ink-2">{industry}</span>
+        <span className="lg:col-span-2 text-[14px] text-ink-2">{countryName(c.country)}</span>
+        <span className="lg:col-span-2 flex items-center gap-3 col-start-2 lg:col-start-auto">
+          <ScoreBar score={c.targetScore} />
+          <span aria-hidden="true" className={cx("text-muted ease transition-transform", open && "rotate-45")}>
+            +
           </span>
-        </button>
-        <div className="flex items-center gap-6 pl-11 lg:pl-0">
-          <ScoreBar score={c.targetScore} breakdown={c.scoreBreakdown} />
-          <span aria-hidden="true" className="text-muted hidden lg:inline">
-            {open ? "−" : "+"}
-          </span>
-        </div>
-      </div>
+        </span>
+      </button>
       <Collapse open={open} id={id}>
-        <div className="px-5 lg:px-6 pb-8 lg:pl-[68px]">
-          <div className="bg-black p-4 lg:p-6 max-w-3xl">
-            <UiCardStatus
-              title={`${c.name.toLowerCase().replace(/\s+/g, "_")}.brief`}
-              tag={<Tag variant="dark">{TYPE_LABEL[c.checkerType]}</Tag>}
-              rows={[
-                ...c.scoreReasons.map((r) => ({ label: r, tag: "Why" })),
-                ...c.firstCallQuestions.map((q, i) => ({ label: q, tag: "Ask", active: i === 0 })),
-              ]}
-            />
-            <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="inline-block mt-4 t-eyebrow !text-[12px] text-accent hover:text-white">
-              Official record ↗
-            </a>
-          </div>
-        </div>
+        <CheckerDetail c={c} className="px-5 lg:px-6 pb-8 pt-2 lg:pl-[calc(8.33%+1.5rem)]" />
       </Collapse>
     </li>
   );

@@ -9,9 +9,9 @@ export type PageDef = { path: string; label: string; blurb: string; sections: st
 // Seven pages, modelled on the builder's hyphenate project (feedback F-002, F-008; DECISIONS D-43):
 // one short noun per page, Method and About last.
 export const PAGES: PageDef[] = [
-  { path: "/", label: "Overview", blurb: "What this is, the four findings and the key numbers", sections: ["top", "numbers", "how", "industries"] },
+  { path: "/", label: "Overview", blurb: "What this is, the four findings and the key numbers", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", label: "Checkers", blurb: "Every industry, product type and approved checker", sections: ["explore"] },
-  { path: "/pain", label: "Pain", blurb: "Where checkers are scarce, and where they crowd", sections: ["pain"] },
+  { path: "/scarce-crowded", label: "Scarce & crowded", blurb: "Product types where checkers are scarce, and where they crowd", sections: ["pain"] },
   { path: "/targets", label: "Targets", blurb: "Who to call first, and the biggest group-wide deals", sections: ["targets", "groups"] },
   { path: "/market", label: "Market", blurb: "Market size by industry, with assumptions you can change", sections: ["market", "charts"] },
   { path: "/method", label: "Method", blurb: "Sources, method, limits and open questions", sections: ["method", "questions"] },
@@ -19,7 +19,7 @@ export const PAGES: PageDef[] = [
 ];
 
 /** Paths used by earlier versions of the site, kept working (D-42 → D-43). */
-const OLD_PATHS: Record<string, string> = { "/explore": "/checkers", "/where-to-sell": "/targets" };
+const OLD_PATHS: Record<string, string> = { "/explore": "/checkers", "/where-to-sell": "/targets", "/pain": "/scarce-crowded" };
 export function oldPathTarget(pathname: string): string | null {
   const p = pathname.replace(/\/+$/, "") || "/";
   return OLD_PATHS[p] ?? null;

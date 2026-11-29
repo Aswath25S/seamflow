@@ -35,11 +35,12 @@ class Builder:
     email: str
     linkedin: str
     site: str
+    github: str = ""
 
     @property
     def user_agent(self) -> str:
-        contact = self.email or self.site
-        return f"TICMarketMapBot/1.0 (+contact: {contact})"
+        # The portfolio site, never the email: the email is for the About page only (feedback F-029).
+        return f"TICMarketMapBot/1.0 (+contact: {self.site})"
 
 
 def load_builder() -> Builder:
@@ -49,4 +50,5 @@ def load_builder() -> Builder:
         email=env.get("BUILDER_EMAIL", ""),
         linkedin=env.get("BUILDER_LINKEDIN", ""),
         site=env.get("BUILDER_SITE", "https://aswath.app"),
+        github=env.get("BUILDER_GITHUB", ""),
     )

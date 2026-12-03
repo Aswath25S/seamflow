@@ -188,3 +188,7 @@ a { color: inherit; }
   .fade-in { animation: none; }
 }
 
+/* Market's four boxes: smaller numbers than the key-number strip (feedback F-068). */
+.t-stat.t-stat-compact { --stat-max: 52px; }
+@media (min-width: 768px) { .t-stat.t-stat-compact { --stat-max: 64px; } }
+@media (min-width: 1280px) { .t-stat.t-stat-compact { --stat-max: 80px; } }

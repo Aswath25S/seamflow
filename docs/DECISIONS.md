@@ -693,4 +693,12 @@ remain.
     worked example: the top-ranked checker's points. §6 is four plain steps with a worked medium
     checker (40 × €6k = €240k) and the total reviewer count; the formulas moved to one small line
     at the end.
+- **D-54: Market polish (builder feedback F-068 to F-071, 2026-12-03).**
+  - **F-068:** the four Market boxes use a smaller number size (`.t-stat-compact`, at most
+    52/64/80 px against 64/88/112 px). The Overview's key numbers are unchanged.
+  - **F-069:** the reviewers slider hint gives the size bands (small 1–5, medium 6–14, large 15+
+    product types) and says the slider sets the medium guess, with small and large moving in step.
+  - **F-070:** the pain chart's x-axis reads "Number of approved checkers for the product type".
+  - **F-071:** the three chart cells share four rows through CSS subgrid (title and takeaway,
+    chart, note, source and button), so the charts and Download PNG buttons line up.
 

@@ -61,6 +61,7 @@ export function Market({ core }: { core: CoreData }) {
         index={index}
         alt={alt}
         animate={false}
+        compact
         value={r ? r.mid / div : null}
         format={(v) => v.toFixed(v >= 100 ? 0 : 1).replace(/\.0$/, "")}
         prefix="€"
@@ -130,7 +131,7 @@ export function Market({ core }: { core: CoreData }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             <Slider
               label="Reviewers at a medium-sized checker"
-              hint={`Small and large checkers move with it: now ${reviewers("S")} and ${reviewers("L")}. Size comes from how many product types a checker is approved for.`}
+              hint={`We size checkers by how many product types they're approved for: small 1–5, medium 6–14, large 15+. This sets the medium guess; small and large move in step (now ${reviewers("S")} and ${reviewers("L")} reviewers).`}
               value={reviewers("M")}
               display={`${reviewers("M")} reviewers`}
               min={Math.round(base.M.mid * SLIDER_BOUNDS.e.min)}
@@ -218,14 +219,16 @@ const axisText = { color: "#6b7280", fontFamily: "Geist Sans, sans-serif", fontS
 function ChartCell({ meta, height, option, summary, file, first, howToRead }: { meta: ChartMeta; height: number; option: EChartsOption; summary: string; file: string; first?: boolean; howToRead?: string }) {
   const ref = useRef<EChartHandle>(null);
   return (
-    <figure className={cx("m-0 p-5 lg:p-6 flex flex-col", !first && "border-t lg:border-t-0 lg:border-l border-line")}>
+    // Four rows shared across the three charts (subgrid), so the charts, notes and Download PNG
+    // buttons line up whatever the length of each title (feedback F-071).
+    <figure className={cx("m-0 p-5 lg:p-6 flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 lg:gap-0", !first && "border-t lg:border-t-0 lg:border-l border-line")}>
       <figcaption className="mb-4">
         <h3 className="text-ink text-[20px] lg:text-[22px] tracking-[-0.01em] leading-tight">{meta.title}</h3>
         <p className="text-[15px] text-ink-2 mt-2">{meta.takeaway}</p>
       </figcaption>
       <EChart ref={ref} height={height} option={option} label={`${meta.title}. ${summary}`} />
-      {howToRead && <p className="text-[13px] text-muted mt-2">{howToRead}</p>}
-      <div className="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+      <p className="text-[13px] text-muted mt-2">{howToRead}</p>
+      <div className="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 self-end">
         <p className="text-[12px] text-muted">
           Source:{" "}
           <a href={meta.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
@@ -295,13 +298,13 @@ export function Charts({ core }: { core: CoreData }) {
               meta={c.painStrip}
               file="pain-by-product-type.png"
               height={300}
-              howToRead={`Each dot is one product type, placed by how many checkers are approved for it. Rows group them: scarce (${capMax} or fewer checkers), in between, and crowded (${compMin} or more).`}
+              howToRead={`Each dot is one product type. Further right means more checkers are approved to certify it. Rows group them: scarce (${capMax} or fewer checkers), in between, and crowded (${compMin} or more).`}
               summary={`${c.painStrip.rows.filter((r) => r.painType === "capacity").length} product types in capacity pain, ${c.painStrip.rows.filter((r) => r.painType === "competition").length} in competition pain.`}
               option={{
                 animation: false,
                 grid: { left: 8, right: 16, top: 16, bottom: 28, containLabel: true },
                 tooltip: { trigger: "item", formatter: ((p: { data: { name: string; value: [number, number] } }) => `${p.data.name}: ${p.data.value[0]} checkers`) as never },
-                xAxis: { type: "value", name: "Approved checkers", nameLocation: "middle", nameGap: 24, nameTextStyle: axisText, axisLabel: axisText, splitLine: { show: false }, axisLine: { lineStyle: { color: "#e5e7eb" } } },
+                xAxis: { type: "value", name: "Number of approved checkers for the product type", nameLocation: "middle", nameGap: 24, nameTextStyle: axisText, axisLabel: axisText, splitLine: { show: false }, axisLine: { lineStyle: { color: "#e5e7eb" } } },
                 // Rows named for what they mean, with the thresholds (feedback F-065).
                 yAxis: {
                   type: "category",

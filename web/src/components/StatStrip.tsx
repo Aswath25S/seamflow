@@ -46,9 +46,11 @@ export interface StatCellProps {
   info?: ReactNode; // an <InfoTip/>
   animate?: boolean;
   alt?: boolean;
+  /** Smaller numbers, for a strip that sits under controls (feedback F-068). */
+  compact?: boolean;
 }
 
-export function StatCell({ index, value, format, prefix, unit, title, body, estimate, range, info, animate = true, alt }: StatCellProps) {
+export function StatCell({ index, value, format, prefix, unit, title, body, estimate, range, info, animate = true, alt, compact }: StatCellProps) {
   const fmt = format ?? ((v: number) => Math.round(v).toLocaleString("en-GB"));
   const [v, ref] = useCountUp(value ?? 0);
   const shown = value == null ? "—" : fmt(animate ? v : value);
@@ -65,7 +67,7 @@ export function StatCell({ index, value, format, prefix, unit, title, body, esti
         <div className="flex items-baseline gap-1">
           <span className="sr-only">{`${prefix ?? ""}${value == null ? "unknown" : fmt(value)}${unit ?? ""}`}</span>
           {prefix && <span className="t-unit" aria-hidden="true">{prefix}</span>}
-          <span className="t-stat" aria-hidden="true">
+          <span className={cx("t-stat", compact && "t-stat-compact")} aria-hidden="true">
             {shown}
           </span>
           {unit && <span className="t-unit" aria-hidden="true">{unit}</span>}

@@ -1,4 +1,4 @@
-// Bottlenecks (the pain section), Group deals, Top checkers (named in feedback F-049 to F-051).
+// Bottlenecks (scarce and crowded product types), Group deals, Top checkers (named in feedback F-049 to F-051).
 import { useMemo, useRef, useState } from "react";
 import { CheckerDetail } from "../components/CheckerDetail";
 import { FilterRow, FilterSelect } from "../components/FilterSelect";
@@ -23,15 +23,15 @@ function openInExplorer(industry: string, product?: string | null, checker?: str
 /** How many checkers the Targets list shows (also used in the Targets page headline). */
 export const TOP_TARGETS = 15;
 
-// ---------- 5. Where the pain is ----------
+// ---------- 5. Bottlenecks: scarce and crowded ----------
 const PAIN_COPY: Record<Exclude<PainType, "none">, { title: string; copy: string; post: { label: string; url: string } }> = {
   capacity: {
-    title: "Capacity pain",
-    copy: "Few approved checkers usually means long queues: the checkers that exist are stretched, and every hour of expert time saved goes straight to the backlog.",
+    title: "Scarce",
+    copy: "Few approved checkers usually means long queues: the checkers that exist are stretched, and every hour of reviewer time saved goes straight to the backlog.",
     post: { label: "What excites and worries TIC leaders about AI", url: "https://www.seamflow.com/blog/what-excites-and-worries-tic-leaders-about-ai" },
   },
   competition: {
-    title: "Competition pain",
+    title: "Crowded",
     copy: "Many checkers compete for the same manufacturers. Seamflow's own analysis argues turnaround, progress visibility and audit-ready records decide who keeps the client.",
     post: { label: "AI and the competitive landscape in TIC", url: "https://www.seamflow.com/blog/ai-competitive-landscape-tic-five-years" },
   },
@@ -53,13 +53,12 @@ export function Pain({ core }: { core: CoreData }) {
         <SectionHeader
           dark
           eyebrow="Bottlenecks"
-          title="Two kinds of pain, **two ways in**"
+          title="Two kinds of bottleneck, **two ways in**"
           note={
             <>
-              Thresholds: ≤ {a.capacity_pain_max_checkers} checkers = capacity pain; ≥ {a.competition_pain_min_checkers} = competition pain.
-              Change them in the{" "}
+              Scarce: {a.capacity_pain_max_checkers} or fewer approved checkers. Crowded: {a.competition_pain_min_checkers} or more. See{" "}
               <a href="/method#m-pain" className="underline underline-offset-2 hover:text-white">
-                market model notes
+                Method §4
               </a>
               .
             </>
@@ -85,16 +84,16 @@ export function Pain({ core }: { core: CoreData }) {
                 <p className="text-white text-[18px] mt-3">
                   {col.type === "capacity" ? (
                     <>
-                      {col.list.length === 1 ? "has" : "have"} {a.capacity_pain_max_checkers} or fewer approved checkers.{" "}
+                      {col.list.length === 1 ? "has" : "have"} {a.capacity_pain_max_checkers} or fewer approved checkers, so{" "}
                       <Term k="capacityPain" dark>
-                        Capacity pain
+                        queues build up
                       </Term>
                     </>
                   ) : (
                     <>
-                      {col.list.length === 1 ? "has" : "have"} {a.competition_pain_min_checkers} or more approved checkers.{" "}
+                      {col.list.length === 1 ? "has" : "have"} {a.competition_pain_min_checkers} or more approved checkers,{" "}
                       <Term k="competitionPain" dark>
-                        Competition pain
+                        competing for the same manufacturers
                       </Term>
                     </>
                   )}
@@ -109,8 +108,8 @@ export function Pain({ core }: { core: CoreData }) {
                       >
                         <span className="t-mono !text-[12px] text-dark-muted">{String(i + 1).padStart(2, "0")}</span>
                         <span className="min-w-0">
-                          <span className="block text-white text-[16px] truncate group-hover:text-accent ease transition-colors">{p.name}</span>
-                          <span className="block text-[12px] text-dark-muted truncate">{indName(p.industryId)}</span>
+                          <span className="block text-white text-[16px] leading-snug group-hover:text-accent ease transition-colors">{p.name}</span>
+                          <span className="block text-[12px] text-dark-muted mt-0.5">{indName(p.industryId)}</span>
                         </span>
                         <span className="hidden lg:block h-[3px] bg-dark-line relative" aria-hidden="true">
                           <span
@@ -259,7 +258,7 @@ function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; cor
         <ul className="list-none m-0 p-0 border border-line divide-y divide-line">
           {checkers.map((c) => (
             <li key={c.id} className="flex justify-between gap-3 px-3 py-2">
-              <span className="text-ink truncate">{c.name}</span>
+              <span className="text-ink min-w-0">{c.name}</span>
               <span className="t-mono !text-[12px] text-muted shrink-0">
                 {c.country} · {c.targetScore}
               </span>
@@ -381,16 +380,16 @@ function TargetRow({ c, rank, industry, meta }: { c: Checker; rank: number; indu
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className="group w-full text-left grid grid-cols-[2.5rem_1fr] lg:grid-cols-12 gap-x-4 gap-y-2 lg:gap-x-6 items-start px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
+        className="group w-full text-left grid grid-cols-[2.5rem_1fr_1fr] lg:grid-cols-12 gap-x-4 gap-y-2 lg:gap-x-6 items-start px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
       >
         <span className={cx("lg:col-span-1 t-mono text-muted row-span-3 lg:row-span-1", FIRST_LINE)}>{String(rank).padStart(2, "0")}</span>
-        <span className="lg:col-span-4 min-w-0">
+        <span className="col-span-2 lg:col-span-4 min-w-0">
           <span className="block text-ink text-[17px] leading-[26px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
           <span className="block mt-1 text-[13px] text-muted">{meta}</span>
         </span>
         <span className={cx("lg:col-span-2 text-[14px] text-ink-2", FIRST_LINE)}>{industry}</span>
         <span className={cx("lg:col-span-2 text-[14px] text-ink-2", FIRST_LINE)}>{countryName(c.country)}</span>
-        <span className={cx("lg:col-span-3 gap-3 col-start-2 lg:col-start-auto", FIRST_LINE)}>
+        <span className={cx("col-span-2 col-start-2 lg:col-span-3 lg:col-start-auto gap-3", FIRST_LINE)}>
           <ScoreBar score={c.targetScore} />
           <span aria-hidden="true" className={cx("ml-auto text-muted ease transition-transform", open && "rotate-45")}>
             +

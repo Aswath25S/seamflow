@@ -1,5 +1,6 @@
 // Slider, TocBox, GradientTile, Sheet, MockBanner.
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { usePresence } from "./motion";
 import { Tag, cx } from "./primitives";
 
@@ -58,11 +59,12 @@ export function TocBox({ items }: { items: { id: string; label: string }[] }) {
   return (
     <nav aria-label="Table of contents" className="bg-surface border border-line p-6">
       <p className="t-eyebrow text-muted mb-4">Table of contents</p>
-      <ol className="list-none m-0 p-0 flex flex-col gap-2 text-[15px]">
+      <ol className="list-none m-0 p-0 flex flex-col text-[15px]">
         {items.map((it, i) => (
-          <li key={it.id} className="flex gap-3">
+          <li key={it.id} className="flex items-baseline gap-3">
             <span className="t-mono text-muted w-6">{String(i + 1).padStart(2, "0")}</span>
-            <a href={`#${it.id}`} className="text-ink-2 hover:text-accent-strong underline-offset-4 hover:underline">
+            {/* Taller links for a finger, same look (final check, D-55). */}
+            <a href={`#${it.id}`} className="block py-1.5 text-ink-2 hover:text-accent-strong underline-offset-4 hover:underline">
               {it.label}
             </a>
           </li>
@@ -121,8 +123,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   }, [open, sheet.mounted]);
 
   if (!sheet.mounted) return null;
-  return (
-    <div className="fixed inset-0 z-50">
+  // Portalled to <body>: inside the page an ancestor's transform made "fixed" relative to that ancestor,
+  // so on phones the bottom sheet opened off-screen (final check, D-55).
+  return createPortal(
+    <div className="fixed inset-0 z-[70]">
       <div className="sheet-backdrop absolute inset-0 bg-black/40" data-shown={sheet.shown || undefined} onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}
@@ -137,13 +141,14 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
           <h3 id={id} className="text-ink text-[18px] font-medium truncate">
             {title}
           </h3>
-          <button type="button" onClick={onClose} className="t-eyebrow !text-[12px] text-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="shrink-0 h-10 px-2 -mr-2 t-eyebrow !text-[12px] text-muted hover:text-ink">
             Close ✕
           </button>
         </div>
         <div className="p-6">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

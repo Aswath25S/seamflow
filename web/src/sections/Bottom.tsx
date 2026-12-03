@@ -1,5 +1,5 @@
 // Sections 8–12: Market size, Charts, Method, Open questions, About + footer.
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Collapse } from "../components/motion";
 import aboutJson from "../content/about.json";
 import type { CoreData } from "../lib/data";
@@ -168,12 +168,12 @@ export function Market({ core }: { core: CoreData }) {
             <p className="t-eyebrow text-dark-muted mb-6">By industry · mid estimate, € per year</p>
             <ul className="list-none m-0 p-0 flex flex-col gap-4">
               {result?.byIndustry.map((r) => (
-                <li key={r.id} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 items-center">
-                  <span className="text-white text-[15px] truncate">{r.name}</span>
-                  <span className="t-mono !text-[13px] text-dark-muted text-right">
+                <li key={r.id} className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-x-4 gap-y-1 sm:gap-y-2 items-center">
+                  <span className="text-white text-[15px] leading-snug min-w-0">{r.name}</span>
+                  <span className="t-mono !text-[13px] text-dark-muted sm:text-right">
                     <span className="text-white">{formatEur(r.value.mid)}</span> · {formatRange(r.value)}
                   </span>
-                  <span className="col-span-2 h-[3px] bg-dark-line relative" aria-hidden="true">
+                  <span className="mt-1 sm:mt-0 sm:col-span-2 h-[3px] bg-dark-line relative" aria-hidden="true">
                     <span className="absolute inset-y-0 left-0 bg-white" style={{ width: `${(r.value.mid / maxInd) * 100}%` }} />
                   </span>
                 </li>
@@ -187,7 +187,7 @@ export function Market({ core }: { core: CoreData }) {
                 <li key={g.id} className="flex items-baseline justify-between gap-4 py-3 border-b border-dark-line">
                   <span className="flex gap-3 min-w-0">
                     <span className="t-mono !text-[12px] text-dark-muted">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-white text-[15px] truncate">{g.name}</span>
+                    <span className="text-white text-[15px] leading-snug">{g.name}</span>
                   </span>
                   <span className="t-mono !text-[13px] text-dark-muted whitespace-nowrap">{formatRange(v)}</span>
                 </li>
@@ -199,7 +199,7 @@ export function Market({ core }: { core: CoreData }) {
           <p className="t-mono !text-[12px] text-dark-muted">
             Market = checkers × reviewers per checker × yearly software spend per reviewer · 3-year figure = two biggest industries × 3-year share
           </p>
-          <a href="/method#m-market" className="t-eyebrow !text-[12px] text-accent hover:text-white">
+          <a href="/method#m-market" className="self-start py-1.5 t-eyebrow !text-[12px] text-accent hover:text-white">
             See full method ↓
           </a>
         </div>
@@ -304,7 +304,7 @@ export function Charts({ core }: { core: CoreData }) {
                 animation: false,
                 grid: { left: 8, right: 16, top: 16, bottom: 28, containLabel: true },
                 tooltip: { trigger: "item", formatter: ((p: { data: { name: string; value: [number, number] } }) => `${p.data.name}: ${p.data.value[0]} checkers`) as never },
-                xAxis: { type: "value", name: "Number of approved checkers for the product type", nameLocation: "middle", nameGap: 24, nameTextStyle: axisText, axisLabel: axisText, splitLine: { show: false }, axisLine: { lineStyle: { color: "#e5e7eb" } } },
+                xAxis: { type: "value", name: "Approved checkers per product type", nameLocation: "middle", nameGap: 24, nameTextStyle: axisText, axisLabel: axisText, splitLine: { show: false }, axisLine: { lineStyle: { color: "#e5e7eb" } } },
                 // Rows named for what they mean, with the thresholds (feedback F-065).
                 yAxis: {
                   type: "category",
@@ -357,7 +357,7 @@ const TOC = [
   { id: "m-sources", label: "Data sources" },
   { id: "m-industries", label: "How industries and product types were built" },
   { id: "m-groups", label: "How parent groups and checker types were built" },
-  { id: "m-pain", label: "Pain thresholds" },
+  { id: "m-pain", label: "Scarce and crowded" },
   { id: "m-score", label: "Target score" },
   { id: "m-market", label: "Market model" },
   { id: "m-depth", label: "Industries covered" },
@@ -374,7 +374,11 @@ function H3({ id, n, children }: { id: string; n: number; children: React.ReactN
   );
 }
 
-const tableCls = "w-full border-collapse text-[15px] my-4 [&_th]:text-left [&_th]:t-eyebrow [&_th]:!text-[11px] [&_th]:text-muted [&_th]:font-medium [&_th]:py-2 [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top [&_tr]:border-t [&_tr]:border-line";
+/** A table column's text moved under the row name on phones (final check, D-55). */
+function Why({ children }: { children: ReactNode }) {
+  return <span className="sm:hidden block mt-1 text-[13px] text-muted">{children}</span>;
+}
+const tableCls = "w-full border-collapse text-[15px] my-4 [&_th]:text-left [&_th]:t-eyebrow [&_th]:!text-[11px] [&_th]:text-muted [&_th]:font-medium [&_th]:py-2 [&_th]:whitespace-nowrap [&_th]:pr-3 [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top [&_tr]:border-t [&_tr]:border-line";
 
 const SIZE_WORD = { S: "small", M: "medium", L: "large", XL: "very large", unknown: "size-unknown" } as const;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -448,10 +452,10 @@ export function Method({ core }: { core: CoreData }) {
             </p>
 
             <H3 id="m-pain" n={4}>
-              Pain thresholds
+              Scarce and crowded thresholds
             </H3>
             <p>
-              Capacity pain: {a.capacity_pain_max_checkers} or fewer approved checkers for a product type. Competition pain:{" "}
+              Scarce (capacity pain): {a.capacity_pain_max_checkers} or fewer approved checkers for a product type. Crowded (competition pain):{" "}
               {a.competition_pain_min_checkers} or more. Both apply to every product type. The thresholds live in{" "}
               <code className="t-mono">assumptions.yaml</code> and can be changed in one place.
             </p>
@@ -468,17 +472,31 @@ export function Method({ core }: { core: CoreData }) {
               <thead>
                 <tr>
                   <th>Factor</th>
-                  <th>The question it answers</th>
+                  <th className="hidden sm:table-cell">The question it answers</th>
                   <th>How it's scored</th>
                   <th>Weight</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Industry fit</td><td>Is it in Seamflow's lead industry?</td><td>Medical devices 100, any other industry 70</td><td className="t-mono">{pct(w.industry_fit)}</td></tr>
-                <tr><td>Size</td><td>How big is it?</td><td>Large 80, medium 55, small 30, unknown 45 (very large would be 100)</td><td className="t-mono">{pct(w.size)}</td></tr>
-                <tr><td>Pain exposure</td><td>Are its product types short of checkers, or crowded with them?</td><td>The share of its product types that are scarce or crowded</td><td className="t-mono">{pct(w.pain)}</td></tr>
-                <tr><td>Group reach</td><td>Would one deal with its group cover more?</td><td>20 for one industry in one country, plus 20 per extra industry and 10 per extra country, up to 100</td><td className="t-mono">{pct(w.platform_reach)}</td></tr>
-                <tr><td>Proximity</td><td>How easy is it to visit from London?</td><td>UK 100; Germany, France, Netherlands, Ireland 80; rest of the EU/EEA 60; elsewhere 40</td><td className="t-mono">{pct(w.proximity)}</td></tr>
+                {(
+                  [
+                  ["Industry fit", "Is it in Seamflow's lead industry?", "Medical devices 100, any other industry 70", w.industry_fit],
+                  ["Size", "How big is it?", "Large 80, medium 55, small 30, unknown 45 (very large would be 100)", w.size],
+                  ["Bottleneck exposure", "Are its product types short of checkers, or crowded with them?", "The share of its product types that are scarce or crowded", w.pain],
+                  ["Group reach", "Would one deal with its group cover more?", "20 for one industry in one country, plus 20 per extra industry and 10 per extra country, up to 100", w.platform_reach],
+                  ["Proximity", "How easy is it to visit from London?", "UK 100; Germany, France, Netherlands, Ireland 80; rest of the EU/EEA 60; elsewhere 40", w.proximity],
+                  ] as const
+                ).map(([factor, question, how, weight]) => (
+                  <tr key={factor}>
+                    <td>
+                      {factor}
+                      <Why>{question}</Why>
+                    </td>
+                    <td className="hidden sm:table-cell">{question}</td>
+                    <td>{how}</td>
+                    <td className="t-mono">{pct(weight)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
             {example && (
@@ -566,26 +584,35 @@ export function Method({ core }: { core: CoreData }) {
                 <tr>
                   <th>Assumption</th>
                   <th>Low · Mid · High</th>
-                  <th>Why</th>
+                  <th className="hidden sm:table-cell">Why</th>
                 </tr>
               </thead>
               <tbody>
                 {(["S", "M", "L", "XL", "unknown"] as const).map((b) => (
                   <tr key={b}>
-                    <td>Reviewers at a {SIZE_WORD[b]} checker</td>
+                    <td>
+                      Reviewers at a {SIZE_WORD[b]} checker
+                      {b === "S" && <Why>{a.rationale.experts_per_checker}</Why>}
+                    </td>
                     <td className="t-mono !text-[13px] whitespace-nowrap">{a.experts_per_checker[b].low} · {a.experts_per_checker[b].mid} · {a.experts_per_checker[b].high}</td>
-                    <td>{b === "S" ? a.rationale.experts_per_checker : ""}</td>
+                    <td className="hidden sm:table-cell">{b === "S" ? a.rationale.experts_per_checker : ""}</td>
                   </tr>
                 ))}
                 <tr>
-                  <td>Yearly software spend, per reviewer</td>
+                  <td>
+                    Yearly software spend, per reviewer
+                    <Why>{a.rationale.price_per_expert_per_year_eur}</Why>
+                  </td>
                   <td className="t-mono !text-[13px] whitespace-nowrap">{formatEur(a.price_per_expert_per_year_eur.low)} · {formatEur(a.price_per_expert_per_year_eur.mid)} · {formatEur(a.price_per_expert_per_year_eur.high)}</td>
-                  <td>{a.rationale.price_per_expert_per_year_eur}</td>
+                  <td className="hidden sm:table-cell">{a.rationale.price_per_expert_per_year_eur}</td>
                 </tr>
                 <tr>
-                  <td>3-year share of the two biggest industries</td>
+                  <td>
+                    3-year share of the two biggest industries
+                    <Why>{a.rationale.realistic_share_3yr}</Why>
+                  </td>
                   <td className="t-mono !text-[13px] whitespace-nowrap">{formatPct(a.realistic_share_3yr.low)} · {formatPct(a.realistic_share_3yr.mid)} · {formatPct(a.realistic_share_3yr.high)}</td>
-                  <td>{a.rationale.realistic_share_3yr}</td>
+                  <td className="hidden sm:table-cell">{a.rationale.realistic_share_3yr}</td>
                 </tr>
               </tbody>
             </table>
@@ -731,9 +758,9 @@ export function AboutSection() {
               {rows
                 .filter(([, v]) => !!v)
                 .map(([k, v, href]) => (
-                  <div key={k} className="flex justify-between gap-4 py-4">
+                  <div key={k} className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 py-4">
                     <dt className="t-eyebrow !text-[12px] text-muted">{k}</dt>
-                    <dd className="m-0 text-ink text-right break-all">
+                    <dd className="m-0 text-ink sm:text-right break-words min-w-0">
                       {href ? (
                         <a href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer" } : {})} className="underline underline-offset-4 hover:text-accent-strong">
                           {v}

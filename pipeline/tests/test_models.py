@@ -35,7 +35,7 @@ def _input(**kw) -> ScoreInput:
 def test_score_breakdown_follows_spec() -> None:
     f = breakdown(_input(), DEPTH, A["score_weights"])
     values = {x["factor"]: x["value"] for x in f}
-    assert values == {"Industry fit": 100, "Size": 55, "Pain exposure": 50, "Group reach": 60, "Proximity": 80}
+    assert values == {"Industry fit": 100, "Size": 55, "Bottleneck exposure": 50, "Group reach": 60, "Proximity": 80}
     # 100*.25 + 55*.2 + 50*.2 + 60*.2 + 80*.15 = 70
     assert total(f) == 70
     assert {x["weight"] for x in f} == set(A["score_weights"].values())

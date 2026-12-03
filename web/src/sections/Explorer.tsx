@@ -64,7 +64,7 @@ export function Explorer({ core }: { core: CoreData }) {
     <Section id="explore" label="Explorer" sectionRef={ref}>
       <div className="container-x section-y">
         <SectionHeader
-          eyebrow="Explore"
+          eyebrow="All checkers"
           title="Every industry, every product type, every checker"
           right={
             <SearchBox
@@ -321,7 +321,8 @@ const FIRST_ROWS = 25;
 
 /** Column widths shared by the header and every row, so they line up (feedback F-046, F-047): the name
  *  gets 5 of 12 columns and wraps, rather than taking half the table. */
-export const ROW_GRID = "grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-2";
+// On phones: name across, then country and type side by side, then the score (final check, D-55).
+export const ROW_GRID = "grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-2";
 /** Cells beside a (possibly two-line) name sit on its first line, not in the middle of the row. */
 export const FIRST_LINE = "lg:min-h-[26px] flex items-center";
 
@@ -431,7 +432,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
         aria-controls={panelId}
         className={cx("group w-full text-left items-start px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors", ROW_GRID)}
       >
-        <span className="lg:col-span-5 min-w-0">
+        <span className="col-span-2 lg:col-span-5 min-w-0">
           <span className="block text-ink text-[17px] leading-[26px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
           <span className="block mt-1 text-[13px] text-muted">{checkerMeta(c, groupLabel(c, groupName))}</span>
         </span>
@@ -439,7 +440,7 @@ export function CheckerRow({ c, groupName, startOpen }: { c: Checker; groupName:
         <span className={cx("lg:col-span-2", FIRST_LINE)}>
           <TypeTag type={c.checkerType} />
         </span>
-        <span className={cx("lg:col-span-3 gap-3", FIRST_LINE)}>
+        <span className={cx("col-span-2 lg:col-span-3 gap-3", FIRST_LINE)}>
           <ScoreBar score={c.targetScore} />
           <span aria-hidden="true" className={cx("ml-auto text-muted ease transition-transform", open && "rotate-45")}>
             +

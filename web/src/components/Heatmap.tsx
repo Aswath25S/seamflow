@@ -31,7 +31,7 @@ export function Heatmap({
           </caption>
           <thead>
             <tr className="t-eyebrow !text-[11px] text-muted text-left">
-              <th scope="col" className="sticky left-0 bg-white z-10 px-4 py-3 font-medium border-b border-r border-line min-w-[240px]">
+              <th scope="col" className="sticky left-0 bg-white z-10 px-4 py-3 font-medium border-b border-r border-line min-w-[150px] lg:min-w-[240px]">
                 Group
               </th>
               {industries.map((i) => (
@@ -61,7 +61,7 @@ export function Heatmap({
                       e.stopPropagation();
                       onRow(g);
                     }}
-                    className="text-ink text-left hover:text-accent-strong block"
+                    className="text-ink text-left hover:text-accent-strong block w-full min-h-[24px] leading-snug"
                   >
                     {g.name}
                   </button>

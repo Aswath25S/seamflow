@@ -45,6 +45,6 @@ def build_charts(industries: list[dict], product_types: list[dict], groups: list
 
     return {
         "checkersPerIndustry": {**base, "title": "Approved checkers per industry", "takeaway": take1, "rows": per_ind},
-        "painStrip": {**base, "title": "Capacity vs competition pain by product type", "takeaway": take2, "rows": strip},
+        "painStrip": {**base, "title": "Scarce and crowded product types", "takeaway": take2, "rows": strip},
         "concentration": {**base, "title": "How concentrated the market is", "takeaway": take3, "rows": rows},
     }

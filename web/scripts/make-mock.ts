@@ -260,7 +260,7 @@ for (const c of checkers) {
   const factors = [
     { factor: "Industry fit", value: fit, weight: W.industry_fit, note: fit === 100 ? "Medical devices: Seamflow's lead industry" : "Other full-detail industry" },
     { factor: "Size", value: SIZE_SCORE[c.sizeBand], weight: W.size, note: `Size band ${c.sizeBand} (${c.sizeBasis === "manual" ? "from public pages" : "from scope breadth"})` },
-    { factor: "Pain exposure", value: Math.round(pain), weight: W.pain, note: `${painPts.length} of ${c.productTypeIds.length} product types in capacity or competition pain` },
+    { factor: "Bottleneck exposure", value: Math.round(pain), weight: W.pain, note: `${painPts.length} of ${c.productTypeIds.length} product types scarce or crowded` },
     { factor: "Group reach", value: reach, weight: W.platform_reach, note: `Group spans ${g.industryIds.length} industries and ${g.countries.length} countries` },
     { factor: "Proximity", value: prox(c.country), weight: W.proximity, note: `Based in ${c.country}` },
   ];
@@ -268,7 +268,7 @@ for (const c of checkers) {
   c.targetScore = Math.round(factors.reduce((s, f) => s + f.value * f.weight, 0));
   const top = [...factors].sort((a, b) => b.value * b.weight - a.value * a.weight).slice(0, 3);
   c.scoreReasons = top.slice(0, 2 + (rand() < 0.5 ? 1 : 0)).map((f) => {
-    if (f.factor === "Pain exposure") return `Approved for ${painPts.length} of its ${c.productTypeIds.length} product types where checkers are either scarce or crowded.`;
+    if (f.factor === "Bottleneck exposure") return `Approved for ${painPts.length} of its ${c.productTypeIds.length} product types where checkers are either scarce or crowded.`;
     if (f.factor === "Group reach") return `Part of a group present in ${g.countries.length} countries and ${g.industryIds.length} industries, so one group-wide deal could cover many sites.`;
     if (f.factor === "Industry fit") return fit === 100 ? "Certifies medical devices, where approvals can take more than a year." : "Works in an industry Seamflow already lists.";
     if (f.factor === "Size") return `Size band ${c.sizeBand}, a team large enough to feel reviewer-capacity limits.`;

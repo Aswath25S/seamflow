@@ -55,7 +55,7 @@ export function StatCell({ index, value, format, prefix, unit, title, body, esti
   const [v, ref] = useCountUp(value ?? 0);
   const shown = value == null ? "—" : fmt(animate ? v : value);
   return (
-    <div ref={ref} className={cx("flex flex-col p-6 lg:p-8 min-h-[260px] lg:min-h-[380px] [container-type:inline-size]", alt ? "bg-dark-2" : "bg-dark")}>
+    <div ref={ref} className={cx("flex flex-col p-6 lg:p-8 lg:min-h-[380px] [container-type:inline-size]", alt ? "bg-dark-2" : "bg-dark")}>
       <div className="flex items-start justify-between gap-3">
         {index && <span className="t-mono text-dark-muted">{index}</span>}
         <span className="flex items-center gap-2">
@@ -63,7 +63,7 @@ export function StatCell({ index, value, format, prefix, unit, title, body, esti
           {info}
         </span>
       </div>
-      <div className="pt-10 lg:pt-16">
+      <div className="pt-6 lg:pt-16">
         <div className="flex items-baseline gap-1">
           <span className="sr-only">{`${prefix ?? ""}${value == null ? "unknown" : fmt(value)}${unit ?? ""}`}</span>
           {prefix && <span className="t-unit" aria-hidden="true">{prefix}</span>}

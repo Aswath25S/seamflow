@@ -7,8 +7,8 @@ export const GLOSSARY = {
   parentGroup: "The company that owns one or more checkers",
   legallyRequired: "Products can't be sold without this certificate",
   voluntary: "Certification chosen by the company (e.g. ISO 9001), not required by product law",
-  capacityPain: "Few approved checkers, so queues are long",
-  competitionPain: "Many checkers competing for the same manufacturers",
+  capacityPain: "Scarce: so few approved checkers that queues build up (Seamflow calls this capacity pain)",
+  competitionPain: "Crowded: so many checkers that they compete for the same manufacturers (competition pain)",
   platformDeal: "One agreement covering all of a group's checkers",
   estimate: "A number built from labelled assumptions, not a published fact",
 } as const;

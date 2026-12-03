@@ -78,7 +78,7 @@ export function Nav({ path }: { path: string }) {
             light ? "bg-white text-black border-white shadow-[0_10px_30px_rgba(0,0,0,0.45)]" : "bg-black text-white border-black shadow-[0_10px_30px_rgba(0,0,0,0.18)]",
           )}
         >
-          <a href="/" className={cx("flex items-center gap-3 font-semibold tracking-[0.16em] text-[13px] lg:text-[14px] whitespace-nowrap transition-colors duration-300", light ? "text-black" : "text-white")}>
+          <a href="/" className={cx("flex items-center gap-3 min-h-6 font-semibold tracking-[0.16em] text-[13px] lg:text-[14px] whitespace-nowrap transition-colors duration-300", light ? "text-black" : "text-white")}>
             <span aria-hidden="true" className="w-2.5 h-2.5 bg-accent" />
             TIC MARKET MAP
           </a>
@@ -130,7 +130,7 @@ export function Nav({ path }: { path: string }) {
       </div>
       {menu.mounted && (
         <div ref={sheet} id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-shown={menu.shown || undefined} className="menu-sheet fixed inset-0 z-50 bg-white flex flex-col">
-          <div className="container-x flex items-center justify-between h-16 border-b border-line">
+          <div className="container-x w-full flex items-center justify-between h-16 border-b border-line">
             <span className="text-ink font-semibold tracking-[0.16em] text-[14px]">TIC MARKET MAP</span>
             <button type="button" className="t-eyebrow !text-[12px] h-10 px-4 border border-black text-ink" onClick={() => setOpen(false)}>
               Close
@@ -156,7 +156,7 @@ export function Nav({ path }: { path: string }) {
               </li>
             ))}
           </ul>
-          <div className="container-x flex mt-auto mb-8 pt-8">
+          <div className="container-x w-full flex mt-auto mb-8 pt-8">
             <a href={csvHref} download className="flex-1 inline-flex items-center justify-center h-[52px] t-eyebrow !text-[12px] bg-black text-white border border-black">
               Download CSV
             </a>

@@ -73,8 +73,8 @@ def breakdown(s: ScoreInput, depth_of: dict[str, str], weights: dict[str, float]
                  "Another industry Seamflow lists" if fit == 70 else "Count-only industry"},
         {"factor": "Size", "value": SIZE_SCORE[s.size_band], "weight": weights["size"],
          "note": f"Size band {s.size_band} ({basis})" if s.size_band != "unknown" else "Size unknown; scored mid-range"},
-        {"factor": "Pain exposure", "value": pain, "weight": weights["pain"],
-         "note": f"{n_pain} of {s.n_product_types} product types in capacity or competition pain"},
+        {"factor": "Bottleneck exposure", "value": pain, "weight": weights["pain"],
+         "note": f"{n_pain} of {s.n_product_types} product types scarce or crowded"},
         {"factor": "Group reach", "value": reach, "weight": weights["platform_reach"],
          "note": f"Group spans {s.group_industries} {'industry' if s.group_industries == 1 else 'industries'} and "
                  f"{s.group_countries} {'country' if s.group_countries == 1 else 'countries'}"},
@@ -110,7 +110,7 @@ def reasons(s: ScoreInput, factors: list[dict], tightest_of_industry: tuple[int,
 
 
 def _sentence(factor: str, s: ScoreInput, tight: tuple[int, int, str] | None, capacity_max: int) -> str | None:
-    if factor == "Pain exposure":
+    if factor == "Bottleneck exposure":
         if tight and tight[0] > 0:
             k, n, ind = tight
             return f"Approved for {k} of the {n} tightest product types in {ind.lower()}, where checkers are scarce."
@@ -119,7 +119,7 @@ def _sentence(factor: str, s: ScoreInput, tight: tuple[int, int, str] | None, ca
         if s.n_competition:
             return (f"Works in {_plural(s.n_competition, 'crowded product type')}, where turnaround and "
                     "visibility decide renewals.")
-        return f"Covers {_plural(s.n_product_types, 'product type')}; none is in capacity or competition pain."
+        return f"Covers {_plural(s.n_product_types, 'product type')}; none is scarce or crowded."
     if factor == "Group reach":
         if s.group_checkers > 1:
             return (f"Part of {s.group_name}: {_plural(s.group_checkers, 'checker')} across "

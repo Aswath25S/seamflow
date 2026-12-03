@@ -702,3 +702,34 @@ remain.
   - **F-071:** the three chart cells share four rows through CSS subgrid (title and takeaway,
     chart, note, source and button), so the charts and Download PNG buttons line up.
 
+- **D-55: final check, consistency and phones (2026-12-03).** The builder asked for a full pass, so
+  that earlier feedback holds on every page and the site works on a phone. Checked at 375 px and
+  1440 px: no sideways scroll, no text under 11 px, no console errors.
+  - **One vocabulary (F-028):** the site says "Scarce" and "Crowded" everywhere: tags on Checkers
+    and Bottlenecks, the Bottlenecks title ("Two kinds of bottleneck") and intro, the glossary, the
+    chart title and the score factor ("Bottleneck exposure", "N of M product types scarce or
+    crowded"). Capacity and competition pain stay only in Method §4 ("Scarce and crowded
+    thresholds") as Seamflow's own terms. The open questions now say "yearly software spend per
+    reviewer" and "reviewers" (D-53), not "price per expert".
+  - **Phones:**
+    - The Overview drops its empty strip and tall number boxes.
+    - Checker and target rows show country and type, or industry and country, side by side.
+    - Market, Bottlenecks and group-panel names wrap instead of being cut off.
+    - Method tables move their question and "why" columns under the row name.
+    - About stacks label over value.
+    - The heatmap's group column is narrower.
+    - The pain chart's axis reads "Approved checkers per product type", so it fits.
+  - **Two real phone bugs fixed:**
+    - The group panel opened off-screen, because an ancestor's transform captured
+      `position: fixed`. It now renders into `<body>` and sits above the nav.
+    - The menu's header row and Download CSV button shrank to their content (auto margins in a
+      flex column).
+  - **Tap targets:** the ⓘ button is 24 px, and the Method contents links, the logo, "See full
+    method" and the panel's Close are taller.
+  - **Smaller fixes:**
+    - The Checkers eyebrow reads "All checkers".
+    - SPEC's Method list matches the site: §4 renamed, §10 removed (D-52).
+  - **Kept on purpose:**
+    - The footer's "Built in 3 days with Claude Code" line, which SPEC requires.
+    - The "Most crowded" card text, liked by the builder in F-016.
+    - Official names with " - ", verbatim from the registers.

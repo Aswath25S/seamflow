@@ -717,13 +717,13 @@ Look at `docs/design-reference/*.png` before building any component. The aim is 
   1. Data sources (table: source, what we took, URL, access date)
   2. How industries and product types were built
   3. How parent groups and checker types were built
-  4. Pain thresholds
+  4. Scarce and crowded thresholds (capacity and competition pain; the site says "Scarce" and "Crowded", D-55)
   5. Target score (formula + weights table)
   6. Market model (formula + assumptions table, with rationales)
   7. Depth by industry
   8. Known gaps and limits
   9. Seamflow posts used for framing (all 11, linked)
-  10. How this was built (Claude Code, 3 days, $0, static site, no personal data)
+  10. ~~How this was built~~ (removed, D-52; the footer line covers it)
 - **Limits list (plain, honest):**
   - registers can lag reality;
   - scope codes were translated into plain product types by hand;

@@ -202,8 +202,10 @@ export function TypeTag({ type, dark }: { type: CheckerType; dark?: boolean }) {
 }
 export function PainTag({ pain, dark }: { pain: PainType; dark?: boolean }) {
   if (pain === "none") return null;
-  if (dark) return <Tag variant={pain === "capacity" ? "dark" : "dark-accent"} className={pain === "capacity" ? "!text-[#FDBA8C] !border-[#7c2d12]" : ""}>{pain === "capacity" ? "Capacity pain" : "Competition pain"}</Tag>;
-  return <Tag variant={pain}>{pain === "capacity" ? "Capacity pain" : "Competition pain"}</Tag>;
+  // "Scarce" and "Crowded" everywhere on the site, not "capacity/competition pain" (feedback F-028, D-55).
+  const text = pain === "capacity" ? "Scarce" : "Crowded";
+  if (dark) return <Tag variant={pain === "capacity" ? "dark" : "dark-accent"} className={pain === "capacity" ? "!text-[#FDBA8C] !border-[#7c2d12]" : ""}>{text}</Tag>;
+  return <Tag variant={pain}>{text}</Tag>;
 }
 export function EstimateTag({ dark }: { dark?: boolean }) {
   return <Tag variant={dark ? "dark" : "estimate"} className={dark ? "border-dashed" : ""}>Estimate</Tag>;

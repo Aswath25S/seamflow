@@ -55,7 +55,7 @@ export function Hero({ core }: { core: CoreData }) {
           </div>
           <div className="col-span-4 lg:col-span-5 border-t lg:border-t-0 border-line flex flex-col">
             <h2 className="sr-only">Go straight to</h2>
-            <div aria-hidden="true" className="pt-8 lg:pt-[118px]" />
+            <div aria-hidden="true" className="hidden lg:block pt-[118px]" />
             <ol className="list-none m-0 p-0 border-t border-line divide-y divide-line">
               {TWO_MINUTES.map((it) => (
                 <li key={it.href}>

@@ -34,7 +34,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
       const comp = productTypes.filter((p) => p.painType === "competition").length;
       return {
         title: `${cap} product ${plural(cap, "type has", "types have")} ${capMax} or fewer approved checkers; **${comp} have ${compMin} or more**`,
-        intro: "Few checkers means queues: capacity pain. Many checkers chasing the same manufacturers means competition pain. Both are reasons to review faster.",
+        intro: "Scarce: so few checkers that queues build up. Crowded: so many that they compete for the same manufacturers. Either way, faster reviews help.",
       };
     }
     case "/targets":

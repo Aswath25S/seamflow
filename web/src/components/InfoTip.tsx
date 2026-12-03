@@ -52,7 +52,7 @@ export function InfoTip({ children, source, date, label = "More information", da
         onFocus={() => setOpen(true)}
         onClick={() => setOpen((o) => !o)}
         className={cx(
-          "inline-flex items-center justify-center w-[22px] h-[22px] text-[13px] leading-none ease transition-colors",
+          "inline-flex items-center justify-center w-6 h-6 text-[13px] leading-none ease transition-colors",
           dark ? "text-dark-muted hover:text-white" : "text-muted hover:text-ink",
         )}
       >

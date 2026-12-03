@@ -3,10 +3,10 @@
   why_it_matters: The market model multiplies checkers by an assumed reviewer count per size band. Real counts would replace the biggest assumption on the page.
   what_would_settle_it: Seamflow's pipeline data, or reviewer counts from a handful of discovery calls.
 - question: How does Seamflow price, per reviewer, per assessment or per site?
-  why_it_matters: Every euro figure uses an assumed price per expert per year. The real model changes the market size directly.
+  why_it_matters: Every euro figure uses an assumed yearly software spend per reviewer. The real model changes the market size directly.
   what_would_settle_it: Seamflow's actual pricing model, even as a range.
 - question: How long are the real queues for each product type?
-  why_it_matters: Capacity pain is inferred from how few checkers exist, not measured. Real queue lengths would confirm or overturn it.
+  why_it_matters: Which product types are scarce is inferred from how few checkers exist, not measured. Real queue lengths would confirm or overturn it.
   what_would_settle_it: Queue or lead-time figures from checkers or manufacturers, per product type.
 - question: Which industries are current customers in?
   why_it_matters: The target score treats industries by fit with Seamflow's list. Real customer mix would show where references already exist.
@@ -18,5 +18,5 @@
   why_it_matters: Seamflow's team is in London. Overlap with the UK register would sharpen the proximity factor.
   what_would_settle_it: Matching the UK approved-body register against the NANDO list (optional UK lens).
 - question: Do reviewers work across several product laws, or is each scope staffed separately?
-  why_it_matters: A checker approved under three laws is counted in three industries, each time with its full assumed team. If experts are shared, the market total is overstated.
+  why_it_matters: A checker approved under three laws is counted in three industries, each time with its full assumed team. If reviewers are shared, the market total is overstated.
   what_would_settle_it: Reviewer counts per scope from a few checkers, or Seamflow's view of how teams are organised.

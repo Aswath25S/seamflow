@@ -733,3 +733,19 @@ remain.
     - The footer's "Built in 3 days with Claude Code" line, which SPEC requires.
     - The "Most crowded" card text, liked by the builder in F-016.
     - Official names with " - ", verbatim from the registers.
+- **D-56: Vercel Web Analytics (builder request, 2026-12-03).**
+  - **What changed:** the builder asked for Vercel Web Analytics, so SPEC §0.2's "no analytics" rule
+    now has one named exception.
+  - **How it runs:**
+    - `@vercel/analytics` `inject()` is called in `web/src/main.tsx`.
+    - It runs only in the production build, on a host that is not localhost, and not under
+      automation (`navigator.webdriver`). Local runs, e2e tests and screenshots load nothing and
+      send nothing.
+    - It loads `/_vercel/insights/script.js` from the site's own domain and counts page views,
+      including the pushState page changes.
+  - **What still holds:**
+    - Vercel Web Analytics sets no cookies and stores no personal data, so the "no cookies, no
+      personal data" rule stands.
+    - No keys, no env vars, no server code: still a static site.
+  - **Builder step:** turn on Web Analytics for the project in the Vercel dashboard (Analytics tab
+    → Enable). Without that, the script path 404s and nothing is counted.

@@ -20,7 +20,8 @@
 2. **$0 and no AI in the product.**
    - The data pipeline is plain Python.
    - The website is fully static: HTML/CSS/JS plus JSON files.
-   - No server, API routes, keys, analytics, cookies or environment variables on the host.
+   - No server, API routes, keys, cookies or environment variables on the host.
+   - One exception, added by the builder: Vercel Web Analytics (page views only, cookieless, no personal data; D-56).
    - No paid APIs anywhere.
 3. **Never invent data.**
    - Every count on the site traces to a pipeline output with a source URL and a snapshot date.

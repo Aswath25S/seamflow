@@ -51,8 +51,9 @@ These need a person and are not done:
 - ~~**About text:**~~ done 2026-11-28: contact details are in `.env` (`BUILDER_EMAIL`, `BUILDER_LINKEDIN`,
   `BUILDER_GITHUB`), and the "why" paragraph shows under the About page title. Rewrite it in
   `web/src/content/about.json` any time.
-- **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
-  `noindex` header is included.
+- **Deploy:** import the repo into Vercel and set **Root Directory** to `web` (Settings → Build and
+  Deployment), with no command overrides. `web/vercel.json` sets the commands, the page rewrites and the
+  `noindex` header; the site is static. Then enable Web Analytics in the project's Analytics tab (D-56).
 - ~~**Giving feedback:**~~ the in-site Feedback/Notes tool was removed before hosting (DECISIONS D-57). It now
   lives on as its own project, `~/Documents/Projects/feedback-agent`.
 - **Checks only a person can do:**

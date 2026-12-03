@@ -763,3 +763,12 @@ remain.
     - It keeps the same `notes.json` format.
   - **The notes:** all 71 notes are closed and stay in the git-ignored `feedback/` folder as a local
     record. They are never committed.
+- **D-58: `vercel.json` moved into `web/` (first deploy, 2026-12-03).**
+  - **What failed:** the first Vercel build stopped at `cd web: No such file or directory`. The Vercel
+    project's Root Directory is `web`, so the commands already ran inside it.
+  - **The fix:** Vercel's monorepo setup expects the config in the app's folder, with commands
+    relative to it. So `web/vercel.json` now has `npm ci`, `npm run build` and output `dist`, and
+    the headers and rewrites are unchanged.
+  - **Checked:** a fresh clone builds from `web/` alone, because the data is committed in
+    `web/public/data`.
+  - **Vercel settings:** Root Directory `web`, with no install, build or output overrides.

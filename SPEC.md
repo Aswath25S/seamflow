@@ -365,6 +365,8 @@ Weights live in `assumptions.yaml`. Every factor is stored in `scoreBreakdown`.
 - **Copy:** *"A starting point for prioritising, not a verdict. Seamflow's pipeline data would sharpen it in minutes."*
 
 ### 6.6 First-call questions (`questions.py`)
+> Removed by the builder: not on the site (F-039) nor in the CSV or data (F-058). DECISIONS D-50, D-52.
+
 `first_call_questions.yaml` maps conditions to questions. Show up to 3 per target: always the first two, then the first matching conditional.
 
 | condition | question |
@@ -407,7 +409,7 @@ realistic_share_3yr: {low: 0.05, mid: 0.10, high: 0.20}
 score_weights: {industry_fit: 0.25, size: 0.20, pain: 0.20, platform_reach: 0.20, proximity: 0.15}
 rationale:
   experts_per_checker: "Assumption. Replace with real reviewer counts per scope."
-  price_per_expert_per_year_eur: "Assumption. Seamflow's prices are not public."
+  price_per_expert_per_year_eur: "Assumption. Seamflow's prices are not public."   # wording updated, D-52
   realistic_share_3yr: "Assumption for a seed-stage company selling to a concentrated market."
 ```
 
@@ -423,7 +425,7 @@ Each chart has a title, one-line takeaway, source and snapshot date.
 ## 7. Copy deck (drafts; the builder edits in `findings.yaml`)
 
 - **Eyebrow:** `INDEPENDENT ANALYSIS · DATA SNAPSHOT {date}`
-- **H1:** "Every certifier Seamflow could sell to — **by industry, product and group.**" The bold phrase is rendered in the accent colour, like "adapts to you" in reference 05.
+- **H1:** "Every certifier Seamflow could sell to. **By industry, product and group.**" (No dash: feedback F-042, DECISIONS D-52.) The bold phrase is rendered in the accent colour, like "adapts to you" in reference 05.
 - **Sub:** "A map of the organisations approved to test, inspect and certify products in Europe, built from official public registers, with the numbers behind where to sell next."
 - **Buttons:** `EXPLORE THE MAP` (black) and `HOW THIS WAS BUILT` (outline).
 - **Stat strip** (reference 04, black): five cells, numbered 01–05:
@@ -701,7 +703,7 @@ Look at `docs/design-reference/*.png` before building any component. The aim is 
 - **Formula disclosure:** a small mono line showing the formula, plus a `SEE FULL METHOD ↓` link.
 
 ### 9. Charts Seamflow could publish (`#charts`, white)
-- **`SectionHeader`:** eyebrow `FOR SEAMFLOW'S BLOG OR DECK`, H2 "Three charts **your posts don't have yet**".
+- **`SectionHeader`:** eyebrow `FOR SEAMFLOW'S BLOG OR DECK`, H2 "Three charts **built from public numbers**" (F-053, D-52).
   - Right note: "Seamflow's 11 posts make the qualitative case. These add numbers, all from public sources."
 - **Three-cell hairline grid.** Each cell has:
   - the chart (ECharts, greys with an accent highlight, minimal gridlines, no legends where labels suffice);

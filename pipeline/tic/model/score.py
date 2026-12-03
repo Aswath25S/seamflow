@@ -75,7 +75,7 @@ def breakdown(s: ScoreInput, depth_of: dict[str, str], weights: dict[str, float]
          "note": f"Size band {s.size_band} ({basis})" if s.size_band != "unknown" else "Size unknown; scored mid-range"},
         {"factor": "Pain exposure", "value": pain, "weight": weights["pain"],
          "note": f"{n_pain} of {s.n_product_types} product types in capacity or competition pain"},
-        {"factor": "Platform reach", "value": reach, "weight": weights["platform_reach"],
+        {"factor": "Group reach", "value": reach, "weight": weights["platform_reach"],
          "note": f"Group spans {s.group_industries} {'industry' if s.group_industries == 1 else 'industries'} and "
                  f"{s.group_countries} {'country' if s.group_countries == 1 else 'countries'}"},
         {"factor": "Proximity", "value": proximity(s.country), "weight": weights["proximity"],
@@ -120,11 +120,11 @@ def _sentence(factor: str, s: ScoreInput, tight: tuple[int, int, str] | None, ca
             return (f"Works in {_plural(s.n_competition, 'crowded product type')}, where turnaround and "
                     "visibility decide renewals.")
         return f"Covers {_plural(s.n_product_types, 'product type')}; none is in capacity or competition pain."
-    if factor == "Platform reach":
+    if factor == "Group reach":
         if s.group_checkers > 1:
             return (f"Part of {s.group_name}: {_plural(s.group_checkers, 'checker')} across "
                     f"{_plural(s.group_countries, 'country', 'countries')} and "
-                    f"{_plural(s.group_industries, 'industry', 'industries')}, so one platform decision covers them all.")
+                    f"{_plural(s.group_industries, 'industry', 'industries')}, so one group-wide deal covers them all.")
         if s.group_industries > 1:
             return f"Works across {s.group_industries} industries from one organisation."
         return None

@@ -25,7 +25,7 @@ const ind = (id: string, depth: Industry["depth"], nCheckers: number | null = nu
 const chk = (id: string, industryIds: string[], sizeBand: Checker["sizeBand"], parentGroupId = "g1"): Checker => ({
   id, name: id, nbNumber: null, country: "DE", industryIds, productTypeIds: [], parentGroupId,
   checkerType: "specialist", legallyRequired: true, ukApproved: "unknown", sizeBand, sizeBasis: "manual",
-  targetScore: 0, scoreBreakdown: [], scoreReasons: [], firstCallQuestions: [], sourceUrl: "",
+  targetScore: 0, scoreBreakdown: [], scoreReasons: [], sourceUrl: "",
 });
 
 describe("market model", () => {
@@ -50,7 +50,7 @@ describe("market model", () => {
     expect(r.sliceIndustries).toEqual(["management_systems", "other_regulated"]);
     expect(r.slice3yr.mid).toBeCloseTo((150 * 6000 + 120 * 6000) * 0.1);
   });
-  it("computes platform deals per group", () => {
+  it("computes group deals per group", () => {
     const g = { id: "g1" } as Group;
     expect(platformDeal(g, checkers, A).mid).toBe(50 * 6000);
   });

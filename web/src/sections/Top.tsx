@@ -8,6 +8,7 @@ import { FindingFigure } from "../components/FindingFigure";
 import { Accent, Eyebrow, LinkButton, Section, SectionHeader, cx } from "../components/primitives";
 import { sortIndustries } from "./Explorer";
 import { StatCell, StatStrip } from "../components/StatStrip";
+import { TOP_TARGETS } from "./Middle";
 
 export function marketTotal(core: CoreData): Range {
   return core.industries
@@ -24,8 +25,8 @@ function findingColor(f: { deepLink: string; eyebrow: string }): string {
 const TWO_MINUTES = [
   { href: "/checkers", n: "01", label: "Every industry, product type and checker" },
   { href: "/bottlenecks", n: "02", label: "Where checkers are scarce, and where they crowd" },
-  { href: "/targets#groups", n: "03", label: "The biggest group-wide platform deals" },
-  { href: "/targets", n: "04", label: "Who to call first, and why" },
+  { href: "/targets#groups", n: "03", label: "The biggest group deals: one contract, many checkers" },
+  { href: "/targets", n: "04", label: `The ${TOP_TARGETS} best-fit checkers, and why` },
 ];
 
 export function Hero({ core }: { core: CoreData }) {
@@ -37,7 +38,7 @@ export function Hero({ core }: { core: CoreData }) {
           <div className="col-span-4 lg:col-span-7 lg:border-r border-line px-5 lg:px-10 pt-14 lg:pt-24 pb-12 lg:pb-20">
             <Eyebrow className="mb-6">Independent analysis · Data snapshot {date}</Eyebrow>
             <h1 className="t-display">
-              <Accent text="Every certifier Seamflow could sell to — **by industry, product and group.**" />
+              <Accent text="Every certifier Seamflow could sell to. **By industry, product and group.**" />
             </h1>
             <p className="mt-8 text-[18px] lg:text-[20px] leading-relaxed text-ink-2 prose-measure">
               A map of the organisations approved to test, inspect and certify products in Europe, built from official public
@@ -48,7 +49,7 @@ export function Hero({ core }: { core: CoreData }) {
                 Explore the map
               </LinkButton>
               <LinkButton href="/method" variant="secondary">
-                How this was built
+                How it was measured
               </LinkButton>
             </div>
           </div>
@@ -132,9 +133,9 @@ export function KeyNumbers({ core }: { core: CoreData }) {
             unit={mid.unit}
             estimate
             range={formatRange(total)}
-            title="Market estimate, per year"
+            title="Market per year"
             body={<>Reviewers × price, <em>from labelled assumptions</em> you can change on the <a href="/market" className="underline underline-offset-2 hover:text-white">Market page</a>.</>}
-            info={tip("Estimate: Σ checkers × experts per size band × price per expert per year. Mid shown; low–high underneath.", true)}
+            info={tip("Estimate: Σ checkers × reviewers per size band × yearly price per reviewer. Mid shown; low–high underneath.", true)}
           />
         </StatStrip>
       </div>

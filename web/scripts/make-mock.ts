@@ -186,7 +186,6 @@ function newChecker(groupId: string, country: string, industries: string[], band
     targetScore: 0,
     scoreBreakdown: [],
     scoreReasons: [],
-    firstCallQuestions: [],
     sourceUrl: "#mock-official-record",
   };
 }
@@ -262,7 +261,7 @@ for (const c of checkers) {
     { factor: "Industry fit", value: fit, weight: W.industry_fit, note: fit === 100 ? "Medical devices: Seamflow's lead industry" : "Other full-detail industry" },
     { factor: "Size", value: SIZE_SCORE[c.sizeBand], weight: W.size, note: `Size band ${c.sizeBand} (${c.sizeBasis === "manual" ? "from public pages" : "from scope breadth"})` },
     { factor: "Pain exposure", value: Math.round(pain), weight: W.pain, note: `${painPts.length} of ${c.productTypeIds.length} product types in capacity or competition pain` },
-    { factor: "Platform reach", value: reach, weight: W.platform_reach, note: `Group spans ${g.industryIds.length} industries and ${g.countries.length} countries` },
+    { factor: "Group reach", value: reach, weight: W.platform_reach, note: `Group spans ${g.industryIds.length} industries and ${g.countries.length} countries` },
     { factor: "Proximity", value: prox(c.country), weight: W.proximity, note: `Based in ${c.country}` },
   ];
   c.scoreBreakdown = factors;
@@ -270,22 +269,11 @@ for (const c of checkers) {
   const top = [...factors].sort((a, b) => b.value * b.weight - a.value * a.weight).slice(0, 3);
   c.scoreReasons = top.slice(0, 2 + (rand() < 0.5 ? 1 : 0)).map((f) => {
     if (f.factor === "Pain exposure") return `Approved for ${painPts.length} of its ${c.productTypeIds.length} product types where checkers are either scarce or crowded.`;
-    if (f.factor === "Platform reach") return `Part of a group present in ${g.countries.length} countries and ${g.industryIds.length} industries, so one platform decision could cover many sites.`;
+    if (f.factor === "Group reach") return `Part of a group present in ${g.countries.length} countries and ${g.industryIds.length} industries, so one group-wide deal could cover many sites.`;
     if (f.factor === "Industry fit") return fit === 100 ? "Certifies medical devices, where approvals can take more than a year." : "Works in an industry Seamflow already lists.";
     if (f.factor === "Size") return `Size band ${c.sizeBand}, a team large enough to feel reviewer-capacity limits.`;
     return `Based in ${c.country}, within easy reach of a London team.`;
   });
-  const cap = c.productTypeIds.map((id) => ptById.get(id)!).find((p) => p.painType === "capacity");
-  const comp = c.productTypeIds.some((id) => ptById.get(id)!.painType === "competition");
-  const qs = [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-  ];
-  if (cap) qs.push(`How long is your current queue for ${cap.name.toLowerCase()}, and what limits it: reviewers, auditors, or client back-and-forth?`);
-  else if (comp) qs.push("When you win or lose a renewal, how much is turnaround and visibility versus price?");
-  else if (c.checkerType === "global_group") qs.push("Are you standardising one platform across countries, and who owns that decision?");
-  else qs.push("Where must human sign-off stay, and how do you evidence it to your designating authority?");
-  c.firstCallQuestions = qs;
 }
 
 // ---------- industries with counts + market ----------

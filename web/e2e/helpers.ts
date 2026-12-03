@@ -5,7 +5,7 @@ export const PAGES: { path: string; sections: string[] }[] = [
   { path: "/", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", sections: ["explore"] },
   { path: "/bottlenecks", sections: ["pain"] },
-  { path: "/targets", sections: ["targets"] }, // platform deals are the second view (F-041)
+  { path: "/targets", sections: ["targets"] }, // group deals are the second list (F-041)
   { path: "/market", sections: ["market", "charts"] },
   { path: "/method", sections: ["method", "questions"] },
   { path: "/about", sections: ["about"] },

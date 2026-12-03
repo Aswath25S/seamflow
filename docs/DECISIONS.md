@@ -619,3 +619,46 @@ remain.
     `#groups` opens the deals view, so the Overview link, the "Biggest group deal" finding and old
     shared links still land on the deals.
   - **Tests:** an e2e test covers the toggle and the `#groups` link.
+- **D-52: builder feedback F-042 to F-058 (2026-12-03).**
+  - **Copy:**
+    - F-042: the hero headline has no dash: "Every certifier Seamflow could sell to. By industry,
+      product and group." No other dash is used as punctuation in the page copy.
+    - F-048: the About title links "Special Projects role" to the public job posting (`roleUrl` in
+      `about.json`, written by `tic export`).
+    - F-055: Method no longer has "How this was built". Its title is now "How the numbers were made,
+      and what they can't tell you", and the Overview button reads "How it was measured".
+  - **Targets names (F-049 to F-051):**
+    - The two lists are "Top 15 checkers" and "Group deals"; "platform deal" is now "group deal"
+      everywhere on the site.
+    - The score factor "Platform reach" is now "Group reach". The data key `platformDealEur` and
+      the `#groups` anchor are unchanged.
+    - The page headline names both lists.
+  - **Market (F-052, F-054):**
+    - The model is unchanged. The price per reviewer now says what it stands for: what a checker
+      would pay each year for the whole suite (intake, document checks, review, reports, quoting),
+      divided by its reviewers.
+    - Reviewer numbers stay the driver because they are what grows with the work. Seamflow's real
+      pricing model stays an open question.
+    - Sliders have one-line hints. Labels are plain: "Reviewers per checker", "Yearly price per
+      reviewer", "Share Seamflow wins in 3 years", "Whole market", "Seamflow's industries", "Beyond
+      Seamflow's list" and "Realistic in 3 years".
+  - **F-053, F-057, sizes:**
+    - Section titles (`t-h2`) are 30/38/44 px, below the page headline (34/46/56), so no section
+      title is bigger than its page's title.
+    - Open-question rows (`t-row`) are 18/22 px.
+    - The Charts title is "Three charts built from public numbers", with no comparison to
+      Seamflow's posts.
+  - **Checkers (F-043 to F-047):**
+    - F-043: the key-number range sits under the body, so all five titles line up.
+    - F-044: Checkers has Country and Checker type filters next to Product type, with counts that
+      match the table. They share `f_country`/`f_type` with Targets and are cleared when the
+      industry changes.
+    - F-045: "UK" was a separate tag next to the type tag and read as a type "Global group UK".
+      It is now text in the row's sub-line: "Group also on UK register".
+    - F-046, F-047: both tables use the same columns: name 5 of 12, with # 1 + name 4 on Targets,
+      and score 3. Cells sit on the name's first line, so a long name wraps instead of widening its
+      column.
+  - **F-056:** count-only industries are no longer on the site (D-45), so Method no longer mentions
+    them.
+  - **F-058:** first-call questions are removed from the pipeline (the rules file and the module),
+    `checkers.json`, the CSV and the `tic check` rule. They were already off the page (D-50).

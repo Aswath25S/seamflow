@@ -12,7 +12,7 @@ the official registers they point to.
 | `nando_manual.csv` | NANDO notifications entered by hand (fallback, SPEC rule 4) | Builder, from the public NANDO pages |
 | `accreditation_counts.yaml` | COUNT ONLY industries: counts per scheme (UKAS) | Builder, by hand (DECISIONS D-02) |
 | `assumptions.yaml` | Every estimate's inputs | Builder |
-| `first_call_questions.yaml` | Question rules (SPEC 6.6) | Done |
+| ~~`first_call_questions.yaml`~~ | Removed (DECISIONS D-52, feedback F-058) | — |
 | `findings.yaml` | Hero cards. If empty, the pipeline writes cards from the data | Builder (optional) |
 | `open_questions.yaml` | Open questions shown on the site | Builder |
 | `seamflow_context.yaml` | Seamflow posts used for framing | Builder |

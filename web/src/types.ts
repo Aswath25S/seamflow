@@ -66,7 +66,6 @@ export interface Checker {
   targetScore: number; // 0–100
   scoreBreakdown: ScoreFactor[];
   scoreReasons: string[]; // 2–3 plain sentences
-  firstCallQuestions: string[]; // 2–3
   sourceUrl: string; // official record
 }
 

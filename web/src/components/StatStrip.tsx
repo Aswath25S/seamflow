@@ -70,9 +70,10 @@ export function StatCell({ index, value, format, prefix, unit, title, body, esti
           </span>
           {unit && <span className="t-unit" aria-hidden="true">{unit}</span>}
         </div>
-        {range && <p className="t-mono text-dark-muted mt-3">Range {range}</p>}
+        {/* The range sits under the body, so every cell's title starts on the same line (feedback F-043). */}
         <h3 className="text-white text-[18px] lg:text-[20px] font-medium mt-6 tracking-[-0.01em]">{title}</h3>
         {body && <p className="text-[15px] leading-snug text-dark-muted mt-2 [&_em]:not-italic [&_em]:text-white">{body}</p>}
+        {range && <p className="t-mono !text-[12px] text-dark-muted mt-4">Range {range}</p>}
       </div>
     </div>
   );

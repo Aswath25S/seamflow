@@ -15,7 +15,7 @@ CSV_FIELDS = [
     "checker_id", "checker_name", "nb_number", "country", "parent_group_id", "parent_group", "checker_type",
     "industry_ids", "product_type_id", "product_type", "industry_id", "legal_basis", "pain_type",
     "legally_required", "uk_approved", "size_band", "size_basis", "target_score", "score_reasons",
-    "first_call_questions", "source_url", "snapshot_date",
+    "source_url", "snapshot_date",
 ]
 
 
@@ -34,7 +34,7 @@ def csv_rows(ds: Dataset) -> list[dict[str, Any]]:
             "checker_type": c["checkerType"], "industry_ids": ";".join(c["industryIds"]),
             "legally_required": str(c["legallyRequired"]).lower(), "uk_approved": str(c["ukApproved"]).lower(),
             "size_band": c["sizeBand"], "size_basis": c["sizeBasis"], "target_score": c["targetScore"],
-            "score_reasons": " | ".join(c["scoreReasons"]), "first_call_questions": " | ".join(c["firstCallQuestions"]),
+            "score_reasons": " | ".join(c["scoreReasons"]),
             "source_url": c["sourceUrl"], "snapshot_date": ds.snapshot,
         }
         ids = c["productTypeIds"] or [None]
@@ -86,12 +86,17 @@ def write_market_reference(ds: Dataset, path: Path = CLEAN_DIR / "market_python.
     path.write_text(json.dumps(ds.market, indent=1) + "\n", encoding="utf-8")
 
 
+# The public job posting the page was built for (feedback F-048).
+ROLE_URL = "https://jobs.ashbyhq.com/seamflow/9de217aa-e703-49aa-b69a-02bc9fc0938d"
+
+
 def write_about(builder: Builder, path: Path = WEB_CONTENT_DIR / "about.json") -> None:
     """Builder details from .env. Keeps the hand-written `why` paragraph."""
     current = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     about = {
         "name": builder.name,
         "role": "Special Projects",
+        "roleUrl": ROLE_URL,
         "why": current.get("why", ""),
         "email": builder.email,
         "linkedin": builder.linkedin,

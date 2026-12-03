@@ -137,9 +137,8 @@ def dataset_checks(ds: Dataset, seeds: Seeds) -> list[Check]:
     out.append(("At most 12 product types per industry", all(v <= 12 for v in per_ind.values()), str(per_ind)))
     n_unmapped = sum(u.n_rows for u in ds.unmapped)
     out.append(("Unmapped scope codes logged", True, f"{len(ds.unmapped)} distinct codes, {n_unmapped} rows"))
-    bad = [c["id"] for c in ds.checkers if not c["scoreBreakdown"] or len(c["scoreReasons"]) < 2
-           or len(c["firstCallQuestions"]) < 2]
-    out.append(("Every checker has a breakdown, ≥ 2 reasons and ≥ 2 questions", not bad, ", ".join(bad[:10])))
+    bad = [c["id"] for c in ds.checkers if not c["scoreBreakdown"] or len(c["scoreReasons"]) < 2]
+    out.append(("Every checker has a breakdown and ≥ 2 reasons", not bad, ", ".join(bad[:10])))
     out.append(("Scores are 0-100", all(0 <= c["targetScore"] <= 100 for c in ds.checkers), ""))
     ranges_ok = all(is_range(g["platformDealEur"]) for g in ds.groups) and all(
         i["marketEstimateEur"] is None or is_range(i["marketEstimateEur"]) for i in ds.industries)

@@ -35,7 +35,7 @@ def test_build_end_to_end(rows, seeds) -> None:
     assert auto["nextStep"]["dataNeeded"] and auto["marketEstimateEur"] is None
 
     for c in ds.checkers:
-        assert len(c["scoreReasons"]) >= 2 and len(c["firstCallQuestions"]) >= 2
+        assert len(c["scoreReasons"]) >= 2
         assert c["ukApproved"] == "unknown"
     assert len(ds.findings) == 4
     assert all(ok for _, ok, _ in checks.dataset_checks(ds, seeds) + checks.copy_checks(ds))

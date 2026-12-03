@@ -102,17 +102,36 @@ test("the filter dropdown works from the keyboard and shows its own list (F-038)
   await expect(page.getByRole("listbox", { name: "Industry" })).toHaveCount(0);
 });
 
-test("Targets has two views: who to call first and platform deals (F-041)", async ({ page }) => {
+test("Targets has two lists: top checkers and group deals (F-041, F-051)", async ({ page }) => {
   await page.goto("/targets");
   await expect(page.locator("#targets")).toBeVisible();
   await expect(page.locator("#groups")).toHaveCount(0);
-  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Platform deals" }).click();
+  await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Group deals" }).click();
   await expect(page.locator("#groups")).toBeVisible();
   await expect(page.locator("#targets")).toHaveCount(0);
   await expect(page).toHaveURL(/view=groups/);
   await page.goto("/#top");
-  await page.goto("/targets#groups"); // the Overview's 'platform deals' link
+  await page.goto("/targets#groups"); // the Overview's 'group deals' link
   await expect(page.locator("#groups")).toBeVisible();
+});
+
+test("Checkers filters by country and type; UK is not shown as a type (F-044, F-045)", async ({ page }) => {
+  await page.goto("/checkers?industry=machinery");
+  const table = page.locator("#checker-table");
+  await expect(table.locator("li").first()).toBeVisible();
+  await page.getByRole("combobox", { name: "Country" }).click();
+  await page.getByRole("option", { name: /^Germany/ }).click();
+  await expect(page).toHaveURL(/f_country=DE/);
+  await expect(table).toContainText("Germany");
+  await expect(table).not.toContainText("Italy");
+  await page.getByRole("combobox", { name: "Checker type" }).click();
+  await page.getByRole("option", { name: /^Specialist/ }).click();
+  await expect(page).toHaveURL(/f_type=specialist/);
+  await expect(table.getByText("Global group", { exact: true })).toHaveCount(0);
+  // the UK marker lives in the row's sub-line, never next to the type tag
+  await page.goto("/checkers?industry=machinery");
+  await expect(table.getByText("Group also on UK register").first()).toBeVisible();
+  await expect(table.getByText("UK", { exact: true })).toHaveCount(0);
 });
 
 test("opening a checker row doesn't move the page (F-034)", async ({ page }) => {

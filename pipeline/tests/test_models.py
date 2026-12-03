@@ -4,12 +4,10 @@ import copy
 
 from tic.model.market import market_model
 from tic.model.pain import pain_type
-from tic.model.questions import questions_for
 from tic.model.score import ScoreInput, breakdown, platform_reach, proximity, reasons, total
 from tic.seeds import load_seeds
 
 A = load_seeds().assumptions
-Q = load_seeds().questions
 DEPTH = {"medical": "full", "machinery": "full", "management_systems": "count"}
 
 
@@ -37,7 +35,7 @@ def _input(**kw) -> ScoreInput:
 def test_score_breakdown_follows_spec() -> None:
     f = breakdown(_input(), DEPTH, A["score_weights"])
     values = {x["factor"]: x["value"] for x in f}
-    assert values == {"Industry fit": 100, "Size": 55, "Pain exposure": 50, "Platform reach": 60, "Proximity": 80}
+    assert values == {"Industry fit": 100, "Size": 55, "Pain exposure": 50, "Group reach": 60, "Proximity": 80}
     # 100*.25 + 55*.2 + 50*.2 + 60*.2 + 80*.15 = 70
     assert total(f) == 70
     assert {x["weight"] for x in f} == set(A["score_weights"].values())
@@ -51,13 +49,6 @@ def test_reasons_are_two_or_three_plain_sentences() -> None:
     assert "Approved for 3 of the 5 tightest product types in medical devices, where checkers are scarce." in r
 
 
-def test_questions() -> None:
-    qs = questions_for({"capacity_pain": True, "legally_required": True}, "active implants", Q)
-    assert len(qs) == 3 and qs[:2] == Q["always"]
-    assert "active implants" in qs[2]
-    qs = questions_for({"global_group": True, "legally_required": True}, None, Q)
-    assert "standardising one platform" in qs[2]
-    assert questions_for({}, None, Q) == Q["always"]
 
 
 def _toy():

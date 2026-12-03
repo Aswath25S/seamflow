@@ -19,7 +19,7 @@ function PageSections({ path, core }: { path: string; core: CoreData }) {
     case "/bottlenecks":
       return <Pain core={core} />;
     case "/targets":
-      return <TargetsPage core={core} />; // two views: who to call first / platform deals (F-041)
+      return <TargetsPage core={core} />; // two lists: top checkers / group deals (F-041)
     case "/market":
       return (
         <>

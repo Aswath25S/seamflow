@@ -24,10 +24,10 @@ export function Heatmap({
   return (
     <div className="relative">
       <p className="lg:hidden t-eyebrow !text-[11px] text-muted mb-2 text-right">Scroll →</p>
-      <div className="scroll-x border border-line" tabIndex={0} role="region" aria-label="Platform deal heatmap, scrolls horizontally">
+      <div className="scroll-x border border-line" tabIndex={0} role="region" aria-label="Group deal heatmap, scrolls horizontally">
         <table className="w-full min-w-[920px] border-collapse text-[14px]">
           <caption className="sr-only">
-            Checkers per group and industry, with countries and estimated platform-deal range. Select a row for details.
+            Checkers per group and industry, with countries and estimated group-deal range. Select a row for details.
           </caption>
           <thead>
             <tr className="t-eyebrow !text-[11px] text-muted text-left">
@@ -43,7 +43,7 @@ export function Heatmap({
                 Countries
               </th>
               <th scope="col" className="px-3 py-3 font-medium border-b border-line text-right whitespace-nowrap">
-                Platform deal · est.
+                Group deal · est.
               </th>
             </tr>
           </thead>

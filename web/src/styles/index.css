@@ -87,14 +87,15 @@ a { color: inherit; }
 .t-display { font-size: 40px; line-height: 1.04; letter-spacing: -0.035em; }
 /* Page headline (D-43): every page after the Overview opens with one; a finding, not a title. */
 .t-page { font-size: 34px; line-height: 1.06; }
-.t-h2 { font-size: 36px; line-height: 1.05; }
+/* Section titles sit below the page headline in size (feedback F-053, F-057). */
+.t-h2 { font-size: 30px; line-height: 1.08; }
 .t-stat {
   --stat-max: 64px;
   font-size: min(var(--stat-max), 38cqw); /* cqw = the stat cell's width (container), else viewport */ font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: #fff;
   font-variant-numeric: tabular-nums;
 }
 .t-unit { font-size: 22px; font-weight: 400; line-height: 1; color: var(--dark-muted); }
-.t-row { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+.t-row { font-size: 18px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
 .t-eyebrow {
   font-size: 13px; font-weight: 500; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase;
 }
@@ -102,16 +103,16 @@ a { color: inherit; }
 @media (min-width: 768px) {
   .t-display { font-size: 50px; }
   .t-page { font-size: 46px; }
-  .t-h2 { font-size: 48px; }
+  .t-h2 { font-size: 38px; }
   .t-stat { --stat-max: 88px; }
 }
 @media (min-width: 1280px) {
   .t-display { font-size: 58px; }
   .t-page { font-size: 56px; }
-  .t-h2 { font-size: 64px; }
+  .t-h2 { font-size: 44px; }
   .t-stat { --stat-max: 112px; }
   .t-unit { font-size: 32px; }
-  .t-row { font-size: 30px; }
+  .t-row { font-size: 22px; }
   .t-eyebrow { font-size: 14px; }
   .t-mono { font-size: 14px; }
 }

@@ -12,7 +12,7 @@ export const PAGES: PageDef[] = [
   { path: "/", label: "Overview", blurb: "What this is, the four findings and the key numbers", sections: ["top", "numbers", "industries"] },
   { path: "/checkers", label: "Checkers", blurb: "Every industry, product type and approved checker", sections: ["explore"] },
   { path: "/bottlenecks", label: "Bottlenecks", blurb: "Product types where checkers are scarce, and where they crowd", sections: ["pain"] },
-  { path: "/targets", label: "Targets", blurb: "Who to call first, and the biggest group-wide deals", sections: ["targets", "groups"] },
+  { path: "/targets", label: "Targets", blurb: "The 15 best-fit checkers, and the biggest group deals", sections: ["targets", "groups"] },
   { path: "/market", label: "Market", blurb: "Market size by industry, with assumptions you can change", sections: ["market", "charts"] },
   { path: "/method", label: "Method", blurb: "Sources, method, limits and open questions", sections: ["method", "questions"] },
   { path: "/about", label: "About", blurb: "Who built this, and why", sections: ["about"] },

@@ -78,7 +78,6 @@ class Seeds:
     group_rules: list[GroupRule]
     size_overrides: list[SizeOverride]
     assumptions: dict[str, Any]
-    questions: dict[str, Any]
     findings: list[dict[str, str]]
     open_questions: list[dict[str, str]]
     posts: list[dict[str, Any]]
@@ -246,7 +245,6 @@ def load_seeds(seed_dir: Path = SEED_DIR) -> Seeds:
         group_rules=load_group_rules(seed_dir / "parent_groups.csv"),
         size_overrides=load_size_overrides(seed_dir / "size_overrides.csv"),
         assumptions=assumptions,
-        questions=_yaml(seed_dir / "first_call_questions.yaml"),
         findings=list((_yaml(seed_dir / "findings.yaml") or {}).get("findings") or []),
         open_questions=list(_yaml(seed_dir / "open_questions.yaml") or []),
         posts=list((_yaml(seed_dir / "seamflow_context.yaml") or {}).get("posts") or []),

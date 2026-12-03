@@ -1,4 +1,4 @@
-// Bottlenecks (the pain section), Platform deals, Who to call first.
+// Bottlenecks (the pain section), Group deals, Top checkers (named in feedback F-049 to F-051).
 import { useMemo, useRef, useState } from "react";
 import { CheckerDetail } from "../components/CheckerDetail";
 import { FilterRow, FilterSelect } from "../components/FilterSelect";
@@ -9,6 +9,7 @@ import { countryName, formatInt, formatRange, groupLabel, SIZE_LABEL, TYPE_LABEL
 import { scrollToId, setUrl, useUrlState } from "../lib/url";
 import type { Checker, Group, PainType, ProductType } from "../types";
 import { Heatmap } from "../components/Heatmap";
+import { checkerMeta, FIRST_LINE } from "./Explorer";
 import { InfoTip, Term } from "../components/InfoTip";
 import { ScoreBar } from "../components/lists";
 import { Sheet } from "../components/misc";
@@ -139,7 +140,7 @@ export function Pain({ core }: { core: CoreData }) {
   );
 }
 
-// ---------- 6. Platform deals ----------
+// ---------- 6. Group deals (were "platform deals": feedback F-051) ----------
 export function platformReach(g: Group): number {
   return Math.min(100, 20 + 20 * (g.industryIds.length - 1) + 10 * (g.countries.length - 1));
 }
@@ -163,11 +164,11 @@ export function PlatformDeals({ core }: { core: CoreData }) {
   const biggest = heavy ? [...heavy.groups].sort((a, b) => b.platformDealEur.mid - a.platformDealEur.mid)[0] : null;
 
   return (
-    <Section id="groups" label="Platform deals" sectionRef={ref}>
+    <Section id="groups" label="Group deals" sectionRef={ref}>
       <div className="container-x section-y">
         <SectionHeader
-          eyebrow="Platform deals"
-          title="Groups that span **many industries and countries**"
+          eyebrow="Group deals"
+          title="Parent groups where **one deal covers many checkers**"
           note={
             <>
               Seamflow's blog: large TIC groups are standardising platforms across geographies.{" "}
@@ -182,9 +183,9 @@ export function PlatformDeals({ core }: { core: CoreData }) {
             { k: "Groups spanning 3+ industries", v: formatInt(n3), tip: "Parent groups with checkers in three or more industries in this map." },
             { k: "Groups in 5+ countries", v: formatInt(n5), tip: "Parent groups with checkers in five or more countries." },
             {
-              k: "Largest platform deal",
+              k: "Largest group deal",
               v: biggest ? formatRange(biggest.platformDealEur) : "—",
-              tip: "Estimate: the group's checkers × experts per size band × price per expert per year.",
+              tip: "Estimate: the group's checkers × reviewers per size band × yearly price per reviewer.",
               est: true,
               sub: biggest?.name,
             },
@@ -208,8 +209,8 @@ export function PlatformDeals({ core }: { core: CoreData }) {
           <div className="h-[400px] bg-surface border border-line" aria-busy="true" />
         )}
         <p className="mt-4 text-[13px] text-muted">
-          Rows: top 25 groups by platform reach (industries and countries). Shade: number of checkers. A{" "}
-          <Term k="platformDeal">platform deal</Term> covers all of a group's checkers.
+          Rows: the 25 groups that reach the most industries and countries. Shade: number of checkers. A{" "}
+          <Term k="platformDeal">group deal</Term> covers all of a group's checkers.
         </p>
       </div>
       <Sheet open={!!selected} onClose={() => setUrl({ group: null })} title={selected?.name ?? ""}>
@@ -236,7 +237,7 @@ function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; cor
         </div>
         <div className="bg-white p-4">
           <dt className="t-eyebrow !text-[11px] text-muted flex gap-2 items-center">
-            Platform deal <EstimateTag />
+            Group deal <EstimateTag />
           </dt>
           <dd className="m-0 mt-1 text-ink text-[18px]">{formatRange(g.platformDealEur)}</dd>
         </div>
@@ -283,7 +284,7 @@ function GroupDetail({ g, checkers, core }: { g: Group; checkers: Checker[]; cor
   );
 }
 
-// ---------- 7. Who to call first ----------
+// ---------- 7. Top checkers (was "Who to call first": feedback F-049, F-050) ----------
 export function Targets({ core }: { core: CoreData }) {
   const ref = useRef<HTMLElement>(null);
   const [url] = useUrlState();
@@ -307,9 +308,9 @@ export function Targets({ core }: { core: CoreData }) {
   const resetAll = () => setUrl({ f_industry: null, f_country: null, f_type: null, f_size: null, uk: null });
 
   return (
-    <Section id="targets" label="Who to call first" sectionRef={ref}>
+    <Section id="targets" label="Top checkers" sectionRef={ref}>
       <div className="container-x section-y">
-        <SectionHeader eyebrow="Who to call first" title={`${TOP_TARGETS} starting points, **ranked by fit**`} />
+        <SectionHeader eyebrow="Top checkers" title={`The ${TOP_TARGETS} single checkers **with the best fit**`} />
         <FilterRow>
           <FilterSelect label="Industry" value={url.f_industry ?? ""} onChange={(v) => setUrl({ f_industry: v })} options={core.industries.map((i) => ({ value: i.id, label: i.name }))} />
           <FilterSelect label="Country" value={url.f_country ?? ""} onChange={(v) => setUrl({ f_country: v })} options={countries.map((c) => ({ value: c, label: countryName(c) }))} />
@@ -331,15 +332,15 @@ export function Targets({ core }: { core: CoreData }) {
         </div>
         <div className="border border-line bg-white">
           <div className="flex flex-wrap items-baseline justify-between gap-3 px-5 lg:px-6 py-4 border-b border-line">
-            <p className="text-ink text-[16px] font-medium">Top targets</p>
+            <p className="text-ink text-[16px] font-medium">Top checkers</p>
             <p className="t-eyebrow !text-[12px] text-muted">{filtered.length} shown · ranked by target score</p>
           </div>
-          <div aria-hidden="true" className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3 border-b border-line t-eyebrow !text-[11px] text-muted">
+          <div aria-hidden="true" className="hidden lg:grid grid-cols-12 gap-x-6 px-6 py-3 border-b border-line t-eyebrow !text-[11px] text-muted">
             <span className="col-span-1">#</span>
-            <span className="col-span-5">Checker</span>
+            <span className="col-span-4">Checker</span>
             <span className="col-span-2">Industry</span>
             <span className="col-span-2">Country</span>
-            <span className="col-span-2">Target score</span>
+            <span className="col-span-3">Target score</span>
           </div>
           <ul className="list-none m-0 p-0 divide-y divide-line">
             {!heavy && <li className="px-6 py-8 text-muted">Loading…</li>}
@@ -352,7 +353,7 @@ export function Targets({ core }: { core: CoreData }) {
               </li>
             )}
             {filtered.map((c, i) => (
-              <TargetRow key={c.id} c={c} rank={i + 1} industry={indName(c.industryIds[0])} group={groupLabel(c, groupName(c.parentGroupId))} />
+              <TargetRow key={c.id} c={c} rank={i + 1} industry={indName(c.industryIds[0])} meta={checkerMeta(c, groupLabel(c, groupName(c.parentGroupId)))} />
             ))}
           </ul>
         </div>
@@ -369,7 +370,7 @@ export function Targets({ core }: { core: CoreData }) {
   );
 }
 
-function TargetRow({ c, rank, industry, group }: { c: Checker; rank: number; industry: string; group: string }) {
+function TargetRow({ c, rank, industry, meta }: { c: Checker; rank: number; industry: string; meta: string }) {
   const [open, setOpen] = useState(false);
   const id = `tgt-${c.id}`;
   // Same row layout as the Checkers table (feedback F-031).
@@ -380,18 +381,18 @@ function TargetRow({ c, rank, industry, group }: { c: Checker; rank: number; ind
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className="group w-full text-left grid grid-cols-[2.5rem_1fr] lg:grid-cols-12 gap-x-4 gap-y-2 lg:gap-6 items-center px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
+        className="group w-full text-left grid grid-cols-[2.5rem_1fr] lg:grid-cols-12 gap-x-4 gap-y-2 lg:gap-x-6 items-start px-5 lg:px-6 py-4 hover:bg-surface ease transition-colors"
       >
-        <span className="lg:col-span-1 t-mono text-muted row-span-3 lg:row-span-1 self-start lg:self-center pt-0.5 lg:pt-0">{String(rank).padStart(2, "0")}</span>
-        <span className="lg:col-span-5 min-w-0">
-          <span className="block text-ink text-[17px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
-          <span className="block mt-1 text-[13px] text-muted">{[group, c.nbNumber && `NB ${c.nbNumber}`].filter(Boolean).join(" · ") || "Independent"}</span>
+        <span className={cx("lg:col-span-1 t-mono text-muted row-span-3 lg:row-span-1", FIRST_LINE)}>{String(rank).padStart(2, "0")}</span>
+        <span className="lg:col-span-4 min-w-0">
+          <span className="block text-ink text-[17px] leading-[26px] group-hover:text-accent-strong ease transition-colors">{c.name}</span>
+          <span className="block mt-1 text-[13px] text-muted">{meta}</span>
         </span>
-        <span className="lg:col-span-2 text-[14px] text-ink-2">{industry}</span>
-        <span className="lg:col-span-2 text-[14px] text-ink-2">{countryName(c.country)}</span>
-        <span className="lg:col-span-2 flex items-center gap-3 col-start-2 lg:col-start-auto">
+        <span className={cx("lg:col-span-2 text-[14px] text-ink-2", FIRST_LINE)}>{industry}</span>
+        <span className={cx("lg:col-span-2 text-[14px] text-ink-2", FIRST_LINE)}>{countryName(c.country)}</span>
+        <span className={cx("lg:col-span-3 gap-3 col-start-2 lg:col-start-auto", FIRST_LINE)}>
           <ScoreBar score={c.targetScore} />
-          <span aria-hidden="true" className={cx("text-muted ease transition-transform", open && "rotate-45")}>
+          <span aria-hidden="true" className={cx("ml-auto text-muted ease transition-transform", open && "rotate-45")}>
             +
           </span>
         </span>
@@ -403,7 +404,7 @@ function TargetRow({ c, rank, industry, group }: { c: Checker; rank: number; ind
   );
 }
 
-// ---------- Targets page: two views, like List / Map on Checkers (feedback F-041) ----------
+// ---------- Targets page: two lists, like List / Map on Checkers (feedback F-041; names F-049 to F-051) ----------
 export function TargetsPage({ core }: { core: CoreData }) {
   const [url] = useUrlState();
   const wantsGroups = !url.view && (!!url.group || window.location.hash === "#groups");
@@ -418,8 +419,8 @@ export function TargetsPage({ core }: { core: CoreData }) {
               value={view}
               onChange={(v) => setUrl({ view: v, group: v === "groups" ? url.group : null })}
               options={[
-                { value: "targets", label: "Who to call first" },
-                { value: "groups", label: "Platform deals" },
+                { value: "targets", label: `Top ${TOP_TARGETS} checkers` },
+                { value: "groups", label: "Group deals" },
               ]}
             />
           </div>

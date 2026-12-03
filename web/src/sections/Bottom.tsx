@@ -70,7 +70,7 @@ export function Market({ core }: { core: CoreData }) {
         body={body}
         info={
           <InfoTip dark label={`About: ${title}`} source={{ label: "Market model (Method §6)", url: "/method#m-market" }} date={core.meta.snapshotDate} align="right">
-            Estimate built from the assumptions on this page. Mid shown; low–high underneath.
+            Estimate built from the assumptions on this page. Mid shown; low–high range underneath.
           </InfoTip>
         }
       />
@@ -85,8 +85,8 @@ export function Market({ core }: { core: CoreData }) {
         <SectionHeader
           dark
           eyebrow="Market size"
-          title="Change the assumptions. **The market updates instantly.**"
-          note="Every input is an assumption. Replace them with Seamflow's real figures."
+          title="Move the three sliders. **The market size updates as you go.**"
+          note="None of these inputs is public. Seamflow's own figures would replace them."
         />
         <div className="border border-dark-line p-6 lg:p-8 mb-px">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
@@ -105,21 +105,24 @@ export function Market({ core }: { core: CoreData }) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             <Slider
-              label="Experts per checker"
+              label="Reviewers per checker"
+              hint="Bigger checkers have more reviewers. 1× uses our guess for each size; move it to scale every guess up or down."
               value={s.e}
-              display={`${s.e.toFixed(2)}× the size-band table`}
+              display={`${s.e.toFixed(2)}× our guess`}
               {...SLIDER_BOUNDS.e}
               onChange={(v) => setUrl({ e: String(v), p: String(s.p), s: String(s.s), preset: null })}
             />
             <Slider
-              label="Price per expert per year"
+              label="Yearly price per reviewer"
+              hint="What a checker would pay each year for the whole suite (intake, document checks, review, reports, quoting), divided by its reviewers."
               value={s.p}
               display={formatEur(s.p)}
               {...SLIDER_BOUNDS.p}
               onChange={(v) => setUrl({ e: String(s.e), p: String(v), s: String(s.s), preset: null })}
             />
             <Slider
-              label="Share won in 3 years"
+              label="Share Seamflow wins in 3 years"
+              hint="The part of the two biggest industries Seamflow could realistically sign within three years."
               value={s.s}
               display={formatPct(s.s)}
               {...SLIDER_BOUNDS.s}
@@ -128,14 +131,14 @@ export function Market({ core }: { core: CoreData }) {
           </div>
         </div>
         <StatStrip cols={4}>
-          {cell("01", "Total per year", result?.total, <>All <em>{core.industries.length} industries</em> on this site.</>)}
-          {cell("02", "Core per year", result?.core, <>Industries <em>Seamflow lists today</em>.</>, true)}
-          {cell("03", "Upside per year", result?.upside, <>Other regulated products: <em>beyond Seamflow's list</em>.</>)}
-          {cell("04", "3-year slice (annual)", result?.slice3yr, <>Share of the <em>two biggest industries</em>{sliceNames ? ` (${sliceNames})` : ""}.</>, true)}
+          {cell("01", "Whole market, per year", result?.total, <>If every checker in <em>all {core.industries.length} industries</em> on this site bought.</>)}
+          {cell("02", "Seamflow's industries", result?.core, <>Only the industries <em>Seamflow lists today</em>.</>, true)}
+          {cell("03", "Beyond Seamflow's list", result?.upside, <>Other regulated products, <em>like toys and protective equipment</em>.</>)}
+          {cell("04", "Realistic in 3 years", result?.slice3yr, <>Yearly value of the share won in the <em>two biggest industries</em>{sliceNames ? ` (${sliceNames})` : ""}.</>, true)}
         </StatStrip>
         <div className="grid grid-cols-1 lg:grid-cols-2 border border-dark-line border-t-0">
           <div className="p-6 lg:p-8">
-            <p className="t-eyebrow text-dark-muted mb-6">By industry · mid, €/yr</p>
+            <p className="t-eyebrow text-dark-muted mb-6">By industry · mid estimate, € per year</p>
             <ul className="list-none m-0 p-0 flex flex-col gap-4">
               {result?.byIndustry.map((r) => (
                 <li key={r.id} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 items-center">
@@ -151,7 +154,7 @@ export function Market({ core }: { core: CoreData }) {
             </ul>
           </div>
           <div className="p-6 lg:p-8 border-t lg:border-t-0 lg:border-l border-dark-line">
-            <p className="t-eyebrow text-dark-muted mb-6">Top 5 platform deals · €/yr</p>
+            <p className="t-eyebrow text-dark-muted mb-6">Top 5 group deals · € per year</p>
             <ol className="list-none m-0 p-0 border-t border-dark-line">
               {deals.map(({ g, v }, i) => (
                 <li key={g.id} className="flex items-baseline justify-between gap-4 py-3 border-b border-dark-line">
@@ -167,7 +170,7 @@ export function Market({ core }: { core: CoreData }) {
         </div>
         <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <p className="t-mono !text-[12px] text-dark-muted">
-            value = Σ checkers × experts[size band] × price · slice = top 2 industries × 3-yr share
+            Market = checkers × reviewers per checker × yearly price per reviewer · 3-year figure = two biggest industries × share won
           </p>
           <a href="/method#m-market" className="t-eyebrow !text-[12px] text-accent hover:text-white">
             See full method ↓
@@ -231,8 +234,8 @@ export function Charts(_: { core: CoreData }) {
       <div className="container-x section-y">
         <SectionHeader
           eyebrow="For Seamflow's blog or deck"
-          title="Three charts **your posts don't have yet**"
-          note="Seamflow's 11 posts make the qualitative case. These add numbers, all from public sources."
+          title="Three charts **built from public numbers**"
+          note="Seamflow's blog makes its case in words. These three charts could sit next to it, each from an official public source."
         />
         {!c ? (
           <div className="h-[420px] border border-line bg-surface" aria-busy="true" />
@@ -319,7 +322,6 @@ const TOC = [
   { id: "m-depth", label: "Depth by industry" },
   { id: "m-limits", label: "Known gaps and limits" },
   { id: "m-posts", label: "Seamflow posts used for framing" },
-  { id: "m-built", label: "How this was built" },
 ];
 
 function H3({ id, n, children }: { id: string; n: number; children: React.ReactNode }) {
@@ -339,7 +341,7 @@ export function Method({ core }: { core: CoreData }) {
   return (
     <Section id="method" label="Method, sources and limits">
       <div className="container-x section-y">
-        <SectionHeader eyebrow="Method, sources & limits" title="How this was built, **and what it can't tell you**" />
+        <SectionHeader eyebrow="Method, sources & limits" title="How the numbers were made, **and what they can't tell you**" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
@@ -398,7 +400,7 @@ export function Method({ core }: { core: CoreData }) {
             </H3>
             <p>
               Capacity pain: {a.capacity_pain_max_checkers} or fewer approved checkers for a product type. Competition pain:{" "}
-              {a.competition_pain_min_checkers} or more. Both apply to FULL DETAIL product types only. The thresholds live in{" "}
+              {a.competition_pain_min_checkers} or more. Both apply to every product type. The thresholds live in{" "}
               <code className="t-mono">assumptions.yaml</code> and can be changed in one place.
             </p>
 
@@ -415,10 +417,10 @@ export function Method({ core }: { core: CoreData }) {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Industry fit</td><td>Medical 100; other full-detail industries 70; count-only 40</td><td className="t-mono">{w.industry_fit}</td></tr>
+                <tr><td>Industry fit</td><td>Medical devices 100; every other industry 70</td><td className="t-mono">{w.industry_fit}</td></tr>
                 <tr><td>Size</td><td>XL 100 · L 80 · M 55 · S 30 · unknown 45</td><td className="t-mono">{w.size}</td></tr>
                 <tr><td>Pain exposure</td><td>Share of its product types with capacity or competition pain</td><td className="t-mono">{w.pain}</td></tr>
-                <tr><td>Platform reach</td><td>min(100, 20 + 20×(industries−1) + 10×(countries−1)) for its group</td><td className="t-mono">{w.platform_reach}</td></tr>
+                <tr><td>Group reach</td><td>min(100, 20 + 20×(industries−1) + 10×(countries−1)) for its group</td><td className="t-mono">{w.platform_reach}</td></tr>
                 <tr><td>Proximity</td><td>GB 100 · DE/FR/NL/IE 80 · rest of EU-EEA 60 · other 40</td><td className="t-mono">{w.proximity}</td></tr>
               </tbody>
             </table>
@@ -427,15 +429,19 @@ export function Method({ core }: { core: CoreData }) {
               Market model
             </H3>
             <p className="t-mono !text-[13px] bg-surface border border-line p-4">
-              industry value = Σ checkers × experts[size band] × price per expert per year
+              industry value = Σ checkers × reviewers[size band] × yearly price per reviewer
               <br />
               total = Σ industries with data · core = Seamflow's listed industries · upside = other regulated products
               <br />
               3-year slice = (top two industries) × realistic 3-year share
               <br />
-              platform deal = Σ a group's checkers × experts[size band] × price
+              group deal = Σ a group's checkers × reviewers[size band] × price
             </p>
-            <p>Every output is a low–mid–high range. Count-only industries have no size data, so each checker counts as size "unknown".</p>
+            <p>
+              Every output is a low–mid–high range. The price per reviewer stands for everything a checker would pay for the suite (intake,
+              document checks, review, reports, quoting), divided by its reviewers: reviewer numbers are what grows with the work. Seamflow's
+              real pricing model is an open question below.
+            </p>
             <table className={tableCls}>
               <thead>
                 <tr>
@@ -447,13 +453,13 @@ export function Method({ core }: { core: CoreData }) {
               <tbody>
                 {(["S", "M", "L", "XL", "unknown"] as const).map((b) => (
                   <tr key={b}>
-                    <td>Experts per checker, size {b}</td>
+                    <td>Reviewers per checker, size {b}</td>
                     <td className="t-mono !text-[13px]">{a.experts_per_checker[b].low} · {a.experts_per_checker[b].mid} · {a.experts_per_checker[b].high}</td>
                     <td>{b === "S" ? a.rationale.experts_per_checker : ""}</td>
                   </tr>
                 ))}
                 <tr>
-                  <td>Price per expert per year</td>
+                  <td>Yearly price per reviewer</td>
                   <td className="t-mono !text-[13px]">{formatEur(a.price_per_expert_per_year_eur.low)} · {formatEur(a.price_per_expert_per_year_eur.mid)} · {formatEur(a.price_per_expert_per_year_eur.high)}</td>
                   <td>{a.rationale.price_per_expert_per_year_eur}</td>
                 </tr>
@@ -517,15 +523,6 @@ export function Method({ core }: { core: CoreData }) {
               ))}
             </ul>
             <p className="text-[14px] text-muted">People interviewed on Seamflow's blog, and their employers, are not customers. The posts are used for framing only.</p>
-
-            <H3 id="m-built" n={10}>
-              How this was built
-            </H3>
-            <p>
-              Built in 3 days with Claude Code. A plain Python pipeline reads the public registers politely (robots.txt, one request per
-              second, cached), then writes static JSON. The page is fully static: no server, no keys, no analytics, no cookies. Extra spend:
-              $0. No personal data.
-            </p>
           </div>
         </div>
       </div>

@@ -14,7 +14,6 @@ from .fmt import eur, eur_range, plural
 from .model import charts as charts_mod
 from .model.market import market_model, platform_deal
 from .model.pain import pain_type
-from .model.questions import questions_for
 from .model.score import ScoreInput, breakdown, reasons, total
 from .seeds import Seeds
 from .sources.accreditation import industry_counts
@@ -180,7 +179,7 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
         if p["painType"] == "capacity":
             cap_by_industry[p["industryId"]].append(p["id"])
 
-    # ---------- checkers: size, type, score, reasons, questions ----------
+    # ---------- checkers: size, type, score, reasons ----------
     uk = uk_groups(uk_bodies, seeds) if uk_bodies is not None else None
     ind_name = {ind.id: ind.name for ind in seeds.industries}
     legal_of = {ind.id: ind.legally_required for ind in seeds.industries}
@@ -206,23 +205,15 @@ def build(rows: list[NandoRow], seeds: Seeds, uk_bodies: list[UkBody] | None = N
         caps = cap_by_industry.get(main, [])
         tight = (sum(1 for p in caps if p in c["productTypeIds"]), len(caps), ind_name[main]) if len(caps) >= 2 else None
         why = reasons(s, factors, tight, a["capacity_pain_max_checkers"])
-        # Ask about the tightest product type in the checker's main industry first.
-        cap_pts = sorted((p for p in c["productTypeIds"] if pain_of.get(p) == "capacity"),
-                         key=lambda p: (ind_order[pt_seed[p].industry_id], pt_count[p], pt_seed_order[p]))
         legally = any(legal_of[i] == "yes" for i in c["industryIds"])
-        qs = questions_for(
-            {"capacity_pain": n_cap > 0, "competition_pain": n_comp > 0,
-             "global_group": group_type[gid] == "global_group", "legally_required": legally},
-            _lower_first(pt_seed[cap_pts[0]].name) if cap_pts else None,
-            seeds.questions,
-        )
+        # First-call questions were removed from the site and the CSV (feedback F-018, F-039, F-058).
         checkers.append({
             "id": c["id"], "name": c["name"], "nbNumber": c["nbNumber"], "country": c["country"],
             "industryIds": c["industryIds"], "productTypeIds": c["productTypeIds"],
             "parentGroupId": gid, "checkerType": group_type[gid], "legallyRequired": legally,
             "ukApproved": bool(uk.get(gid, set()) & set(c["industryIds"])) if uk is not None else "unknown",
             "sizeBand": band, "sizeBasis": basis, "targetScore": total(factors), "scoreBreakdown": factors,
-            "scoreReasons": why, "firstCallQuestions": qs, "sourceUrl": c["sourceUrl"],
+            "scoreReasons": why, "sourceUrl": c["sourceUrl"],
         })
 
     # ---------- industries ----------

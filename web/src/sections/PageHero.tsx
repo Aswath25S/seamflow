@@ -9,7 +9,9 @@ import { Accent } from "../components/primitives";
 import { TOP_TARGETS } from "./Middle";
 import { marketTotal } from "./Top";
 
-type Head = { title: string; intro: string };
+import type { ReactNode } from "react";
+
+type Head = { title: string | ReactNode; intro: string };
 
 function plural(n: number, one: string, many: string) {
   return n === 1 ? one : many;
@@ -24,7 +26,7 @@ export function pageHead(path: string, core: CoreData): Head | null {
       const withData = core.industries.filter((i) => i.depth !== "next").length;
       return {
         title: `**${formatInt(meta.counts.checkers)} approved checkers** in ${withData} industries, down to the product type`,
-        intro: "Pick an industry and a product type, then open any checker for its target score and the reasons behind it.",
+        intro: "Pick an industry, then narrow it by product type, country or checker type. Open any checker for its target score and the reasons behind it.",
       };
     }
     case "/bottlenecks": {
@@ -37,8 +39,9 @@ export function pageHead(path: string, core: CoreData): Head | null {
     }
     case "/targets":
       return {
-        title: `**${TOP_TARGETS} checkers to call first**, and the groups where one deal covers many`,
-        intro: `Ranked from ${formatInt(meta.counts.checkers)} checkers and ${formatInt(meta.counts.groups)} parent groups, each with the reasons behind its score.`,
+        // Two lists, named for what they hold (feedback F-049 to F-051).
+        title: `Two target lists: **the ${TOP_TARGETS} best-fit checkers**, and the groups where one deal covers many`,
+        intro: `Top checkers ranks single organisations by target score, out of ${formatInt(meta.counts.checkers)}. Group deals ranks the ${formatInt(meta.counts.groups)} parent groups by how many industries and countries one contract would reach. Every score comes with its reasons.`,
       };
     case "/market": {
       const total = marketTotal(core);
@@ -53,9 +56,20 @@ export function pageHead(path: string, core: CoreData): Head | null {
         intro: "Where the data comes from, how it was turned into product types, groups and scores, and what it can't tell you yet.",
       };
     case "/about": {
-      const about = aboutJson as { name: string; role: string; why: string };
+      const about = aboutJson as { name: string; role: string; roleUrl?: string; why: string };
       return {
-        title: `Built by ${about.name} for the **${about.role}** role at Seamflow`,
+        // The role links to its public job posting (feedback F-048).
+        title: about.roleUrl ? (
+          <>
+            Built by {about.name} for the{" "}
+            <a href={about.roleUrl} target="_blank" rel="noreferrer" className="accent-phrase underline decoration-2 underline-offset-[0.12em] hover:text-ink">
+              {about.role} role<span aria-hidden="true">&nbsp;↗</span>
+            </a>{" "}
+            at Seamflow
+          </>
+        ) : (
+          `Built by ${about.name} for the **${about.role}** role at Seamflow`
+        ),
         intro: about.why, // the "why" paragraph lives here now (feedback F-029)
       };
     }
@@ -74,7 +88,7 @@ export function PageHero({ path, core }: { path: string; core: CoreData }) {
         <div className="border-x border-line px-5 lg:px-10 pt-14 lg:pt-20 pb-12 lg:pb-16">
           <span className="inline-flex items-center h-7 px-3 bg-accent-soft text-accent-strong t-eyebrow !text-[12px]">{page.label}</span>
           <h1 id="page-title" className="t-page mt-6 max-w-[22ch]">
-            <Accent text={head.title} />
+            {typeof head.title === "string" ? <Accent text={head.title} /> : head.title}
           </h1>
           <p className="mt-6 text-[17px] lg:text-[18px] leading-relaxed text-ink-2 prose-measure">{head.intro}</p>
           <p className="mt-6 t-mono !text-[12px] text-muted uppercase tracking-[0.08em]">

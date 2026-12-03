@@ -41,7 +41,7 @@
      "note": "2 of 3 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 70,
      "weight": 0.2,
      "note": "Group spans 3 industries and 2 countries"
@@ -55,13 +55,8 @@
    ],
    "scoreReasons": [
     "Certifies medical devices, the first industry Seamflow lists.",
-    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one platform decision covers them all.",
+    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one group-wide deal covers them all.",
     "Approved for 1 of the 2 tightest product types in medical devices, where checkers are scarce."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "How long is your current queue for active implants, and what limits it: reviewers, auditors, or client back-and-forth?"
    ],
    "sourceUrl": "https://example.org/nb/0001"
   },
@@ -105,7 +100,7 @@
      "note": "1 of 2 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 70,
      "weight": 0.2,
      "note": "Group spans 3 industries and 2 countries"
@@ -119,13 +114,8 @@
    ],
    "scoreReasons": [
     "Certifies medical devices, the first industry Seamflow lists.",
-    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one platform decision covers them all.",
+    "Part of Alpha Group: 2 checkers across 2 countries and 3 industries, so one group-wide deal covers them all.",
     "Based in France, a short trip from London."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "How long is your current queue for high-risk machines, and what limits it: reviewers, auditors, or client back-and-forth?"
    ],
    "sourceUrl": "https://example.org/nb/0002"
   },
@@ -167,7 +157,7 @@
      "note": "1 of 1 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 20,
      "weight": 0.2,
      "note": "Group spans 1 industry and 1 country"
@@ -183,11 +173,6 @@
     "Certifies medical devices, the first industry Seamflow lists.",
     "Approved for 1 of the 2 tightest product types in medical devices, where checkers are scarce.",
     "Based in Ireland, a short trip from London."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "How long is your current queue for high-risk lab tests, and what limits it: reviewers, auditors, or client back-and-forth?"
    ],
    "sourceUrl": "https://example.org/nb/0003"
   },
@@ -229,7 +214,7 @@
      "note": "1 of 1 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 20,
      "weight": 0.2,
      "note": "Group spans 1 industry and 1 country"
@@ -244,11 +229,6 @@
    "scoreReasons": [
     "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
     "Works in energy & infrastructure, an industry Seamflow lists."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
    ],
    "sourceUrl": "https://example.org/nb/0004"
   },
@@ -290,7 +270,7 @@
      "note": "1 of 1 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 20,
      "weight": 0.2,
      "note": "Group spans 1 industry and 1 country"
@@ -305,11 +285,6 @@
    "scoreReasons": [
     "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
     "Works in energy & infrastructure, an industry Seamflow lists."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
    ],
    "sourceUrl": "https://example.org/nb/0005"
   },
@@ -351,7 +326,7 @@
      "note": "1 of 1 product types in capacity or competition pain"
     },
     {
-     "factor": "Platform reach",
+     "factor": "Group reach",
      "value": 20,
      "weight": 0.2,
      "note": "Group spans 1 industry and 1 country"
@@ -366,11 +341,6 @@
    "scoreReasons": [
     "Works in 1 crowded product type, where turnaround and visibility decide renewals.",
     "Works in energy & infrastructure, an industry Seamflow lists."
-   ],
-   "firstCallQuestions": [
-    "Which workflow would you pilot first: intake and completeness checks, technical review, or reporting?",
-    "Who would sponsor this, and which number would they judge it on: cycle time, backlog, or reviewer hours?",
-    "When you win or lose a renewal, how much is turnaround and visibility versus price?"
    ],
    "sourceUrl": "https://example.org/nb/0006"
   }

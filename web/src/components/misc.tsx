@@ -6,6 +6,7 @@ import { Tag, cx } from "./primitives";
 // ---------- Slider ----------
 export function Slider({
   label,
+  hint,
   value,
   display,
   min,
@@ -14,6 +15,8 @@ export function Slider({
   onChange,
 }: {
   label: string;
+  /** One plain line under the label: what the number means (feedback F-054). */
+  hint?: string;
   value: number;
   display: string;
   min: number;
@@ -30,6 +33,7 @@ export function Slider({
         </label>
         <Tag variant="dark">Assumption</Tag>
       </div>
+      {hint && <p className="text-[14px] leading-snug text-dark-muted -mt-1">{hint}</p>}
       <output htmlFor={id} className="t-mono !text-[22px] text-accent">
         {display}
       </output>

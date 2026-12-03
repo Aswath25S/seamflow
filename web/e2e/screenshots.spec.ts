@@ -18,7 +18,7 @@ test("capture screenshots", async ({ page }, info) => {
       await el.screenshot({ path: `${OUT}/${tag}-${String(++n).padStart(2, "0")}-${id}.png` });
     }
   }
-  // Targets page, platform-deals view (F-041).
+  // Targets page, group-deals view (F-041).
   await page.goto("/targets?view=groups");
   await page.locator("#groups").waitFor();
   await page.addStyleTag({ content: ".site-nav{position:static !important}" });

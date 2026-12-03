@@ -17,7 +17,7 @@ export const URL_KEYS = [
   "e",
   "p",
   "s",
-  "view", // Targets page: "targets" (who to call first) or "groups" (platform deals), feedback F-041
+  "view", // Targets page: "targets" (top checkers) or "groups" (group deals), feedback F-041
 ] as const;
 export type UrlKey = (typeof URL_KEYS)[number];
 export type UrlState = Partial<Record<UrlKey, string>>;

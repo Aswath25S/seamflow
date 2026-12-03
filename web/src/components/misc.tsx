@@ -26,14 +26,15 @@ export function Slider({
 }) {
   const id = useId();
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-white text-[15px]">
+    <div className="flex flex-col gap-3 h-full">
+      <div className="flex items-start justify-between gap-3">
+        <label htmlFor={id} className="text-white text-[15px] pt-0.5">
           {label}
         </label>
         <Tag variant="dark">Assumption</Tag>
       </div>
-      {hint && <p className="text-[14px] leading-snug text-dark-muted -mt-1">{hint}</p>}
+      {/* The hint takes the spare height, so every slider's value and track line up across the row. */}
+      {hint && <p className="text-[14px] leading-snug text-dark-muted -mt-1 flex-1">{hint}</p>}
       <output htmlFor={id} className="t-mono !text-[22px] text-accent">
         {display}
       </output>

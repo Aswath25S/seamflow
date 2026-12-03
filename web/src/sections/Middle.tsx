@@ -185,7 +185,7 @@ export function PlatformDeals({ core }: { core: CoreData }) {
             {
               k: "Largest group deal",
               v: biggest ? formatRange(biggest.platformDealEur) : "—",
-              tip: "Estimate: the group's checkers × reviewers per size band × yearly price per reviewer.",
+              tip: "Estimate: the group's checkers × reviewers per size band × yearly software spend per reviewer.",
               est: true,
               sub: biggest?.name,
             },

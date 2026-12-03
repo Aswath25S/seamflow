@@ -695,8 +695,8 @@ Look at `docs/design-reference/*.png` before building any component. The aim is 
   - H2 "Change the assumptions. **The market updates instantly.**";
   - right note: "Every input is an assumption. Replace them with Seamflow's real figures."
 - **Controls row:** three `Slider`s (on black, with a white track line), each with its label, value and an `ASSUMPTION` tag. The `LOW` / `MID` / `HIGH` preset buttons set all three at once.
-  - experts per checker (a multiplier on the size-band table: 0.5×–2×);
-  - price per expert per year (€1k–€20k);
+  - experts per checker (a multiplier on the size-band table: 0.5×–2×; shown as reviewers at a medium-sized checker, D-53);
+  - price per expert per year (€1k–€20k; labelled "yearly software spend, per reviewer", D-53);
   - 3-year share (1%–30%).
 - **`StatStrip` (4 cells), recomputed live in the browser with `lib/market.ts`:** total · core · upside · 3-year slice. Each shows its €, a range underneath and an `ESTIMATE` tag.
 - **Below:** a per-industry bar list (white bars on black, labels left, € right) and the top 5 platform deals.

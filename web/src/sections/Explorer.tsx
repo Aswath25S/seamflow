@@ -196,7 +196,7 @@ function IndustrySummary({ ind, date }: { ind: Industry; date: string }) {
           <dd className="m-0 mt-2 text-ink text-[18px] lg:text-[20px] tracking-tight flex items-center gap-1">
             {formatRange(ind.marketEstimateEur)}
             <InfoTip source={{ label: "Assumptions (Method §6)", url: "/method#m-market" }} date={date} label="About this market estimate" align="right">
-              Estimate: this industry's checkers × reviewers per size band × yearly price per reviewer. Low–high range.
+              Estimate: this industry's checkers × reviewers per size band × yearly software spend per reviewer. Low–high range.
             </InfoTip>
           </dd>
         </div>

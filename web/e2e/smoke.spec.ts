@@ -134,6 +134,16 @@ test("Checkers filters by country and type; UK is not shown as a type (F-044, F-
   await expect(table.getByText("UK", { exact: true })).toHaveCount(0);
 });
 
+test("Market: the reviewers slider shows head-counts, and reset restores the starting guesses (F-060, F-061)", async ({ page }) => {
+  await page.goto("/market?e=1.5&p=9000&s=0.2");
+  const reviewers = page.getByLabel("Reviewers at a medium-sized checker");
+  await expect(reviewers).toHaveAttribute("aria-valuetext", "60 reviewers");
+  await page.getByRole("button", { name: "Reset to starting guesses" }).click();
+  await expect(page).not.toHaveURL(/[?&](e|p|s)=/);
+  await expect(reviewers).toHaveAttribute("aria-valuetext", "40 reviewers");
+  await expect(page.getByRole("button", { name: "Reset to starting guesses" })).toHaveCount(0);
+});
+
 test("opening a checker row doesn't move the page (F-034)", async ({ page }) => {
   await page.goto("/checkers?industry=medical");
   const row = page.locator("#checker-table li button[aria-expanded]").nth(2);

@@ -47,7 +47,8 @@ export function pageHead(path: string, core: CoreData): Head | null {
       const total = marketTotal(core);
       return {
         title: `If every approved checker bought, the market would be **about ${formatEur(total.mid)} a year**`,
-        intro: `An estimate, not a count: reviewers at each checker × a price per reviewer. With low or high assumptions it runs from ${formatEur(total.low)} to ${formatEur(total.high)}; change them below.`,
+        // Our model, not Seamflow's: its site publishes no prices (feedback F-059, F-067).
+        intro: `Our estimate, not a published figure: Seamflow's prices aren't public. Each checker's own reviewers × a yearly software spend per reviewer, added up. With low or high assumptions it runs from ${formatEur(total.low)} to ${formatEur(total.high)}; change them below.`,
       };
     }
     case "/method":

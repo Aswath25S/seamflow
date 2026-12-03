@@ -134,8 +134,8 @@ export function KeyNumbers({ core }: { core: CoreData }) {
             estimate
             range={formatRange(total)}
             title="Market per year"
-            body={<>Reviewers × price, <em>from labelled assumptions</em> you can change on the <a href="/market" className="underline underline-offset-2 hover:text-white">Market page</a>.</>}
-            info={tip("Estimate: Σ checkers × reviewers per size band × yearly price per reviewer. Mid shown; low–high underneath.", true)}
+            body={<>Our estimate: reviewers × yearly software spend, <em>from assumptions</em> you can change on the <a href="/market" className="underline underline-offset-2 hover:text-white">Market page</a>.</>}
+            info={tip("Estimate: Σ checkers × reviewers per size band × yearly software spend per reviewer. Mid shown; low–high underneath.", true)}
           />
         </StatStrip>
       </div>

@@ -662,3 +662,35 @@ remain.
     them.
   - **F-058:** first-call questions are removed from the pipeline (the rules file and the module),
     `checkers.json`, the CSV and the `tic check` rule. They were already off the page (D-50).
+- **D-53: the market model, explained and labelled as ours (builder feedback F-059 to F-067, 2026-12-03).**
+  - **What Seamflow's site says (F-059, F-067).** Checked seamflow.com on 2026-12-03:
+    - It publishes no prices, plans or pricing model; the only buying route is "Book a demo".
+      `/pricing` returned 403.
+    - It sells software to the checker ("Not a reviewer add-on, an end-to-end platform"), and
+      "The technical judgment and the certification decision stay with your people". Seamflow
+      supplies no reviewers.
+    - So "reviewers × spend per reviewer" is our yardstick, not Seamflow's method. The page now
+      says so in the Market intro and notes and in Method §6, with the reason: reviewers use the
+      software, and Seamflow reports results per assessment and per team. Seamflow's real pricing
+      model stays an open question.
+  - **Model unchanged.** No number moved; only labels, explanations and controls changed. The
+    Python–TypeScript parity test still passes.
+  - **Sliders:**
+    - F-061: the reviewers slider shows reviewers at a medium-sized checker (20–80, mid 40)
+      instead of a "×" multiplier, and its hint gives the small and large numbers. The URL still
+      stores the multiplier (`e`), so old links keep working.
+    - F-062: the price slider is now "Yearly software spend, per reviewer", since it covers the
+      whole suite.
+    - F-063: the share slider is now "3-year share of the two biggest industries", and its hint
+      names them.
+    - F-060: a "Reset to starting guesses" button shows once any slider or preset is changed.
+    - The hints take the spare height, so the three values line up.
+  - **F-064:** "Seamflow's industries" now says it is the 4 industries here that Seamflow lists,
+    all but other regulated products.
+  - **F-065:** the pain chart's rows read "Scarce (≤5 checkers)", "In between" and "Crowded (20+
+    checkers)", with a how-to-read line under the chart.
+  - **F-066:** Method §5 explains each factor as a question, with weights as percentages and a
+    worked example: the top-ranked checker's points. §6 is four plain steps with a worked medium
+    checker (40 × €6k = €240k) and the total reviewer count; the formulas moved to one small line
+    at the end.
+

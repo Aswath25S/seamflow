@@ -4,8 +4,8 @@ import { Collapse } from "../components/motion";
 import aboutJson from "../content/about.json";
 import type { CoreData } from "../lib/data";
 import { useHeavyWhenNear } from "../lib/data";
-import { eurParts, formatDate, formatEur, formatInt, formatPct, formatRange, LEGAL_LABEL } from "../lib/format";
-import { applySliders, marketModel, platformDeal, presetSliders, SLIDER_BOUNDS, type Preset, type SliderState } from "../lib/market";
+import { countryName, eurParts, formatDate, formatEur, formatInt, formatPct, formatRange, LEGAL_LABEL } from "../lib/format";
+import { applySliders, CORE_EXCLUDED, marketModel, platformDeal, presetSliders, SLIDER_BOUNDS, type Preset, type SliderState } from "../lib/market";
 import { setUrl, useUrlState } from "../lib/url";
 import type { Charts as ChartsData, ChartMeta } from "../types";
 import { EChart, type EChartHandle } from "../components/EChart";
@@ -15,6 +15,7 @@ import { CategoryBar } from "../components/lists";
 import { Slider, TocBox } from "../components/misc";
 import { Button, Section, SectionHeader, Toggle, cx } from "../components/primitives";
 import { StatCell, StatStrip } from "../components/StatStrip";
+import { marketTotal } from "./Top";
 
 const DISCLAIMER =
   "Independent analysis by Aswath Suresh, built for his Special Projects application at Seamflow. Not affiliated with or endorsed by Seamflow. Built from public data; estimates are labelled.";
@@ -78,6 +79,14 @@ export function Market({ core }: { core: CoreData }) {
   };
   const maxInd = Math.max(1, ...(result?.byIndustry.map((r) => r.value.mid) ?? [1]));
   const sliceNames = result?.sliceIndustries.map((id) => core.industries.find((i) => i.id === id)?.name ?? id).join(" + ");
+  // Seamflow lists 4 of the 5 industries here; "Other regulated products" is the one it doesn't (feedback F-064).
+  const listed = core.industries.filter((i) => !CORE_EXCLUDED.has(i.id));
+  const unlisted = core.industries.filter((i) => CORE_EXCLUDED.has(i.id));
+  // The reviewers slider shows real head-counts, not a multiplier (feedback F-061): it moves the
+  // medium-size guess, and the other sizes scale with it. The URL keeps the multiplier (`e`).
+  const base = core.assumptions.experts_per_checker;
+  const reviewers = (band: "S" | "M" | "L") => Math.round(base[band].mid * s.e);
+  const changed = !!(url.preset || url.e || url.p || url.s);
 
   return (
     <Section id="market" dark label="Market size" sectionRef={ref}>
@@ -86,11 +95,26 @@ export function Market({ core }: { core: CoreData }) {
           dark
           eyebrow="Market size"
           title="Move the three sliders. **The market size updates as you go.**"
-          note="None of these inputs is public. Seamflow's own figures would replace them."
+          note={
+            <>
+              Our estimate, not Seamflow's: Seamflow publishes no prices. It sells software that each checker's own reviewers use, so
+              reviewer numbers are our yardstick for how big a customer is.{" "}
+              <a href="/method#m-market" className="underline underline-offset-2 hover:text-white">
+                Why reviewers
+              </a>
+            </>
+          }
         />
         <div className="border border-dark-line p-6 lg:p-8 mb-px">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <span className="t-eyebrow text-dark-muted">Scenario</span>
+            <span className="flex items-center gap-5">
+              <span className="t-eyebrow text-dark-muted">Scenario</span>
+              {changed && (
+                <button type="button" onClick={() => setUrl({ preset: null, e: null, p: null, s: null })} className="t-eyebrow !text-[12px] text-accent hover:text-white">
+                  Reset to starting guesses
+                </button>
+              )}
+            </span>
             <Toggle
               dark
               label="Scenario presets"
@@ -105,24 +129,26 @@ export function Market({ core }: { core: CoreData }) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             <Slider
-              label="Reviewers per checker"
-              hint="Bigger checkers have more reviewers. 1× uses our guess for each size; move it to scale every guess up or down."
-              value={s.e}
-              display={`${s.e.toFixed(2)}× our guess`}
-              {...SLIDER_BOUNDS.e}
-              onChange={(v) => setUrl({ e: String(v), p: String(s.p), s: String(s.s), preset: null })}
+              label="Reviewers at a medium-sized checker"
+              hint={`Small and large checkers move with it: now ${reviewers("S")} and ${reviewers("L")}. Size comes from how many product types a checker is approved for.`}
+              value={reviewers("M")}
+              display={`${reviewers("M")} reviewers`}
+              min={Math.round(base.M.mid * SLIDER_BOUNDS.e.min)}
+              max={Math.round(base.M.mid * SLIDER_BOUNDS.e.max)}
+              step={Math.max(1, Math.round(base.M.mid * SLIDER_BOUNDS.e.step))}
+              onChange={(v) => setUrl({ e: String(+(v / base.M.mid).toFixed(4)), p: String(s.p), s: String(s.s), preset: null })}
             />
             <Slider
-              label="Yearly price per reviewer"
-              hint="What a checker would pay each year for the whole suite (intake, document checks, review, reports, quoting), divided by its reviewers."
+              label="Yearly software spend, per reviewer"
+              hint="What a checker would pay Seamflow in a year for the whole suite (intake, document checks, review, reports, quoting), divided by its number of reviewers."
               value={s.p}
               display={formatEur(s.p)}
               {...SLIDER_BOUNDS.p}
               onChange={(v) => setUrl({ e: String(s.e), p: String(v), s: String(s.s), preset: null })}
             />
             <Slider
-              label="Share Seamflow wins in 3 years"
-              hint="The part of the two biggest industries Seamflow could realistically sign within three years."
+              label="3-year share of the two biggest industries"
+              hint={`How much of the two biggest industries here${sliceNames ? ` (${sliceNames.replace(" + ", ", ")})` : ""} Seamflow could sign within three years. It only changes "Realistic in 3 years".`}
               value={s.s}
               display={formatPct(s.s)}
               {...SLIDER_BOUNDS.s}
@@ -132,8 +158,8 @@ export function Market({ core }: { core: CoreData }) {
         </div>
         <StatStrip cols={4}>
           {cell("01", "Whole market, per year", result?.total, <>If every checker in <em>all {core.industries.length} industries</em> on this site bought.</>)}
-          {cell("02", "Seamflow's industries", result?.core, <>Only the industries <em>Seamflow lists today</em>.</>, true)}
-          {cell("03", "Beyond Seamflow's list", result?.upside, <>Other regulated products, <em>like toys and protective equipment</em>.</>)}
+          {cell("02", "Seamflow's industries", result?.core, <>The <em>{listed.length} industries here that Seamflow lists</em>{unlisted.length ? `: all but ${unlisted.map((i) => i.name.toLowerCase()).join(", ")}` : ""}.</>, true)}
+          {cell("03", "Beyond Seamflow's list", result?.upside, <>{unlisted.map((i) => i.name).join(", ") || "Other regulated products"}, <em>like toys and protective equipment</em>: not on Seamflow's list.</>)}
           {cell("04", "Realistic in 3 years", result?.slice3yr, <>Yearly value of the share won in the <em>two biggest industries</em>{sliceNames ? ` (${sliceNames})` : ""}.</>, true)}
         </StatStrip>
         <div className="grid grid-cols-1 lg:grid-cols-2 border border-dark-line border-t-0">
@@ -170,7 +196,7 @@ export function Market({ core }: { core: CoreData }) {
         </div>
         <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <p className="t-mono !text-[12px] text-dark-muted">
-            Market = checkers × reviewers per checker × yearly price per reviewer · 3-year figure = two biggest industries × share won
+            Market = checkers × reviewers per checker × yearly software spend per reviewer · 3-year figure = two biggest industries × 3-year share
           </p>
           <a href="/method#m-market" className="t-eyebrow !text-[12px] text-accent hover:text-white">
             See full method ↓
@@ -189,7 +215,7 @@ const ACCENT_STRONG = "#3E5FD9";
 const CAPACITY = "#C2410C";
 const axisText = { color: "#6b7280", fontFamily: "Geist Sans, sans-serif", fontSize: 11 };
 
-function ChartCell({ meta, height, option, summary, file, first }: { meta: ChartMeta; height: number; option: EChartsOption; summary: string; file: string; first?: boolean }) {
+function ChartCell({ meta, height, option, summary, file, first, howToRead }: { meta: ChartMeta; height: number; option: EChartsOption; summary: string; file: string; first?: boolean; howToRead?: string }) {
   const ref = useRef<EChartHandle>(null);
   return (
     <figure className={cx("m-0 p-5 lg:p-6 flex flex-col", !first && "border-t lg:border-t-0 lg:border-l border-line")}>
@@ -198,6 +224,7 @@ function ChartCell({ meta, height, option, summary, file, first }: { meta: Chart
         <p className="text-[15px] text-ink-2 mt-2">{meta.takeaway}</p>
       </figcaption>
       <EChart ref={ref} height={height} option={option} label={`${meta.title}. ${summary}`} />
+      {howToRead && <p className="text-[13px] text-muted mt-2">{howToRead}</p>}
       <div className="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
         <p className="text-[12px] text-muted">
           Source:{" "}
@@ -225,8 +252,10 @@ function ChartCell({ meta, height, option, summary, file, first }: { meta: Chart
   );
 }
 
-export function Charts(_: { core: CoreData }) {
+export function Charts({ core }: { core: CoreData }) {
   const ref = useRef<HTMLElement>(null);
+  const capMax = core.assumptions.capacity_pain_max_checkers;
+  const compMin = core.assumptions.competition_pain_min_checkers;
   const heavy = useHeavyWhenNear(ref);
   const c: ChartsData | undefined = heavy?.charts;
   return (
@@ -266,13 +295,22 @@ export function Charts(_: { core: CoreData }) {
               meta={c.painStrip}
               file="pain-by-product-type.png"
               height={300}
+              howToRead={`Each dot is one product type, placed by how many checkers are approved for it. Rows group them: scarce (${capMax} or fewer checkers), in between, and crowded (${compMin} or more).`}
               summary={`${c.painStrip.rows.filter((r) => r.painType === "capacity").length} product types in capacity pain, ${c.painStrip.rows.filter((r) => r.painType === "competition").length} in competition pain.`}
               option={{
                 animation: false,
                 grid: { left: 8, right: 16, top: 16, bottom: 28, containLabel: true },
                 tooltip: { trigger: "item", formatter: ((p: { data: { name: string; value: [number, number] } }) => `${p.data.name}: ${p.data.value[0]} checkers`) as never },
                 xAxis: { type: "value", name: "Approved checkers", nameLocation: "middle", nameGap: 24, nameTextStyle: axisText, axisLabel: axisText, splitLine: { show: false }, axisLine: { lineStyle: { color: "#e5e7eb" } } },
-                yAxis: { type: "category", data: ["Competition", "Neither", "Capacity"], axisLabel: { ...axisText, color: INK }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: true, lineStyle: { color: "#f3f4f6" } } },
+                // Rows named for what they mean, with the thresholds (feedback F-065).
+                yAxis: {
+                  type: "category",
+                  data: [`Crowded\n${compMin}+ checkers`, "In between", `Scarce\n≤${capMax} checkers`],
+                  axisLabel: { ...axisText, color: INK, lineHeight: 15, align: "right" },
+                  axisLine: { show: false },
+                  axisTick: { show: false },
+                  splitLine: { show: true, lineStyle: { color: "#f3f4f6" } },
+                },
                 series: [
                   {
                     type: "scatter",
@@ -319,7 +357,7 @@ const TOC = [
   { id: "m-pain", label: "Pain thresholds" },
   { id: "m-score", label: "Target score" },
   { id: "m-market", label: "Market model" },
-  { id: "m-depth", label: "Depth by industry" },
+  { id: "m-depth", label: "Industries covered" },
   { id: "m-limits", label: "Known gaps and limits" },
   { id: "m-posts", label: "Seamflow posts used for framing" },
 ];
@@ -335,11 +373,22 @@ function H3({ id, n, children }: { id: string; n: number; children: React.ReactN
 
 const tableCls = "w-full border-collapse text-[15px] my-4 [&_th]:text-left [&_th]:t-eyebrow [&_th]:!text-[11px] [&_th]:text-muted [&_th]:font-medium [&_th]:py-2 [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top [&_tr]:border-t [&_tr]:border-line";
 
+const SIZE_WORD = { S: "small", M: "medium", L: "large", XL: "very large", unknown: "size-unknown" } as const;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
 export function Method({ core }: { core: CoreData }) {
+  const ref = useRef<HTMLElement>(null);
+  const heavy = useHeavyWhenNear(ref);
   const a = core.assumptions;
   const w = a.score_weights;
+  const total = marketTotal(core);
+  // A worked example from the real data: the top-ranked checker (feedback F-066).
+  const example = useMemo(
+    () => (heavy ? [...heavy.checkers].sort((x, y) => y.targetScore - x.targetScore || x.name.localeCompare(y.name))[0] : null),
+    [heavy],
+  );
   return (
-    <Section id="method" label="Method, sources and limits">
+    <Section id="method" label="Method, sources and limits" sectionRef={ref}>
       <div className="container-x section-y">
         <SectionHeader eyebrow="Method, sources & limits" title="How the numbers were made, **and what they can't tell you**" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
@@ -404,43 +453,110 @@ export function Method({ core }: { core: CoreData }) {
               <code className="t-mono">assumptions.yaml</code> and can be changed in one place.
             </p>
 
+            {/* §5 and §6 in plain words first, formulas last (feedback F-066). */}
             <H3 id="m-score" n={5}>
               Target score
             </H3>
-            <p>A weighted sum of five factors, each scored 0–100. A starting point for prioritising, not a verdict.</p>
+            <p>
+              Every checker gets a score from 0 to 100 for how good a first target it looks, using public data only. It is a starting point
+              for deciding who to call, not a verdict. It adds up five things. Each is scored 0–100, then weighted:
+            </p>
             <table className={tableCls}>
               <thead>
                 <tr>
                   <th>Factor</th>
-                  <th>Rule</th>
+                  <th>The question it answers</th>
+                  <th>How it's scored</th>
                   <th>Weight</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Industry fit</td><td>Medical devices 100; every other industry 70</td><td className="t-mono">{w.industry_fit}</td></tr>
-                <tr><td>Size</td><td>XL 100 · L 80 · M 55 · S 30 · unknown 45</td><td className="t-mono">{w.size}</td></tr>
-                <tr><td>Pain exposure</td><td>Share of its product types with capacity or competition pain</td><td className="t-mono">{w.pain}</td></tr>
-                <tr><td>Group reach</td><td>min(100, 20 + 20×(industries−1) + 10×(countries−1)) for its group</td><td className="t-mono">{w.platform_reach}</td></tr>
-                <tr><td>Proximity</td><td>GB 100 · DE/FR/NL/IE 80 · rest of EU-EEA 60 · other 40</td><td className="t-mono">{w.proximity}</td></tr>
+                <tr><td>Industry fit</td><td>Is it in Seamflow's lead industry?</td><td>Medical devices 100, any other industry 70</td><td className="t-mono">{pct(w.industry_fit)}</td></tr>
+                <tr><td>Size</td><td>How big is it?</td><td>Large 80, medium 55, small 30, unknown 45 (very large would be 100)</td><td className="t-mono">{pct(w.size)}</td></tr>
+                <tr><td>Pain exposure</td><td>Are its product types short of checkers, or crowded with them?</td><td>The share of its product types that are scarce or crowded</td><td className="t-mono">{pct(w.pain)}</td></tr>
+                <tr><td>Group reach</td><td>Would one deal with its group cover more?</td><td>20 for one industry in one country, plus 20 per extra industry and 10 per extra country, up to 100</td><td className="t-mono">{pct(w.platform_reach)}</td></tr>
+                <tr><td>Proximity</td><td>How easy is it to visit from London?</td><td>UK 100; Germany, France, Netherlands, Ireland 80; rest of the EU/EEA 60; elsewhere 40</td><td className="t-mono">{pct(w.proximity)}</td></tr>
               </tbody>
             </table>
+            {example && (
+              <>
+                <p>
+                  <strong className="font-medium text-ink">Example:</strong> {example.name} ({countryName(example.country)}) is ranked first
+                  and scores {example.targetScore}:
+                </p>
+                <table className={tableCls}>
+                  <thead>
+                    <tr>
+                      <th>Factor</th>
+                      <th>Score</th>
+                      <th>× Weight</th>
+                      <th>= Points</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {example.scoreBreakdown.map((f) => (
+                      <tr key={f.factor}>
+                        <td>
+                          {f.factor}
+                          <span className="block text-[13px] text-muted">{f.note}</span>
+                        </td>
+                        <td className="t-mono !text-[13px]">{f.value}</td>
+                        <td className="t-mono !text-[13px]">{pct(f.weight)}</td>
+                        <td className="t-mono !text-[13px]">{(f.value * f.weight).toFixed(1)}</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <td className="text-ink font-medium">Target score</td>
+                      <td />
+                      <td />
+                      <td className="t-mono !text-[13px] text-ink font-medium">{example.targetScore}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </>
+            )}
 
             <H3 id="m-market" n={6}>
               Market model
             </H3>
-            <p className="t-mono !text-[13px] bg-surface border border-line p-4">
-              industry value = Σ checkers × reviewers[size band] × yearly price per reviewer
-              <br />
-              total = Σ industries with data · core = Seamflow's listed industries · upside = other regulated products
-              <br />
-              3-year slice = (top two industries) × realistic 3-year share
-              <br />
-              group deal = Σ a group's checkers × reviewers[size band] × price
-            </p>
             <p>
-              Every output is a low–mid–high range. The price per reviewer stands for everything a checker would pay for the suite (intake,
-              document checks, review, reports, quoting), divided by its reviewers: reviewer numbers are what grows with the work. Seamflow's
-              real pricing model is an open question below.
+              No one publishes the size of this market, and Seamflow publishes no prices, so this is our own estimate. Seamflow sells
+              software to a checker; the checker's own reviewers use it and keep the certification decision. Seamflow supplies no reviewers.
+              So we size each checker by its reviewers: the more reviewers, the more assessments, and the more the software is worth to it.
+              Seamflow also reports its results per assessment and per team ("25.7% higher assessment throughput per team",{" "}
+              <a href="https://www.seamflow.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                seamflow.com
+              </a>
+              ). The estimate is built in four steps:
+            </p>
+            <ol className="list-decimal pl-5 flex flex-col gap-3 mb-4">
+              <li>
+                <strong className="font-medium text-ink">Count the checkers</strong> in each industry, from the EU register:{" "}
+                {formatInt(core.meta.counts.checkers)} in all.
+              </li>
+              <li>
+                <strong className="font-medium text-ink">Estimate each checker's reviewers from its size.</strong> Reviewer numbers aren't
+                public either, so size comes from how many product types a checker is approved for: 1–5 is small, 6–14 medium, 15 or more
+                large. A mid guess is {a.experts_per_checker.S.mid} reviewers for a small checker, {a.experts_per_checker.M.mid} for a medium
+                one and {a.experts_per_checker.L.mid} for a large one.
+              </li>
+              <li>
+                <strong className="font-medium text-ink">Multiply by a yearly software spend per reviewer</strong>: what a checker would pay
+                in a year for the whole suite (intake, document checks, review, reports, quoting), divided by its reviewers. Mid guess:{" "}
+                {formatEur(a.price_per_expert_per_year_eur.mid)}. A medium checker is then {a.experts_per_checker.M.mid} ×{" "}
+                {formatEur(a.price_per_expert_per_year_eur.mid)} = {formatEur(a.experts_per_checker.M.mid * a.price_per_expert_per_year_eur.mid)}{" "}
+                a year.
+              </li>
+              <li>
+                <strong className="font-medium text-ink">Add it up.</strong> All checkers together give the whole market: about{" "}
+                {formatInt(Math.round(total.mid / a.price_per_expert_per_year_eur.mid))} reviewers × {formatEur(a.price_per_expert_per_year_eur.mid)} ={" "}
+                {formatEur(total.mid)} a year. "Seamflow's industries" counts only the industries Seamflow lists. "Realistic in 3 years" takes a{" "}
+                {formatPct(a.realistic_share_3yr.mid)} share of the two biggest industries. A group deal adds up one parent group's checkers.
+              </li>
+            </ol>
+            <p>
+              Every number comes as a low–mid–high range. If Seamflow prices per assessment or per site rather than by team size, the
+              yardstick would change; that is the second open question below.
             </p>
             <table className={tableCls}>
               <thead>
@@ -453,23 +569,27 @@ export function Method({ core }: { core: CoreData }) {
               <tbody>
                 {(["S", "M", "L", "XL", "unknown"] as const).map((b) => (
                   <tr key={b}>
-                    <td>Reviewers per checker, size {b}</td>
-                    <td className="t-mono !text-[13px]">{a.experts_per_checker[b].low} · {a.experts_per_checker[b].mid} · {a.experts_per_checker[b].high}</td>
+                    <td>Reviewers at a {SIZE_WORD[b]} checker</td>
+                    <td className="t-mono !text-[13px] whitespace-nowrap">{a.experts_per_checker[b].low} · {a.experts_per_checker[b].mid} · {a.experts_per_checker[b].high}</td>
                     <td>{b === "S" ? a.rationale.experts_per_checker : ""}</td>
                   </tr>
                 ))}
                 <tr>
-                  <td>Yearly price per reviewer</td>
-                  <td className="t-mono !text-[13px]">{formatEur(a.price_per_expert_per_year_eur.low)} · {formatEur(a.price_per_expert_per_year_eur.mid)} · {formatEur(a.price_per_expert_per_year_eur.high)}</td>
+                  <td>Yearly software spend, per reviewer</td>
+                  <td className="t-mono !text-[13px] whitespace-nowrap">{formatEur(a.price_per_expert_per_year_eur.low)} · {formatEur(a.price_per_expert_per_year_eur.mid)} · {formatEur(a.price_per_expert_per_year_eur.high)}</td>
                   <td>{a.rationale.price_per_expert_per_year_eur}</td>
                 </tr>
                 <tr>
-                  <td>Realistic 3-year share</td>
-                  <td className="t-mono !text-[13px]">{formatPct(a.realistic_share_3yr.low)} · {formatPct(a.realistic_share_3yr.mid)} · {formatPct(a.realistic_share_3yr.high)}</td>
+                  <td>3-year share of the two biggest industries</td>
+                  <td className="t-mono !text-[13px] whitespace-nowrap">{formatPct(a.realistic_share_3yr.low)} · {formatPct(a.realistic_share_3yr.mid)} · {formatPct(a.realistic_share_3yr.high)}</td>
                   <td>{a.rationale.realistic_share_3yr}</td>
                 </tr>
               </tbody>
             </table>
+            <p className="t-mono !text-[12px] text-muted">
+              Formulas: industry = Σ its checkers × reviewers[size] × spend per reviewer · whole market = Σ industries · 3-year figure =
+              two biggest industries × 3-year share · group deal = Σ the group's checkers × reviewers[size] × spend per reviewer
+            </p>
 
             <H3 id="m-depth" n={7}>
               Industries covered

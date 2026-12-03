@@ -53,9 +53,8 @@ These need a person and are not done:
   `web/src/content/about.json` any time.
 - **Deploy:** import the repo into Vercel. `vercel.json` is already set up: the site is static and the
   `noindex` header is included.
-- **Giving feedback:** run `npm run dev` from the repo root (add `-- --host` to use your phone on the same Wi-Fi).
-  Press **Feedback** (bottom right), click the part of the page you mean and write the note.
-  Notes go to `feedback/FEEDBACK.md`; tell Claude "feedback ready". Replies appear under **Notes**.
+- ~~**Giving feedback:**~~ the in-site Feedback/Notes tool was removed before hosting (DECISIONS D-57). It now
+  lives on as its own project, `~/Documents/Projects/feedback-agent`.
 - **Checks only a person can do:**
   - ~~Tick the 15-body spot-check~~: done 2026-11-27. All 15 in [data/clean/spot_check.md](data/clean/spot_check.md)
     match NANDO, after the crawler fixes it led to (DECISIONS D-39, D-40).

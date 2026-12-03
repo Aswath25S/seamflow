@@ -749,3 +749,17 @@ remain.
     - No keys, no env vars, no server code: still a static site.
   - **Builder step:** turn on Web Analytics for the project in the Vercel dashboard (Analytics tab
     → Enable). Without that, the script path 404s and nothing is counted.
+- **D-57: in-site feedback tool removed before hosting (builder request, 2026-12-03).**
+  - **What was removed:** the Feedback/Notes overlay (`web/src/dev/Feedback.tsx`), its dev-server
+    endpoint and store (`web/feedback/`), the `feedback:*` npm scripts and the CLAUDE.md workflow
+    (D-41).
+  - **Why it's safe:** the tool was dev-only, so the production build is unchanged.
+  - **Where it went:** the builder wants the tool for future projects, so it is now its own repo,
+    `~/Documents/Projects/feedback-agent`.
+    - It installs to `~/.feedback-agent`, with the Claude Code skills `/feedback-install` and
+      `/feedback-fix`.
+    - It is rebuilt without React (plain JS in a shadow root), with a Vite plugin and a standalone
+      endpoint for other stacks.
+    - It keeps the same `notes.json` format.
+  - **The notes:** all 71 notes are closed and stay in the git-ignored `feedback/` folder as a local
+    record. They are never committed.

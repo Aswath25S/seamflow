@@ -23,5 +23,5 @@ web/*.tsbuildinfo
 # full-page screenshots are large and regenerable (npm run screenshots)
 docs/screenshots/*-full.png
 
-# builder feedback notes from the dev server (DECISIONS D-41)
+# builder notes from the removed feedback tool (DECISIONS D-41, D-57); kept locally, never committed
 /feedback/
